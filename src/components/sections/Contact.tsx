@@ -123,32 +123,32 @@ export default function Contact() {
               </div>
               <div className="flex flex-col gap-3 font-mono text-[10px] text-zinc-400">
                 <a
-                  href="mailto:purushothaman@example.com"
+                  href="mailto:purusottamdash0@gmail.com"
                   onClick={() => Sound.playClick()}
                   className="flex items-center gap-3 hover:text-primary transition-colors cursor-pointer"
                 >
                   <Mail className="w-4 h-4 text-primary" />
-                  <span>purushothaman@example.com</span>
+                  <span>purusottamdash0@gmail.com</span>
                 </a>
                 <a
-                  href="https://linkedin.com"
+                  href="https://www.linkedin.com/in/purusottam-dash-b51a3a329"
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => Sound.playClick()}
                   className="flex items-center gap-3 hover:text-primary transition-colors cursor-pointer"
                 >
                   <LinkedIn className="w-4 h-4 text-primary" />
-                  <span>linkedin.com/in/purushothaman</span>
+                  <span>linkedin.com/in/purusottam-dash-b51a3a329</span>
                 </a>
                 <a
-                  href="https://github.com"
+                  href="https://github.com/puruxai"
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => Sound.playClick()}
                   className="flex items-center gap-3 hover:text-primary transition-colors cursor-pointer"
                 >
                   <GitHub className="w-4 h-4 text-primary" />
-                  <span>github.com/purushothaman</span>
+                  <span>github.com/puruxai</span>
                 </a>
                 <a
                   href="#resume"

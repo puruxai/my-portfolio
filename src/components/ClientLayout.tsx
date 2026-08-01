@@ -101,7 +101,7 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
         {/* Action icons */}
         <div className="hidden md:flex items-center gap-4 text-zinc-400">
           <a
-            href="https://github.com"
+            href="https://github.com/puruxai"
             target="_blank"
             rel="noopener noreferrer"
             className="hover:text-primary transition-colors"
@@ -111,7 +111,7 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
             <GitHub className="w-4 h-4" />
           </a>
           <a
-            href="https://linkedin.com"
+            href="https://www.linkedin.com/in/purusottam-dash-b51a3a329"
             target="_blank"
             rel="noopener noreferrer"
             className="hover:text-primary transition-colors"
@@ -121,7 +121,7 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
             <LinkedIn className="w-4 h-4" />
           </a>
           <a
-            href="#resume"
+            href="#contact"
             className="hover:text-primary transition-colors"
             title="Download CV"
             onClick={() => {
@@ -159,7 +159,7 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
           ))}
           <div className="flex gap-6 text-zinc-400 mt-6">
             <a
-              href="https://github.com"
+              href="https://github.com/puruxai"
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => Sound.playClick()}
@@ -167,7 +167,7 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
               <GitHub className="w-6 h-6" />
             </a>
             <a
-              href="https://linkedin.com"
+              href="https://www.linkedin.com/in/purusottam-dash-b51a3a329"
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => Sound.playClick()}

@@ -199,7 +199,7 @@ export default function SocialIntegrations() {
                   </div>
 
                   <a
-                    href="https://github.com"
+                    href="https://github.com/puruxai"
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => Sound.playClick()}
@@ -230,7 +230,7 @@ export default function SocialIntegrations() {
                       <div className="flex items-center gap-2.5">
                         <div className="w-8 h-8 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center text-primary font-mono text-xs font-bold">P</div>
                         <div className="flex flex-col font-mono text-[9px]">
-                          <span className="text-white font-bold text-[10px]">Purushothaman</span>
+                          <span className="text-white font-bold text-[10px]">Purusottam Dash</span>
                           <span className="text-zinc-500 uppercase tracking-widest">AI/ML Engineer Student</span>
                         </div>
                       </div>
@@ -281,7 +281,7 @@ export default function SocialIntegrations() {
                     </div>
                   </div>
                   <a
-                    href="https://linkedin.com"
+                    href="https://www.linkedin.com/in/purusottam-dash-b51a3a329"
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => Sound.playClick()}

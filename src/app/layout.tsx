@@ -21,14 +21,16 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://purushothaman-ai.vercel.app"),
+  metadataBase: new URL("https://puruxai.vercel.app"),
   title: {
-    default: "Purushothaman | AI/ML Engineer & Generative AI Specialist",
-    template: "%s | Purushothaman - AI/ML Engineer",
+    default: "Purusottam Dash | AI/ML Engineer & Generative AI Specialist",
+    template: "%s | Purusottam Dash - AI/ML Engineer",
   },
   description:
-    "Cinematic interactive AI/ML Engineer portfolio showcasing PyTorch, TensorFlow, Computer Vision (YOLOv8), NLP, and production ML pipelines.",
+    "Cinematic interactive AI/ML Engineer portfolio of Purusottam Dash showcasing PyTorch, TensorFlow, Computer Vision (YOLOv8), NLP, and production ML pipelines.",
   keywords: [
+    "Purusottam Dash",
+    "puruxai",
     "AI Engineer",
     "Machine Learning Engineer",
     "Deep Learning",
@@ -41,22 +43,22 @@ export const metadata: Metadata = {
     "FastAPI",
     "Next.js Portfolio",
   ],
-  authors: [{ name: "Purushothaman" }],
-  creator: "Purushothaman",
+  authors: [{ name: "Purusottam Dash" }],
+  creator: "Purusottam Dash",
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://purushothaman-ai.vercel.app",
-    title: "Purushothaman | AI/ML Engineer & Generative AI Specialist",
+    url: "https://puruxai.vercel.app",
+    title: "Purusottam Dash | AI/ML Engineer & Generative AI Specialist",
     description:
-      "Award-worthy interactive portfolio featuring real-time 3D visualizers, machine learning pipelines, and vision models.",
-    siteName: "Purushothaman Portfolio",
+      "Award-worthy interactive portfolio of Purusottam Dash featuring real-time 3D visualizers, machine learning pipelines, and vision models.",
+    siteName: "Purusottam Dash Portfolio",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Purushothaman | AI/ML Engineer",
+    title: "Purusottam Dash | AI/ML Engineer",
     description:
-      "Interactive 3D neural interface & machine learning engineering portfolio.",
+      "Interactive 3D neural interface & machine learning engineering portfolio of Purusottam Dash.",
   },
   robots: {
     index: true,
@@ -79,8 +81,9 @@ export default function RootLayout({
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
-    name: "Purushothaman",
+    name: "Purusottam Dash",
     jobTitle: "AI/ML Engineer",
+    email: "purusottamdash0@gmail.com",
     knowsAbout: [
       "Artificial Intelligence",
       "Machine Learning",
@@ -92,10 +95,10 @@ export default function RootLayout({
       "NLP",
       "Generative AI",
     ],
-    url: "https://purushothaman-ai.vercel.app",
+    url: "https://puruxai.vercel.app",
     sameAs: [
-      "https://github.com",
-      "https://linkedin.com",
+      "https://github.com/puruxai",
+      "https://www.linkedin.com/in/purusottam-dash-b51a3a329",
     ],
   };
 

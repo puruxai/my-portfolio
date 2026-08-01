@@ -12,7 +12,7 @@ interface Message {
 export default function AIAssistant() {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
-    { sender: "ai", text: "Neural Assistant loaded. Ask me anything about Purushothaman's engineering background or project stack." }
+    { sender: "ai", text: "Neural Assistant loaded. Ask me anything about Purusottam Dash's engineering background or project stack." }
   ]);
   const [inputText, setInputText] = useState("");
   const [isTyping, setIsTyping] = useState(false);
@@ -51,15 +51,15 @@ export default function AIAssistant() {
       const lower = text.toLowerCase();
 
       if (lower.includes("stack") || lower.includes("skill") || lower.includes("languages")) {
-        reply = "Purushothaman's primary stack is Python. He builds models using PyTorch, TensorFlow, Scikit-learn, OpenCV, and YOLO, combined with FastAPI and Next.js for web deployment pipelines.";
+        reply = "Purusottam Dash's primary stack is Python. He builds models using PyTorch, TensorFlow, Scikit-learn, OpenCV, and YOLO, combined with FastAPI and Next.js for web deployment pipelines.";
       } else if (lower.includes("intern") || lower.includes("experience") || lower.includes("work")) {
         reply = "He has completed three technical internships: AI/ML Project Scholar at Edunet Foundation, AI/ML Technical Intern at Infosys Springboard, and Machine Learning Intern at Unified Mentor.";
       } else if (lower.includes("project") || lower.includes("work")) {
         reply = "His major projects are: 1. SwipeX (AI Job Discovery), 2. FitSync (Health Dashboard), 3. Mining impurity Prediction, 4. Smart City Traffic detection (YOLO), and 5. Fire & Smoke Segmentation (YOLOv8-Seg).";
       } else if (lower.includes("hire") || lower.includes("job") || lower.includes("contact")) {
-        reply = "Yes! Purushothaman is currently looking for AI/ML Engineering opportunities. You can use the Contact section at the bottom of the page or directly send an email via the form.";
+        reply = "Yes! Purusottam Dash is currently looking for AI/ML Engineering opportunities. You can use the Contact section at the bottom of the page or directly send an email via the form.";
       } else {
-        reply = "Interesting query. Purushothaman is specialized in Computer Vision (YOLO segmentation), Machine Learning prediction pipelines, and developing semantic search architectures. Let me know if you want to inspect a specific project code!";
+        reply = "Interesting query. Purusottam Dash is specialized in Computer Vision (YOLO segmentation), Machine Learning prediction pipelines, and developing semantic search architectures. Let me know if you want to inspect a specific project code!";
       }
 
       // Stream text effect

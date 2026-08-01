@@ -312,7 +312,7 @@ export default function Hero() {
 
           {/* Heading */}
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight">
-            Hi, I am <span className="bg-gradient-to-r from-primary via-emerald-400 to-accent bg-clip-text text-transparent text-glow-emerald">Purushothaman</span>
+            Hi, I am <span className="bg-gradient-to-r from-primary via-emerald-400 to-accent bg-clip-text text-transparent text-glow-emerald">Purusottam Dash</span>
           </h1>
 
           {/* Typing Subtext */}
@@ -396,7 +396,7 @@ export default function Hero() {
 
               {/* Hologram details */}
               <div className="flex flex-col items-center text-center font-mono">
-                <span className="text-white text-xs font-bold tracking-widest uppercase">PURUSHOTHAMAN</span>
+                <span className="text-white text-xs font-bold tracking-widest uppercase">PURUSOTTAM DASH</span>
                 <span className="text-primary text-[9px] tracking-wider">AI/ML ENGINEER // ID-2026</span>
               </div>
 

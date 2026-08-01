@@ -1,4 +1,4 @@
-# 🚀 Purusottam Dash — AI/ML Portfolio
+# 🚀 Purusottam Dash — AI/ML Engineer Portfolio
 
 <div align="center">
 
@@ -8,160 +8,60 @@
 
 Building intelligent, scalable, and impactful AI solutions through Machine Learning, Deep Learning, and Modern Web Technologies.
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-Live-success?style=for-the-badge)](#)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-blue?style=for-the-badge&logo=linkedin)](YOUR_LINKEDIN_URL)
-[![GitHub](https://img.shields.io/badge/GitHub-Follow-black?style=for-the-badge&logo=github)](https://github.com/YOUR_USERNAME)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-blue?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/purusottam-dash-b51a3a329)
+[![GitHub](https://img.shields.io/badge/GitHub-Follow-black?style=for-the-badge&logo=github)](https://github.com/puruxai)
+[![Email](https://img.shields.io/badge/Email-Contact-red?style=for-the-badge&logo=gmail)](mailto:purusottamdash0@gmail.com)
 
 </div>
 
 ---
 
-# 🌟 About
+## 🌟 About
 
-This repository contains my premium AI/ML portfolio website built with modern web technologies and immersive animations.
+This repository contains my production-grade AI/ML portfolio website built with modern web technologies, 3D Canvas visualizers, and interactive neural interfaces.
 
 The portfolio showcases my:
 
-- 🤖 AI & Machine Learning Projects
-- 🧠 Deep Learning Work
-- 👨‍💻 Professional Experience
-- 📜 Certifications
-- 💼 Technical Skills
-- 🚀 Open Source Contributions
-- 🏆 Achievements
+- 🤖 **AI & Machine Learning Projects**: SwipeX, FitSync, Mining Quality Prediction, Smart City Traffic, Fire & Smoke Segmentation
+- 🧠 **Deep Learning & Vision Models**: YOLOv8 Instance Segmentation, PyTorch, TensorFlow
+- 👨‍💻 **Professional Experience**: Edunet Foundation, Infosys Springboard, Unified Mentor
+- 📜 **Verified Credentials**: Google AI, IBM, Oracle, Anthropic, GCP, Forage, FutureSkills, Crio
+- 💼 **Technical Skill Matrix**: 3D Tag Sphere, SVG Capability Radar Chart, Interactive Matrix
 
 ---
 
-# ✨ Features
+## ⚡ Tech Stack & Architecture
 
-- 🎨 Premium futuristic UI
-- 🌌 Interactive animations
-- ⚡ Smooth scrolling
-- 💎 Glassmorphism design
-- 📱 Fully Responsive
-- 🌙 Dark Theme
-- 🚀 Fast Performance
-- 🎭 Micro Interactions
-- 🧠 AI-inspired visuals
-- 📄 Resume Download
-- 📬 Contact Section
+- **Core Framework**: Next.js 16 (App Router, Turbopack, TypeScript)
+- **3D & Visuals**: Three.js, `@react-three/fiber`, `@react-three/drei`
+- **Animations & Physics**: GSAP, Framer Motion, Lenis Smooth Scroll
+- **Audio Synthesizer**: Custom Web Audio API ambient hum & sound generator
+- **Design System**: Dark Futuristic Glassmorphism, Neon Green (`#00ff66`), Emerald (`#10b981`)
 
 ---
 
-# 🛠 Tech Stack
+## 🚀 Getting Started
 
-### Frontend
-
-- React
-- Next.js
-- TypeScript
-- Tailwind CSS
-
-### Animation
-
-- Framer Motion
-- GSAP
-- Three.js
-- React Three Fiber
-
-### UI
-
-- Shadcn UI
-- Lucide Icons
-
-### Tools
-
-- Git
-- GitHub
-- Vercel
-
----
-
-# 💻 Featured Projects
-
-## 🚀 SwipeX
-
-AI-powered job discovery platform featuring:
-
-- AI Resume Builder
-- ATS Resume Optimizer
-- AI Interview Coach
-- AI Career Coach
-- Semantic Job Matching
-
----
-
-## 💪 FitSync
-
-Smart AI Fitness Platform
-
-- Workout Planner
-- Nutrition Tracking
-- Progress Analytics
-- Health Dashboard
-
----
-
-## 🚦 Smart City Traffic Detection
-
-AI-powered traffic monitoring using Computer Vision.
-
----
-
-## ⛏ Mining Quality Prediction
-
-Machine Learning model for industrial quality prediction.
-
----
-
-## 🔥 Fire & Smoke Segmentation
-
-YOLOv8-based Computer Vision system for fire and smoke segmentation.
-
----
-
-# 📜 Certifications
-
-- Google AI
-- IBM SkillsBuild
-- Oracle AI Foundations
-- Anthropic AI Fluency
-- Google Cloud
-- FutureSkills Prime
-- Forage Virtual Experience
-- Crio
-
----
-
-# 💼 Experience
-
-- AI/ML Intern — Edunet Foundation
-- Data Analytics Intern — Infosys Springboard
-- AI/ML Intern — Unified Mentor
-
----
-
-# 🚀 Getting Started
-
-Clone the repository
+Clone the repository:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/my-portfolio.git
+git clone https://github.com/puruxai/my-portfolio.git
+cd my-portfolio
 ```
 
-Install dependencies
+Install dependencies:
 
 ```bash
 npm install
 ```
 
-Start development server
+Start development server:
 
 ```bash
 npm run dev
 ```
 
-Build for production
+Build for production:
 
 ```bash
 npm run build
@@ -169,46 +69,16 @@ npm run build
 
 ---
 
-# 📂 Project Structure
+## 📬 Contact Information
 
-```
-app/
-components/
-public/
-styles/
-hooks/
-lib/
-assets/
-```
-
----
-
-# 📈 Future Roadmap
-
-- AI Chat Assistant
-- Voice Navigation
-- Blog Section
-- Project Analytics
-- Interactive Dashboard
-- More AI Projects
-
----
-
-# 📬 Contact
-
-📧 Email:purusottamdash0@gmail.com
-
-💼 LinkedIn:https://www.linkedin.com/in/purusottam-dash-b51a3a329?utm_source=share_via&utm_content=profile&utm_medium=member_android
-
-🐙 GitHub:https://github.com/puruxai/my-portfolio.git
-
-🌐 Portfolio:https://purusottamdash.vercel.app/
+- 📧 **Email**: purusottamdash0@gmail.com
+- 💼 **LinkedIn**: [purusottam-dash-b51a3a329](https://www.linkedin.com/in/purusottam-dash-b51a3a329)
+- 🐙 **GitHub**: [puruxai](https://github.com/puruxai)
+- 🌐 **Repository**: [puruxai/my-portfolio](https://github.com/puruxai/my-portfolio)
 
 ---
 
 <div align="center">
-
-## ⭐ If you like this project, consider giving it a Star!
 
 Made with ❤️ by **Purusottam Dash**
 

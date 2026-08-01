@@ -289,7 +289,7 @@ export default function Projects() {
               </div>
               <div className="flex gap-3 font-mono text-[10px]">
                 <a
-                  href="https://github.com"
+                  href="https://github.com/puruxai"
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => Sound.playClick()}
