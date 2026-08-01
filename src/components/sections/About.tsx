@@ -201,7 +201,7 @@ export default function About() {
           <div className="absolute inset-0 hologram-scanline rounded-3xl pointer-events-none z-20 opacity-50" />
           <div className="absolute left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-primary to-transparent z-20 shadow-[0_0_20px_#00ff66] animate-[grid-move_3s_ease-in-out_infinite_alternate]" />
 
-          {/* Panel Header & Female Voice Assistant HUD Bar */}
+          {/* Panel Header & Voice Assistant HUD Bar */}
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-primary/20 pb-5 font-mono text-xs z-10">
             
             <div className="flex items-center gap-3">
