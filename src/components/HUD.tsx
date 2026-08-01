@@ -63,17 +63,18 @@ export default function HUD({ onOpenCommandPalette }: HUDProps) {
     setSpeechActive(true);
     Sound.playClick();
 
-    const text = "Welcome to the Neural Interface of our AI and Machine Learning Engineering showcase. Initializing systems. Particle fields stable. Explore the sections, ask the AI assistant, or trigger commands using Control K.";
+    const text = "Hello, and welcome. I am Purusottam Dash, an AI and Machine Learning Engineering Student passionate about building intelligent systems that solve real-world problems through Artificial Intelligence. My expertise includes Machine Learning, Deep Learning, Computer Vision, Generative AI, Python, TensorFlow, PyTorch, FastAPI, and modern AI development. This portfolio showcases my projects, internships, certifications, technical skills, and continuous learning journey. Thank you for visiting my portfolio. I hope you enjoy exploring my work.";
     const utterance = new SpeechSynthesisUtterance(text);
     
-    // Try to find a nice English voice
+    // Select professional male AI voice if available
     const voices = window.speechSynthesis.getVoices();
-    const premiumVoice = voices.find(
-      (v) => v.lang.includes("en-US") && (v.name.includes("Google") || v.name.includes("Natural"))
-    );
-    if (premiumVoice) utterance.voice = premiumVoice;
+    const maleVoice = voices.find(
+      (v) => v.lang.includes("en") && (v.name.includes("David") || v.name.includes("Male") || v.name.includes("Google") || v.name.includes("Natural"))
+    ) || voices.find((v) => v.lang.includes("en"));
+
+    if (maleVoice) utterance.voice = maleVoice;
     
-    utterance.rate = 1.0;
+    utterance.rate = 0.95;
     utterance.pitch = 0.95;
 
     utterance.onend = () => {
