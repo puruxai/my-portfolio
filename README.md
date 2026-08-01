@@ -196,11 +196,11 @@ assets/
 
 # 📬 Contact
 
-📧 Email: YOUR_EMAIL
+📧 Email:purusottamdash0@gmail.com
 
-💼 LinkedIn: YOUR_LINKEDIN_URL
+💼 LinkedIn:https://www.linkedin.com/in/purusottam-dash-b51a3a329?utm_source=share_via&utm_content=profile&utm_medium=member_android
 
-🐙 GitHub: https://github.com/YOUR_USERNAME
+🐙 GitHub:https://github.com/puruxai/my-portfolio.git
 
 🌐 Portfolio: YOUR_PORTFOLIO_URL
 
