@@ -79,8 +79,9 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
       <header className="fixed top-4 left-1/2 transform -translate-x-1/2 w-[90%] max-w-6xl glass-panel rounded-full z-40 px-6 py-3 flex items-center justify-between border border-primary/10 shadow-[0_4px_30px_rgba(0,0,0,0.4)]">
         <div className="flex items-center gap-2 cursor-pointer group" onClick={() => navigateTo("hero")}>
           <Terminal className="w-5 h-5 text-primary group-hover:rotate-12 transition-transform duration-300" />
-          <span className="font-mono text-sm tracking-wider font-bold">
-            NEURAL<span className="text-primary font-bold">.IO</span>
+          <span className="font-mono text-sm tracking-widest font-bold text-white relative flex items-center">
+            PURUX<span className="text-primary font-bold text-glow drop-shadow-[0_0_8px_#00ff66] animate-pulse">AI</span>
+            <span className="absolute inset-0 bg-gradient-to-r from-transparent via-primary/30 to-transparent w-full h-full animate-[grid-move_3s_ease-in-out_infinite_alternate] pointer-events-none opacity-40" />
           </span>
         </div>
 
