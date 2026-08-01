@@ -6,7 +6,7 @@ import { Layers, Terminal, Wrench, Globe2, BarChart2, ShieldCheck, Activity } fr
 
 interface SkillItem {
   name: string;
-  category: "languages" | "ai" | "web" | "tools";
+  category: "languages" | "ai" | "data" | "deployment";
   level: number;
   desc: string;
 }
@@ -17,34 +17,55 @@ export default function Skills() {
   const [hoveredSkill, setHoveredSkill] = useState<SkillItem | null>(null);
 
   const skills: SkillItem[] = [
-    { name: "Python", category: "languages", level: 98, desc: "Primary language for model training, scripts, and production pipelines." },
-    { name: "Java", category: "languages", level: 85, desc: "Object-oriented software development and algorithmic logic." },
-    { name: "SQL", category: "languages", level: 90, desc: "Relational queries, analytical aggregations, and feature extraction." },
-    { name: "TensorFlow", category: "ai", level: 92, desc: "Keras neural layers, computation graph optimizations, and model serialization." },
-    { name: "PyTorch", category: "ai", level: 96, desc: "Dynamic computational graphs, custom loss functions, and vision models." },
-    { name: "Scikit-learn", category: "ai", level: 94, desc: "Classical regression, random forests, clustering, and cross-validation." },
-    { name: "OpenCV", category: "ai", level: 95, desc: "Image filtering, bounding box computations, contour tracking, and video feeds." },
-    { name: "YOLOv8", category: "ai", level: 96, desc: "Real-time object detection and instance boundary segmentation." },
-    { name: "Pandas", category: "ai", level: 95, desc: "DataFrame transformations, feature scaling, and time-series resampling." },
-    { name: "NumPy", category: "ai", level: 96, desc: "Vectorized linear algebra computations and matrix operations." },
-    { name: "React", category: "web", level: 92, desc: "Client-side interactive state management and component lifecycle." },
-    { name: "Next.js", category: "web", level: 90, desc: "Full-stack App Router, server-rendered UIs, and static site optimization." },
-    { name: "Tailwind CSS", category: "web", level: 94, desc: "Custom glassmorphism design tokens, dark futuristic styling, and micro-interactions." },
-    { name: "FastAPI", category: "web", level: 92, desc: "High-performance asynchronous REST microservices for ML model endpoints." },
-    { name: "Git", category: "tools", level: 94, desc: "Distributed version control, branching models, and commit integrity." },
-    { name: "GitHub", category: "tools", level: 95, desc: "Repository management, CI/CD actions, and collaboration workflows." },
-    { name: "Docker", category: "tools", level: 88, desc: "Containerized environments for reproducible ML inference deployments." },
-    { name: "VS Code", category: "tools", level: 98, desc: "Primary IDE environment with custom linting and AI copilot extensions." },
+    // Languages
+    { name: "Python", category: "languages", level: 98, desc: "Primary engineering language for neural network models, feature engineering, and scripts." },
+    { name: "SQL", category: "languages", level: 92, desc: "Relational database queries, 16-phase migration schemas, and analytics aggregations." },
+    { name: "Java", category: "languages", level: 85, desc: "Object-oriented programming, data structures, and core software engineering." },
+
+    // AI & Deep Learning
+    { name: "TensorFlow", category: "ai", level: 94, desc: "Keras layers, Early Stopping, Model Checkpointing, and time-series model compilation." },
+    { name: "PyTorch", category: "ai", level: 96, desc: "Dynamic computational graphs, custom loss functions, and vision model pipelines." },
+    { name: "Scikit-learn", category: "ai", level: 95, desc: "Random forests, regression, classification evaluation metrics, and cross-validation." },
+    { name: "YOLOv8", category: "ai", level: 96, desc: "Real-time object detection and YOLOv8-Seg pixel-level instance boundary segmentation." },
+    { name: "OpenCV", category: "ai", level: 95, desc: "Image filtering, bounding boxes, video frame processing, and contour tracking." },
+    { name: "Keras", category: "ai", level: 92, desc: "Sequential neural network layers, dense activations, and optimization callbacks." },
+    { name: "Transformers", category: "ai", level: 94, desc: "Sentence-transformers embeddings, BERT semantic matching, and LLM fine-tuning." },
+    { name: "GAN", category: "ai", level: 88, desc: "Generative Adversarial Networks for synthetic data generation and latent sampling." },
+    { name: "Autoencoder", category: "ai", level: 90, desc: "Dimensionality reduction, latent space representation, and feature compression." },
+    { name: "Attention", category: "ai", level: 92, desc: "Self-attention mechanisms, multi-head attention weights, and transformer models." },
+    { name: "LSTM", category: "ai", level: 95, desc: "Long Short-Term Memory networks for 30-day ahead AQI time-series forecasting." },
+    { name: "GRU", category: "ai", level: 93, desc: "Gated Recurrent Units for sequential temporal trend prediction." },
+    { name: "CNN", category: "ai", level: 96, desc: "Convolutional neural feature maps, pooling layers, and spatial image classification." },
+
+    // Data
+    { name: "Pandas", category: "data", level: 96, desc: "DataFrames, missing-value handling, feature engineering, and time-series resampling." },
+    { name: "NumPy", category: "data", level: 96, desc: "Vectorized array computations, linear algebra operations, and matrix scaling." },
+    { name: "Plotly", category: "data", level: 92, desc: "Interactive data visualization charts and 3D AQI forecast dashboards." },
+    { name: "Matplotlib", category: "data", level: 94, desc: "Exploratory data analysis plots, loss curve tracking, and residual evaluation." },
+    { name: "EDA", category: "data", level: 95, desc: "Exploratory data analysis, outlier detection, distribution profiling, and correlations." },
+
+    // Deployment & Web
+    { name: "React", category: "deployment", level: 94, desc: "Component architecture, interactive state management, and responsive UIs." },
+    { name: "Vite", category: "deployment", level: 92, desc: "Fast frontend module bundling and PWA asset optimization." },
+    { name: "Tailwind", category: "deployment", level: 95, desc: "Glassmorphism styling, dark futuristic theme tokens, and dynamic animations." },
+    { name: "FastAPI", category: "deployment", level: 94, desc: "High-performance asynchronous REST microservices for ML model endpoints." },
+    { name: "Supabase", category: "deployment", level: 90, desc: "Postgres database backend, real-time subscriptions, and authentication." },
+    { name: "Docker", category: "deployment", level: 88, desc: "Containerized environments for reproducible ML inference deployments." },
+    { name: "JWT", category: "deployment", level: 90, desc: "JSON Web Tokens authentication for REST API security." },
+    { name: "SQLite", category: "deployment", level: 90, desc: "Lightweight transactional database storage for local applications." },
+    { name: "PostgreSQL", category: "deployment", level: 92, desc: "Production relational database management and complex SQL schemas." },
+    { name: "GitHub Actions", category: "deployment", level: 92, desc: "Automated CI/CD workflows, build verification, and deployment pipelines." },
+    { name: "Render", category: "deployment", level: 90, desc: "Cloud deployment platform for FastAPI microservices and Docker containers." },
+    { name: "Vercel", category: "deployment", level: 94, desc: "Global edge deployment for Next.js and React frontend applications." }
   ];
 
-  // Radar Chart axes parameters
   const radarCategories = [
     { label: "Deep Learning", val: 96 },
     { label: "Computer Vision", val: 95 },
-    { label: "NLP & GenAI", val: 92 },
-    { label: "Data Pipeline", val: 94 },
-    { label: "MLOps & Docker", val: 88 },
-    { label: "Fullstack Web", val: 90 },
+    { label: "GenAI & LLMs", val: 94 },
+    { label: "Data Science", val: 96 },
+    { label: "Deployment & DevOps", val: 92 },
+    { label: "Languages & SQL", val: 95 },
   ];
 
   // 3D Tag Cloud Sphere logic
@@ -86,7 +107,7 @@ export default function Skills() {
           case "ai":
             this.color = "#10b981";
             break;
-          case "web":
+          case "data":
             this.color = "#38bdf8";
             break;
           default:
@@ -121,14 +142,14 @@ export default function Skills() {
         this.cx = width / 2 + this.x * this.scale;
         this.cy = height / 2 + this.y * this.scale;
 
-        c.font = `bold ${Math.round(10 + 6 * this.scale)}px monospace`;
+        c.font = `bold ${Math.round(9 + 5 * this.scale)}px monospace`;
         const textWidth = c.measureText(this.item.name).width;
 
         const isHovered =
-          mousePos.x > this.cx - textWidth / 2 - 10 &&
-          mousePos.x < this.cx + textWidth / 2 + 10 &&
-          mousePos.y > this.cy - 12 &&
-          mousePos.y < this.cy + 12 &&
+          mousePos.x > this.cx - textWidth / 2 - 8 &&
+          mousePos.x < this.cx + textWidth / 2 + 8 &&
+          mousePos.y > this.cy - 10 &&
+          mousePos.y < this.cy + 10 &&
           this.z < 80;
 
         if (isHovered) {
@@ -150,7 +171,7 @@ export default function Skills() {
           c.fillStyle = "rgba(2, 4, 10, 0.9)";
           c.lineWidth = 1;
           c.beginPath();
-          c.roundRect(this.cx - textWidth / 2 - 8, this.cy - 11, textWidth + 16, 22, 4);
+          c.roundRect(this.cx - textWidth / 2 - 6, this.cy - 10, textWidth + 12, 20, 4);
           c.fill();
           c.stroke();
           c.fillStyle = "#00ff66";
@@ -190,13 +211,8 @@ export default function Skills() {
       rx = 0.002;
     };
 
-    const onClick = () => {
-      if (hoveredSkill) Sound.playClick();
-    };
-
     canvas.addEventListener("mousemove", onMouseMove);
     canvas.addEventListener("mouseleave", onMouseLeave);
-    canvas.addEventListener("click", onClick);
 
     let activeSkill: SkillItem | null = null;
     const activeSkillCallback = (item: SkillItem | null) => {
@@ -230,7 +246,6 @@ export default function Skills() {
       cancelAnimationFrame(animId);
       canvas.removeEventListener("mousemove", onMouseMove);
       canvas.removeEventListener("mouseleave", onMouseLeave);
-      canvas.removeEventListener("click", onClick);
     };
   }, [viewMode, hoveredSkill]);
 
@@ -239,23 +254,23 @@ export default function Skills() {
       <div className="absolute inset-0 bg-[#02040a] pointer-events-none z-0" />
       <div className="absolute bottom-[20%] left-[-10%] w-[35%] h-[35%] bg-primary/5 blur-[120px] rounded-full pointer-events-none z-0" />
 
-      <div className="relative z-10 w-full max-w-5xl flex flex-col gap-12">
+      <div className="relative z-10 w-full max-w-6xl flex flex-col gap-12">
         
-        {/* Section Header & Mode Switcher */}
+        {/* Header */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
           <div className="flex flex-col gap-4 text-left">
-            <div className="font-mono text-xs text-primary uppercase tracking-widest">// NEURAL SKILLS SYSTEM</div>
+            <div className="font-mono text-xs text-primary uppercase tracking-widest">// SKILL CATEGORIZATION MATRIX</div>
             <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-white">
-              Skill <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent text-glow-emerald">Architecture</span> Matrix
+              Technical <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent text-glow-emerald">Capability</span> Systems
             </h2>
             <div className="w-20 h-[2px] bg-gradient-to-r from-primary to-accent mt-1" />
           </div>
 
-          {/* Mode Switcher buttons */}
+          {/* Mode Switcher */}
           <div className="flex glass-panel rounded-lg p-1 border border-primary/15 font-mono text-xs">
             <button
               onClick={() => { Sound.playClick(); setViewMode("3d"); }}
-              className={`px-4 py-2 rounded-md transition-all flex items-center gap-2 ${
+              className={`px-4 py-2 rounded-md transition-all flex items-center gap-2 cursor-pointer ${
                 viewMode === "3d" ? "bg-primary text-black font-bold shadow-[0_0_10px_#00ff66]" : "text-zinc-400 hover:text-white"
               }`}
             >
@@ -265,7 +280,7 @@ export default function Skills() {
 
             <button
               onClick={() => { Sound.playClick(); setViewMode("radar"); }}
-              className={`px-4 py-2 rounded-md transition-all flex items-center gap-2 ${
+              className={`px-4 py-2 rounded-md transition-all flex items-center gap-2 cursor-pointer ${
                 viewMode === "radar" ? "bg-primary text-black font-bold shadow-[0_0_10px_#00ff66]" : "text-zinc-400 hover:text-white"
               }`}
             >
@@ -275,7 +290,7 @@ export default function Skills() {
 
             <button
               onClick={() => { Sound.playClick(); setViewMode("matrix"); }}
-              className={`px-4 py-2 rounded-md transition-all flex items-center gap-2 ${
+              className={`px-4 py-2 rounded-md transition-all flex items-center gap-2 cursor-pointer ${
                 viewMode === "matrix" ? "bg-primary text-black font-bold shadow-[0_0_10px_#00ff66]" : "text-zinc-400 hover:text-white"
               }`}
             >
@@ -288,10 +303,10 @@ export default function Skills() {
         {/* WORKSPACE AREA */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           
-          {/* Main Visualizer Panel */}
+          {/* Visualizer Panel */}
           <div className="lg:col-span-7 flex items-center justify-center min-h-[460px]">
             
-            {/* MODE 1: 3D Tag Cloud Sphere */}
+            {/* MODE 1: 3D Tag Sphere */}
             {viewMode === "3d" && (
               <div className="relative flex items-center justify-center">
                 <canvas ref={canvasRef} className="max-w-full w-[450px] h-[450px] rounded-full cursor-grab active:cursor-grabbing" />
@@ -300,18 +315,17 @@ export default function Skills() {
 
             {/* MODE 2: Radar Chart Vector */}
             {viewMode === "radar" && (
-              <div className="glass-panel rounded-lg p-6 border border-primary/10 w-full max-w-md flex flex-col items-center justify-center relative min-h-[420px] bg-black/40">
-                <span className="absolute top-4 left-4 font-mono text-[9px] text-zinc-500 uppercase">// COGNITIVE_CAPABILITY_RADAR.svg</span>
+              <div className="glass-panel rounded-xl p-6 border border-primary/10 w-full max-w-md flex flex-col items-center justify-center relative min-h-[420px] bg-black/40">
+                <span className="absolute top-4 left-4 font-mono text-[9px] text-zinc-500 uppercase">// VECTOR_CAPABILITY_RADAR.svg</span>
                 
                 <svg className="w-72 h-72 overflow-visible" viewBox="0 0 200 200">
                   <defs>
                     <radialGradient id="radarGlow" cx="50%" cy="50%" r="50%">
-                      <stop offset="0%" stopColor="#00ff66" stopOpacity="0.3" />
+                      <stop offset="0%" stopColor="#00ff66" stopOpacity="0.35" />
                       <stop offset="100%" stopColor="#10b981" stopOpacity="0.05" />
                     </radialGradient>
                   </defs>
 
-                  {/* Concentric radar web rings */}
                   {[0.2, 0.4, 0.6, 0.8, 1.0].map((r, i) => (
                     <polygon
                       key={i}
@@ -327,7 +341,6 @@ export default function Skills() {
                     />
                   ))}
 
-                  {/* Axis lines */}
                   {radarCategories.map((cat, idx) => {
                     const angle = (Math.PI * 2 * idx) / radarCategories.length - Math.PI / 2;
                     const x = 100 + Math.cos(angle) * 80;
@@ -350,7 +363,6 @@ export default function Skills() {
                     );
                   })}
 
-                  {/* Value Polygon */}
                   <polygon
                     points={radarCategories.map((cat, idx) => {
                       const angle = (Math.PI * 2 * idx) / radarCategories.length - Math.PI / 2;
@@ -373,12 +385,12 @@ export default function Skills() {
 
             {/* MODE 3: Matrix Grid */}
             {viewMode === "matrix" && (
-              <div className="w-full grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono text-xs">
-                {skills.slice(0, 8).map((sk, i) => (
+              <div className="w-full grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono text-xs max-h-[460px] overflow-y-auto pr-2">
+                {skills.map((sk, i) => (
                   <div
                     key={i}
                     onMouseEnter={() => { Sound.playHover(); setHoveredSkill(sk); }}
-                    className="glass-panel glass-panel-hover rounded-lg p-3.5 border border-primary/10 flex flex-col gap-2 cursor-pointer"
+                    className="glass-panel glass-panel-hover rounded-xl p-3.5 border border-primary/10 flex flex-col gap-2 cursor-pointer bg-black/50"
                   >
                     <div className="flex justify-between items-center text-white font-bold text-[11px]">
                       <span>{sk.name}</span>
@@ -397,21 +409,20 @@ export default function Skills() {
           {/* Right Column: Skill Inspector Card */}
           <div className="lg:col-span-5 flex flex-col gap-6 font-mono text-xs">
             
-            {/* Category legend */}
-            <div className="glass-panel rounded-lg p-5 border border-primary/10 flex flex-col gap-3">
+            <div className="glass-panel rounded-xl p-5 border border-primary/10 flex flex-col gap-3 bg-black/60">
               <span className="text-white font-bold tracking-wider text-[10px] uppercase border-b border-primary/10 pb-2">
-                // SYSTEM DOMAIN MAPPING
+                // SYSTEM CATEGORY MAPPING
               </span>
-              <div className="grid grid-cols-2 gap-2 text-[10px]">
-                <div className="flex items-center gap-2"><span className="w-2 h-2 rounded-full bg-primary" /><span className="text-zinc-400">Languages (Python, Java...)</span></div>
-                <div className="flex items-center gap-2"><span className="w-2 h-2 rounded-full bg-[#10b981]" /><span className="text-zinc-400">AI / ML Frameworks</span></div>
-                <div className="flex items-center gap-2"><span className="w-2 h-2 rounded-full bg-[#38bdf8]" /><span className="text-zinc-400">Web & Rest APIs</span></div>
-                <div className="flex items-center gap-2"><span className="w-2 h-2 rounded-full bg-[#a78bfa]" /><span className="text-zinc-400">Tools & MLOps</span></div>
+              <div className="grid grid-cols-2 gap-2.5 text-[10px]">
+                <div className="flex items-center gap-2"><span className="w-2 h-2 rounded-full bg-primary" /><span className="text-zinc-300">Languages (Python, SQL, Java)</span></div>
+                <div className="flex items-center gap-2"><span className="w-2 h-2 rounded-full bg-[#10b981]" /><span className="text-zinc-300">AI & Deep Learning</span></div>
+                <div className="flex items-center gap-2"><span className="w-2 h-2 rounded-full bg-[#38bdf8]" /><span className="text-zinc-300">Data Analytics & EDA</span></div>
+                <div className="flex items-center gap-2"><span className="w-2 h-2 rounded-full bg-[#a78bfa]" /><span className="text-zinc-300">Deployment & DevOps</span></div>
               </div>
             </div>
 
-            {/* Hover Inspector Box */}
-            <div className="glass-panel rounded-lg p-6 border border-primary/20 min-h-[160px] flex flex-col justify-center gap-3 relative overflow-hidden bg-primary/5">
+            {/* Inspector Box */}
+            <div className="glass-panel rounded-xl p-6 border border-primary/20 min-h-[170px] flex flex-col justify-center gap-3 relative overflow-hidden bg-primary/5">
               {hoveredSkill ? (
                 <>
                   <div className="flex justify-between items-center border-b border-primary/10 pb-2">
@@ -419,7 +430,7 @@ export default function Skills() {
                       <Terminal className="w-4 h-4" />
                       {hoveredSkill.name}
                     </span>
-                    <span className="bg-primary/10 border border-primary/20 text-primary text-[10px] px-2 py-0.5 rounded font-bold">
+                    <span className="bg-primary/10 border border-primary/20 text-primary text-[10px] px-2.5 py-0.5 rounded font-bold">
                       {hoveredSkill.level}% PROFICIENCY
                     </span>
                   </div>
@@ -434,7 +445,7 @@ export default function Skills() {
               ) : (
                 <div className="text-zinc-500 font-sans text-center flex flex-col items-center gap-2 py-4">
                   <Wrench className="w-5 h-5 text-zinc-600 animate-bounce" />
-                  <span>Hover or click on any tag / node to inspect technical parameters.</span>
+                  <span>Hover or click on any tag or node to inspect technical parameters.</span>
                 </div>
               )}
             </div>

@@ -23,15 +23,15 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://puruxai.vercel.app"),
   title: {
-    default: "Purusottam Dash | AI/ML Engineer & Generative AI Specialist",
+    default: "Purusottam Dash | AI/ML Engineering Student",
     template: "%s | Purusottam Dash - AI/ML Engineer",
   },
   description:
-    "Cinematic interactive AI/ML Engineer portfolio of Purusottam Dash showcasing PyTorch, TensorFlow, Computer Vision (YOLOv8), NLP, and production ML pipelines.",
+    "Production-grade interactive AI/ML Engineer portfolio of Purusottam Dash showcasing PyTorch, TensorFlow, Computer Vision (YOLOv8), NLP, AQI Forecasting, and Full-Stack AI microservices.",
   keywords: [
     "Purusottam Dash",
     "puruxai",
-    "AI Engineer",
+    "AI/ML Engineering Student",
     "Machine Learning Engineer",
     "Deep Learning",
     "Computer Vision",
@@ -41,6 +41,8 @@ export const metadata: Metadata = {
     "Generative AI",
     "NLP",
     "FastAPI",
+    "Bhubaneswar India",
+    "ITER SOA University",
     "Next.js Portfolio",
   ],
   authors: [{ name: "Purusottam Dash" }],
@@ -49,16 +51,25 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://puruxai.vercel.app",
-    title: "Purusottam Dash | AI/ML Engineer & Generative AI Specialist",
+    title: "Purusottam Dash | AI/ML Engineering Student",
     description:
-      "Award-worthy interactive portfolio of Purusottam Dash featuring real-time 3D visualizers, machine learning pipelines, and vision models.",
+      "Award-worthy interactive portfolio of Purusottam Dash featuring real-time 3D neural visualizers, machine learning pipelines, and computer vision models.",
     siteName: "Purusottam Dash Portfolio",
+    images: [
+      {
+        url: "/profile.jpg",
+        width: 800,
+        height: 800,
+        alt: "Purusottam Dash - AI/ML Engineering Student",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Purusottam Dash | AI/ML Engineer",
+    title: "Purusottam Dash | AI/ML Engineering Student",
     description:
       "Interactive 3D neural interface & machine learning engineering portfolio of Purusottam Dash.",
+    images: ["/profile.jpg"],
   },
   robots: {
     index: true,
@@ -82,18 +93,26 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "Person",
     name: "Purusottam Dash",
-    jobTitle: "AI/ML Engineer",
+    jobTitle: "AI/ML Engineering Student",
     email: "purusottamdash0@gmail.com",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Bhubaneswar",
+      addressRegion: "Odisha",
+      addressCountry: "India",
+    },
+    alumniOf: "Institute of Technical Education and Research (ITER), Siksha 'O' Anusandhan (SOA) University",
     knowsAbout: [
       "Artificial Intelligence",
       "Machine Learning",
       "Deep Learning",
       "Computer Vision",
+      "YOLOv8",
       "PyTorch",
       "TensorFlow",
-      "YOLOv8",
-      "NLP",
       "Generative AI",
+      "FastAPI",
+      "React",
     ],
     url: "https://puruxai.vercel.app",
     sameAs: [

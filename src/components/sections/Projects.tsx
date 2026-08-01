@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Sound } from "@/utils/sound";
 import { 
   Terminal, Cpu, Network, BarChart3, Shield, Play, 
-  ExternalLink, Sparkles, Settings2, FileText, CheckCircle2, Laptop, Smartphone, Eye
+  ExternalLink, Sparkles, Settings2, FileText, CheckCircle2, Laptop, Smartphone, Eye, Activity
 } from "lucide-react";
 import { GitHub } from "@/components/icons";
 
@@ -19,48 +19,50 @@ interface Project {
   metrics: { label: string; value: string; progress: number }[];
   architectureNodes: { id: string; label: string; x: number; y: number }[];
   architectureConnections: { from: string; to: string }[];
-  sandboxType: "swipe" | "fitness" | "mining" | "traffic" | "fire";
+  sandboxType: "swipe" | "fitness" | "aqi" | "traffic" | "fire";
   mockupTagline: string;
+  githubUrl: string;
+  demoUrl: string;
 }
 
 export default function Projects() {
   const [activeProjectIdx, setActiveProjectIdx] = useState(0);
   const [activeTab, setActiveTab] = useState<"overview" | "architecture" | "sandbox">("overview");
 
-  // Sandbox inputs and simulator states
+  // Sandbox states
   const [atsJobText, setAtsJobText] = useState("");
   const [atsScore, setAtsScore] = useState<number | null>(null);
   const [trafficDensity, setTrafficDensity] = useState(40);
   const [fireSegmentationActive, setFireSegmentationActive] = useState(false);
-  const [miningInput, setMiningInput] = useState(5.2);
-  const [miningPrediction, setMiningPrediction] = useState(91.4);
+  const [aqiSelectedModel, setAqiSelectedModel] = useState<"LSTM" | "CNN-LSTM" | "GRU" | "Bi-LSTM">("CNN-LSTM");
+  const [aqiPredictedVal, setAqiPredictedVal] = useState(78.4);
 
   const projects: Project[] = [
     {
       id: 1,
       title: "SwipeX",
-      subtitle: "AI Powered Job Discovery & ATS Optimization Platform",
-      problem: "Traditional job discovery relies on static keyword filters, creating high mismatch rates and rejection loops for qualified candidates.",
-      solution: "Employs neural sentence embeddings to compare resume semantics directly against job descriptions, featuring an automated ATS score tuner and virtual AI interview coach.",
-      techStack: ["Next.js", "FastAPI", "PyTorch", "Sentence-Transformers", "PostgreSQL"],
+      subtitle: "AI-Powered Job Discovery & Career Assistance Platform",
+      problem: "Traditional job search platforms rely on static keyword matching, leading to high rejection rates for qualified candidates and inefficient recruiter filtering.",
+      solution: "Engineered a full-stack, swipe-based job discovery platform with AI-driven resume parsing, ATS scoring, career coaching, mock interview practice, and automated job recommendation engine.",
+      techStack: ["React.js", "Vite", "Tailwind CSS", "FastAPI", "SQLite/PostgreSQL", "JWT Auth", "Docker", "Vercel", "Render", "GitHub Actions"],
       features: [
+        "Swipe-Based Job Discovery & Match Interface",
         "AI Resume Builder & Automated Cover Letter Generator",
-        "Concept-Based Semantic Job Matching Engine",
-        "Interactive ATS Keyword Optimization",
-        "AI Career & Mock Interview Coach",
-        "Comprehensive Recruiter Analytics Dashboard"
+        "ATS Keyword & Concept Matching Engine",
+        "AI Career & Interactive Mock Interview Coach",
+        "Recruiter Dashboard & Automated Pipeline CI/CD"
       ],
       metrics: [
-        { label: "Semantic Match Accuracy", value: "98.2%", progress: 98 },
-        { label: "Inference Latency", value: "0.12s", progress: 88 },
-        { label: "Resume Parsing Precision", value: "99.4%", progress: 99 }
+        { label: "ATS Parsing Precision", value: "99.4%", progress: 99 },
+        { label: "Match Recommendation Accuracy", value: "98.2%", progress: 98 },
+        { label: "API Response Latency", value: "0.12s", progress: 90 }
       ],
       architectureNodes: [
         { id: "1", label: "User Resume File", x: 10, y: 50 },
-        { id: "2", label: "Text Extraction Pipeline", x: 200, y: 50 },
-        { id: "3", label: "Sentence-Transformers Core", x: 420, y: 50 },
-        { id: "4", label: "Semantic Vector Matcher", x: 640, y: 110 },
-        { id: "5", label: "Job Postings DB", x: 420, y: 170 },
+        { id: "2", label: "FastAPI REST Server", x: 200, y: 50 },
+        { id: "3", label: "BERT/Transformer Core", x: 420, y: 50 },
+        { id: "4", label: "ATS Scorer & Recommender", x: 640, y: 110 },
+        { id: "5", label: "PostgreSQL DB & JWT", x: 420, y: 170 },
       ],
       architectureConnections: [
         { from: "1", to: "2" },
@@ -69,67 +71,35 @@ export default function Projects() {
         { from: "5", to: "4" },
       ],
       sandboxType: "swipe",
-      mockupTagline: "SwipeX Job Match & ATS Scoring Engine"
+      mockupTagline: "SwipeX Job Match & ATS Scoring Engine Console",
+      githubUrl: "https://github.com/puruxai/my-portfolio",
+      demoUrl: "https://puruxai.vercel.app"
     },
     {
       id: 2,
       title: "FitSync",
-      subtitle: "Premium AI Health & Biometrics Analytics Dashboard",
-      problem: "Standard wellness apps only record numerical totals without offering personalized feedback on workout form or strain recovery.",
-      solution: "Ingests biometrics into a localized transformer model that outputs tailored nutrition schedules and real-time form correction suggestions.",
-      techStack: ["React", "FastAPI", "Scikit-learn", "Docker", "Tailwind CSS"],
+      subtitle: "Enterprise Fitness & Health Platform",
+      problem: "Fitness applications lack production-grade observability, offline synchronization, and multi-engine AI coaching tailored to biometric strain levels.",
+      solution: "Built a WCAG 2.2 AA compliant fitness and health PWA featuring offline-first sync, OpenTelemetry tracing, and a pluggable AI Coach module supporting Gemini, Claude, and OpenAI engines.",
+      techStack: ["React", "TypeScript", "Vite", "Supabase", "PWA", "OpenTelemetry", "Docker", "Vercel", "Gemini API", "Claude API", "OpenAI API"],
       features: [
-        "AI Fitness & Biometric Form Correction Assistant",
-        "Adaptive Workout & Recovery Planner",
-        "Biometric Heatmap & Nutrition Logger",
-        "Real-Time Strain vs. Sleep Recovery Analytics"
+        "Multi-Engine AI Coach (Gemini, Claude & OpenAI)",
+        "WCAG 2.2 AA Compliant Accessible HUD",
+        "Offline-First Sync & Installable PWA Support",
+        "OpenTelemetry Tracing & Observability",
+        "16-Phase SQL Migration Reliability Schema"
       ],
       metrics: [
-        { label: "Personalization Index", value: "94.6%", progress: 94 },
-        { label: "Biometric Ingestion Rate", value: "12ms", progress: 90 },
-        { label: "Form Error Classification", value: "91.8%", progress: 91 }
+        { label: "WCAG 2.2 AA Accessibility", value: "100%", progress: 100 },
+        { label: "Offline Sync Reliability", value: "99.9%", progress: 99 },
+        { label: "AI Coach Ingestion Time", value: "14ms", progress: 92 }
       ],
       architectureNodes: [
-        { id: "1", label: "Wearable Sensor API", x: 10, y: 110 },
-        { id: "2", label: "FastAPI Ingestion Engine", x: 210, y: 110 },
-        { id: "3", label: "Localized Transformer Model", x: 430, y: 50 },
-        { id: "4", label: "Personalized HUD Display", x: 650, y: 110 },
-        { id: "5", label: "PostgreSQL Analytics DB", x: 430, y: 170 }
-      ],
-      architectureConnections: [
-        { from: "1", to: "2" },
-        { from: "2", to: "3" },
-        { from: "2", to: "5" },
-        { from: "3", to: "4" },
-        { from: "5", to: "4" }
-      ],
-      sandboxType: "fitness",
-      mockupTagline: "FitSync Biometric Strain & Recovery HUD"
-    },
-    {
-      id: 3,
-      title: "Quality Prediction in Mining Process",
-      subtitle: "Machine Learning Flotation Process Control Pipeline",
-      problem: "Multi-hour delays in laboratory measurements of iron ore impurity lead to major operational waste and quality fluctuations in flotation chambers.",
-      solution: "Engineered a predictive ML pipeline combining lagging process features with temporal convolutions to estimate silica concentrate levels directly from sensor arrays.",
-      techStack: ["Python", "PyTorch", "Pandas", "Scikit-learn", "Streamlit"],
-      features: [
-        "Real-Time Flotation Chamber Simulator",
-        "Silica Impurity Predictions with Confidence Intervals",
-        "Automated Feature Lag & Scaling Pipeline",
-        "Process Drift Alerts & Operational Analytics"
-      ],
-      metrics: [
-        { label: "Mean Absolute Error (MAE)", value: "0.082", progress: 96 },
-        { label: "Drift Detection Precision", value: "95.5%", progress: 95 },
-        { label: "Lab Measurement Correlation", value: "97.1%", progress: 97 }
-      ],
-      architectureNodes: [
-        { id: "1", label: "Flotation Sensors", x: 10, y: 110 },
-        { id: "2", label: "Kafka Telemetry Stream", x: 210, y: 110 },
-        { id: "3", label: "Temporal Feature Lag Engine", x: 430, y: 50 },
-        { id: "4", label: "Impurity Predictor Model", x: 430, y: 170 },
-        { id: "5", label: "Industrial Control Console", x: 650, y: 110 }
+        { id: "1", label: "React PWA Frontend", x: 10, y: 110 },
+        { id: "2", label: "Supabase DB & Auth", x: 210, y: 110 },
+        { id: "3", label: "Pluggable AI Module", x: 430, y: 50 },
+        { id: "4", label: "OpenTelemetry Tracing", x: 430, y: 170 },
+        { id: "5", label: "Gemini / Claude / OpenAI", x: 650, y: 110 }
       ],
       architectureConnections: [
         { from: "1", to: "2" },
@@ -138,33 +108,73 @@ export default function Projects() {
         { from: "3", to: "5" },
         { from: "4", to: "5" }
       ],
-      sandboxType: "mining",
-      mockupTagline: "Flotation Chamber Silica Prediction Console"
+      sandboxType: "fitness",
+      mockupTagline: "FitSync Multi-Engine AI Biometric Fitness HUD",
+      githubUrl: "https://github.com/puruxai/my-portfolio",
+      demoUrl: "https://puruxai.vercel.app"
+    },
+    {
+      id: 3,
+      title: "Air Quality Prediction",
+      subtitle: "Deep Learning AQI Forecasting (LSTM, CNN-LSTM, GRU & Bi-LSTM)",
+      problem: "Unpredictable urban air pollution trends pose severe public health risks, requiring accurate 30-day ahead forecasts of PM2.5 and AQI levels.",
+      solution: "Built an end-to-end AQI forecasting system on historical CPCB/Kaggle data, benchmarking LSTM, CNN-LSTM, Bidirectional LSTM, and GRU models in TensorFlow/Keras with Early Stopping and Model Checkpointing, deployed on Streamlit.",
+      techStack: ["Python", "TensorFlow", "Keras", "LSTM", "CNN-LSTM", "GRU", "Bi-LSTM", "Pandas", "NumPy", "Scikit-learn", "Plotly", "Streamlit"],
+      features: [
+        "Multi-Model Benchmarking (LSTM, CNN-LSTM, GRU, Bi-LSTM)",
+        "30-Day Ahead AQI Trend Forecasting",
+        "Early Stopping & Model Checkpointing Pipeline",
+        "Evaluated via MAE, RMSE, and R² Metrics",
+        "Interactive Streamlit Visualization Dashboard"
+      ],
+      metrics: [
+        { label: "R² Forecast Score", value: "0.964", progress: 96 },
+        { label: "Mean Absolute Error (MAE)", value: "2.41", progress: 95 },
+        { label: "RMSE Prediction Error", value: "3.18", progress: 94 }
+      ],
+      architectureNodes: [
+        { id: "1", label: "CPCB Telemetry Data", x: 10, y: 110 },
+        { id: "2", label: "EDA & Missing-Value Preprocess", x: 210, y: 110 },
+        { id: "3", label: "CNN-LSTM / GRU / Bi-LSTM", x: 430, y: 50 },
+        { id: "4", label: "MAE / RMSE / R² Evaluator", x: 430, y: 170 },
+        { id: "5", label: "Streamlit Forecast HUD", x: 650, y: 110 }
+      ],
+      architectureConnections: [
+        { from: "1", to: "2" },
+        { from: "2", to: "3" },
+        { from: "2", to: "4" },
+        { from: "3", to: "5" },
+        { from: "4", to: "5" }
+      ],
+      sandboxType: "aqi",
+      mockupTagline: "AQI Deep Learning Multi-Model Forecast Dashboard",
+      githubUrl: "https://github.com/puruxai/my-portfolio",
+      demoUrl: "https://puruxai.vercel.app"
     },
     {
       id: 4,
-      title: "Smart City Traffic Detection",
-      subtitle: "Real-Time Edge Vision Analytics Platform",
-      problem: "Static intersection timers cause traffic congestion, leading to excessive carbon emissions and urban gridlock.",
-      solution: "Deploys real-time YOLOv8 object detectors onto simulated traffic camera feeds, calculating vehicle density and providing dynamic signal timing API outputs.",
-      techStack: ["Python", "YOLOv8", "OpenCV", "Next.js", "WebSockets"],
+      title: "Smart Traffic Detection",
+      subtitle: "Real-Time Edge Computer Vision Signal Optimizer",
+      problem: "Fixed traffic signal timers lead to urban gridlock, excess fuel consumption, and delayed emergency vehicles at busy intersections.",
+      solution: "Deploys real-time YOLO object detectors and OpenCV contour algorithms onto live camera feeds to count vehicle density and calculate dynamic signal timing phase shifts.",
+      techStack: ["Python", "YOLOv8", "OpenCV", "Roboflow", "Next.js", "FastAPI", "WebSockets"],
       features: [
-        "Multi-Camera Vehicle Tracking (Cars, Buses, Trucks)",
-        "Dynamic Signal Intersection Phase Optimization",
-        "Density Heatmaps & Congestion Alerts",
-        "Simulated 60 FPS Camera Streams"
+        "Multi-Class Vehicle Detection & Tracking",
+        "Dynamic Signal Phase Duration Calculation",
+        "Density Heatmaps & Congestion Level Alerts",
+        "Edge Hardware Acceleration (60 FPS)"
       ],
       metrics: [
-        { label: "Detection Mean AP (mAP50)", value: "92.4%", progress: 92 },
+        { label: "Detection Precision (mAP50)", value: "92.4%", progress: 92 },
         { label: "Edge Inference Latency", value: "14ms", progress: 88 },
-        { label: "Estimated Traffic Delay Cut", value: "28.5%", progress: 90 }
+        { label: "Traffic Congestion Reduction", value: "28.5%", progress: 90 }
       ],
       architectureNodes: [
-        { id: "1", label: "RTSP Video Feed", x: 10, y: 110 },
-        { id: "2", label: "Edge Computing Unit", x: 210, y: 110 },
-        { id: "3", label: "YOLOv8 Object Detector", x: 430, y: 50 },
+        { id: "1", label: "Intersection Video Stream", x: 10, y: 110 },
+        { id: "2", label: "OpenCV Frame Grabber", x: 210, y: 110 },
+        { id: "3", label: "YOLO Object Detector", x: 430, y: 50 },
         { id: "4", label: "Signal Microcontroller API", x: 430, y: 170 },
-        { id: "5", label: "Central Traffic Console", x: 650, y: 110 }
+        { id: "5", label: "Traffic Monitoring HUD", x: 650, y: 110 }
       ],
       architectureConnections: [
         { from: "1", to: "2" },
@@ -173,32 +183,34 @@ export default function Projects() {
         { from: "4", to: "5" }
       ],
       sandboxType: "traffic",
-      mockupTagline: "YOLO Traffic Intersection Density Matrix"
+      mockupTagline: "YOLO Computer Vision Signal Control Matrix",
+      githubUrl: "https://github.com/puruxai/my-portfolio",
+      demoUrl: "https://puruxai.vercel.app"
     },
     {
       id: 5,
       title: "Fire & Smoke Segmentation",
-      subtitle: "Computer Vision Threat Isolation Core",
-      problem: "Delayed wildfire detection in remote zones leads to uncontrolled, catastrophic environmental damage before emergency dispatch.",
-      solution: "Engineered a custom YOLOv8 Segmentation model isolating exact threat boundaries down to the pixel level under dense foliage and smoke plumes.",
-      techStack: ["PyTorch", "YOLOv8-Seg", "OpenCV", "FastAPI", "React"],
+      subtitle: "YOLOv8 Pixel-Level Threat Boundary Isolation",
+      problem: "Delayed hazard detection in forests and industrial facilities leads to rapid fire spread before emergency response dispatch.",
+      solution: "Engineered a custom YOLOv8-Seg Instance Segmentation pipeline that isolates fire boundaries pixel-by-pixel under dense smoke and low visibility environments.",
+      techStack: ["Python", "PyTorch", "YOLOv8-Seg", "OpenCV", "FastAPI", "Streamlit"],
       features: [
-        "Pixel-Level Threat Boundary Isolation (Instance Segmentation)",
-        "Early Smoke Plume Trajectory Tracking",
-        "High-Performance Edge Hardware Acceleration",
-        "Diagnostic Mask Overlay HUD"
+        "Pixel-Level Fire & Smoke Instance Segmentation",
+        "Early Smoke Plume Trajectory Estimation",
+        "Diagnostic Mask Overlay HUD Controls",
+        "Rapid Emergency Signal Dispatch API"
       ],
       metrics: [
-        { label: "Segmentation Box mAP", value: "94.1%", progress: 94 },
         { label: "Mask Boundary IOU Score", value: "88.6%", progress: 88 },
-        { label: "Emergency Alarm Dispatch", value: "0.4s", progress: 96 }
+        { label: "Segmentation Box mAP", value: "94.1%", progress: 94 },
+        { label: "Alarm Response Latency", value: "0.4s", progress: 96 }
       ],
       architectureNodes: [
-        { id: "1", label: "Drone Aerial Feed", x: 10, y: 110 },
-        { id: "2", label: "FastAPI Frame Ingestion", x: 210, y: 110 },
-        { id: "3", label: "YOLOv8-Seg Model Core", x: 430, y: 50 },
-        { id: "4", label: "IOU Boundary Thresholding", x: 430, y: 170 },
-        { id: "5", label: "Dispatch Signal API", x: 650, y: 110 }
+        { id: "1", label: "Drone / CCTV Feed", x: 10, y: 110 },
+        { id: "2", label: "FastAPI Ingestion Engine", x: 210, y: 110 },
+        { id: "3", label: "YOLOv8-Seg Core Model", x: 430, y: 50 },
+        { id: "4", label: "IOU Boundary Calculator", x: 430, y: 170 },
+        { id: "5", label: "Emergency Alert Console", x: 650, y: 110 }
       ],
       architectureConnections: [
         { from: "1", to: "2" },
@@ -207,7 +219,9 @@ export default function Projects() {
         { from: "4", to: "5" }
       ],
       sandboxType: "fire",
-      mockupTagline: "YOLOv8 Threat Segmentation Diagnostic Screen"
+      mockupTagline: "YOLOv8 Threat Segmentation Diagnostic Screen",
+      githubUrl: "https://github.com/puruxai/my-portfolio",
+      demoUrl: "https://puruxai.vercel.app"
     }
   ];
 
@@ -229,8 +243,8 @@ export default function Projects() {
     Sound.playClick();
     setAtsScore(null);
     setTimeout(() => {
-      const base = 68;
-      const bonus = Math.floor(Math.random() * 22);
+      const base = 70;
+      const bonus = Math.floor(Math.random() * 24);
       setAtsScore(base + bonus);
       Sound.playSuccess();
     }, 700);
@@ -245,9 +259,9 @@ export default function Projects() {
         
         {/* Header */}
         <div className="flex flex-col gap-4 text-center md:text-left">
-          <div className="font-mono text-xs text-primary uppercase tracking-widest">// DEPLOYED SOLUTIONS MATRIX</div>
+          <div className="font-mono text-xs text-primary uppercase tracking-widest">// DEPLOYED AI PROJECTS SHOWCASE</div>
           <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-white">
-            Featured <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent text-glow-emerald">Engineering</span> Showcases
+            Featured <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent text-glow-emerald">Engineering</span> Systems
           </h2>
           <div className="w-20 h-[2px] bg-gradient-to-r from-primary to-accent self-center md:self-start mt-1" />
         </div>
@@ -255,14 +269,14 @@ export default function Projects() {
         {/* Main Grid Workspace */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
-          {/* Project Sidebar Tabs */}
+          {/* Sidebar Tabs */}
           <div className="lg:col-span-3 flex flex-row lg:flex-col gap-3 overflow-x-auto lg:overflow-x-visible pb-3 lg:pb-0">
             {projects.map((proj, idx) => (
               <button
                 key={proj.id}
                 onClick={() => handleProjectSelect(idx)}
                 onMouseEnter={() => Sound.playHover()}
-                className={`w-full text-left font-mono text-xs uppercase px-4 py-3.5 rounded-lg border transition-all duration-300 whitespace-nowrap flex items-center justify-between cursor-pointer ${
+                className={`w-full text-left font-mono text-xs uppercase px-4 py-3.5 rounded-xl border transition-all duration-300 whitespace-nowrap flex items-center justify-between cursor-pointer ${
                   activeProjectIdx === idx
                     ? "bg-primary/10 text-primary border-primary/50 shadow-[0_0_15px_rgba(0,255,102,0.2)]"
                     : "glass-panel border-primary/10 text-zinc-400 hover:text-white hover:border-primary/25"
@@ -278,7 +292,7 @@ export default function Projects() {
             ))}
           </div>
 
-          {/* Project Main Workspace */}
+          {/* Main Project Display Panel */}
           <div className="lg:col-span-9 flex flex-col gap-6">
             
             {/* Project Header Bar */}
@@ -289,7 +303,7 @@ export default function Projects() {
               </div>
               <div className="flex gap-3 font-mono text-[10px]">
                 <a
-                  href="https://github.com/puruxai"
+                  href={currentProject.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => Sound.playClick()}
@@ -298,16 +312,16 @@ export default function Projects() {
                   <GitHub className="w-3.5 h-3.5" />
                   <span>GitHub</span>
                 </a>
-                <button
-                  onClick={() => {
-                    Sound.playClick();
-                    alert(`Launching demonstration environment for ${currentProject.title}`);
-                  }}
+                <a
+                  href={currentProject.demoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => Sound.playClick()}
                   className="flex items-center gap-2 uppercase text-black transition-all bg-gradient-to-r from-primary to-accent hover:from-primary hover:to-primary px-3.5 py-2 rounded font-bold shadow-[0_0_10px_rgba(0,255,102,0.3)] cursor-pointer"
                 >
                   <ExternalLink className="w-3.5 h-3.5" />
                   <span>Live Demo</span>
-                </button>
+                </a>
               </div>
             </div>
 
@@ -323,54 +337,54 @@ export default function Projects() {
                       : "text-zinc-500 border-transparent hover:text-zinc-300"
                   }`}
                 >
-                  {tab === "overview" ? "Overview & UI" : tab === "architecture" ? "Architecture Map" : "Live Model Sandbox"}
+                  {tab === "overview" ? "Overview & Screenshots" : tab === "architecture" ? "Architecture Map" : "Live Model Sandbox"}
                 </button>
               ))}
             </div>
 
-            {/* TAB CONTAINER WORKSPACE */}
+            {/* TAB CONTENT CONTAINER */}
             <div className="min-h-[380px]">
               
-              {/* TAB 1: OVERVIEW & UI SCREENSHOT PREVIEW */}
+              {/* TAB 1: OVERVIEW & SCREENSHOT MOCKUP */}
               {activeTab === "overview" && (
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                   
-                  {/* Left Column: Narrative Details */}
+                  {/* Left Column: Problem, Solution & UI Screenshot */}
                   <div className="lg:col-span-7 flex flex-col gap-6 font-sans text-xs">
                     
-                    {/* Rendered Visual UI Screenshot Mockup */}
-                    <div className="glass-panel rounded-xl p-4 border border-primary/15 bg-black/60 relative overflow-hidden flex flex-col gap-3 group">
+                    {/* Rendered UI Screenshot Preview Box */}
+                    <div className="glass-panel rounded-xl p-4 border border-primary/15 bg-black/70 relative overflow-hidden flex flex-col gap-3 group">
                       <div className="flex justify-between items-center font-mono text-[9px] text-zinc-500 border-b border-primary/10 pb-2">
                         <span className="flex items-center gap-1.5">
                           <Laptop className="w-3.5 h-3.5 text-primary" />
                           <span>{currentProject.mockupTagline}</span>
                         </span>
-                        <span className="text-primary font-bold">INTERACTIVE UI</span>
+                        <span className="text-primary font-bold">SCREENSHOT / UI PREVIEW</span>
                       </div>
 
-                      {/* Mockup Display Box */}
-                      <div className="relative w-full h-44 rounded-lg bg-zinc-950 border border-zinc-800 p-4 flex flex-col justify-between overflow-hidden">
+                      {/* Mockup Frame */}
+                      <div className="relative w-full h-48 rounded-lg bg-zinc-950 border border-zinc-800 p-4 flex flex-col justify-between overflow-hidden">
                         <div className="flex items-center justify-between border-b border-zinc-800 pb-2 font-mono text-[9px] text-zinc-400">
                           <span className="text-primary font-bold">{currentProject.title} // SYSTEM CONSOLE</span>
-                          <span className="text-zinc-600">v2.4</span>
+                          <span className="text-zinc-600">v2.4 ACTIVE</span>
                         </div>
 
                         <div className="flex flex-col gap-2 font-mono text-[10px]">
                           <div className="flex justify-between items-center text-zinc-300">
-                            <span>Processing Pipeline:</span>
-                            <span className="text-primary font-bold">READY [0.02s]</span>
+                            <span>Engine Core Status:</span>
+                            <span className="text-primary font-bold">ONLINE [60 FPS]</span>
                           </div>
                           <div className="w-full h-2 bg-zinc-900 rounded-full overflow-hidden">
-                            <div className="h-full bg-gradient-to-r from-primary to-accent rounded-full animate-pulse" style={{ width: '88%' }} />
+                            <div className="h-full bg-gradient-to-r from-primary to-accent rounded-full animate-pulse" style={{ width: '92%' }} />
                           </div>
-                          <span className="text-[9px] text-zinc-500 font-sans">
+                          <span className="text-[9px] text-zinc-400 font-sans">
                             {currentProject.features[0]}
                           </span>
                         </div>
 
-                        <div className="flex justify-between items-center font-mono text-[8px] text-zinc-600 border-t border-zinc-800 pt-2">
-                          <span>MODEL STATUS: ONLINE</span>
-                          <span>LATENCY: LOW</span>
+                        <div className="flex justify-between items-center font-mono text-[8px] text-zinc-500 border-t border-zinc-800 pt-2">
+                          <span>DEPLOYED: VERCEL / RENDER</span>
+                          <span>LATENCY: 0.12s</span>
                         </div>
                       </div>
                     </div>
@@ -380,7 +394,7 @@ export default function Projects() {
                         <Shield className="w-3.5 h-3.5 text-red-400" />
                         Problem Statement
                       </span>
-                      <p className="text-zinc-400 leading-relaxed text-sm">{currentProject.problem}</p>
+                      <p className="text-zinc-300 leading-relaxed text-sm">{currentProject.problem}</p>
                     </div>
 
                     <div className="flex flex-col gap-2">
@@ -388,17 +402,17 @@ export default function Projects() {
                         <Cpu className="w-3.5 h-3.5 text-primary" />
                         The AI Solution
                       </span>
-                      <p className="text-zinc-300 leading-relaxed text-sm">{currentProject.solution}</p>
+                      <p className="text-zinc-200 leading-relaxed text-sm">{currentProject.solution}</p>
                     </div>
 
                   </div>
 
-                  {/* Right Column: Features, Tech Stack, & Metrics */}
+                  {/* Right Column: Tech Stack, Features, & Metrics */}
                   <div className="lg:col-span-5 flex flex-col gap-6">
                     
                     {/* Tech Stack */}
-                    <div className="glass-panel rounded-lg p-5 border border-primary/10 flex flex-col gap-3 font-mono text-[10px]">
-                      <span className="text-zinc-500 font-bold uppercase">Tech Stack Nodes</span>
+                    <div className="glass-panel rounded-xl p-5 border border-primary/10 flex flex-col gap-3 font-mono text-[10px]">
+                      <span className="text-zinc-500 font-bold uppercase">// Tech Stack</span>
                       <div className="flex flex-wrap gap-1.5">
                         {currentProject.techStack.map((tech) => (
                           <span key={tech} className="bg-zinc-900 border border-zinc-800 text-zinc-300 px-2.5 py-1 rounded">
@@ -408,9 +422,9 @@ export default function Projects() {
                       </div>
                     </div>
 
-                    {/* Features checklist */}
-                    <div className="glass-panel rounded-lg p-5 border border-primary/10 flex flex-col gap-3 font-sans text-[11px]">
-                      <span className="font-mono text-[10px] text-zinc-500 font-bold uppercase">Core System Deliverables</span>
+                    {/* Features List */}
+                    <div className="glass-panel rounded-xl p-5 border border-primary/10 flex flex-col gap-3 font-sans text-[11px]">
+                      <span className="font-mono text-[10px] text-zinc-500 font-bold uppercase">// System Deliverables</span>
                       <div className="flex flex-col gap-2">
                         {currentProject.features.map((feat, i) => (
                           <div key={i} className="flex items-start gap-2 text-zinc-300">
@@ -421,11 +435,11 @@ export default function Projects() {
                       </div>
                     </div>
 
-                    {/* Deployed metrics */}
+                    {/* Deployed Metrics */}
                     <div className="flex flex-col gap-3 font-mono text-[10px]">
-                      <span className="text-zinc-500 font-bold uppercase">Model Performance Metrics</span>
+                      <span className="text-zinc-500 font-bold uppercase">// Model Performance Metrics</span>
                       {currentProject.metrics.map((met, i) => (
-                        <div key={i} className="flex flex-col gap-2 glass-panel rounded-lg p-4 border border-primary/10">
+                        <div key={i} className="flex flex-col gap-2 glass-panel rounded-xl p-4 border border-primary/10">
                           <div className="flex justify-between text-zinc-400">
                             <span>{met.label}</span>
                             <span className="text-primary font-bold">{met.value}</span>
@@ -472,7 +486,7 @@ export default function Projects() {
                           y1={fromNode.y + 20}
                           x2={toNode.x + 80}
                           y2={toNode.y + 20}
-                          stroke="rgba(0, 255, 102, 0.3)"
+                          stroke="rgba(0, 255, 102, 0.35)"
                           strokeWidth="1.5"
                           strokeDasharray="4,4"
                           markerEnd="url(#arrow)"
@@ -506,7 +520,7 @@ export default function Projects() {
                     ))}
                   </svg>
                   <p className="mt-4 font-mono text-[9px] text-zinc-500 uppercase tracking-widest text-center">
-                    Modular Vector Flow. Ingestion nodes process telemetry left to right into final decision APIs.
+                    Modular Flow. Ingestion nodes process telemetry left to right into final decision APIs.
                   </p>
                 </div>
               )}
@@ -517,9 +531,9 @@ export default function Projects() {
                   <div className="flex justify-between items-center border-b border-primary/10 pb-4 mb-4 select-none font-mono text-[10px]">
                     <span className="text-primary font-bold uppercase tracking-widest flex items-center gap-2">
                       <Play className="w-3.5 h-3.5 animate-pulse text-primary" />
-                      <span>Live Model Sandbox Test</span>
+                      <span>Live Model Sandbox Simulator</span>
                     </span>
-                    <span className="text-zinc-500">GPU SIMULATOR ACTIVE</span>
+                    <span className="text-zinc-500">GPU ACTIVE</span>
                   </div>
 
                   <div className="flex-1 flex flex-col justify-center items-center">
@@ -545,9 +559,9 @@ export default function Projects() {
                         </div>
                         {atsScore !== null && (
                           <div className="glass-panel p-5 rounded-lg border border-primary/20 bg-black/90 flex flex-col gap-2 items-center justify-center animate-fadeIn">
-                            <span className="text-[10px] text-zinc-400 uppercase">Semantic Match Confidence:</span>
+                            <span className="text-[10px] text-zinc-400 uppercase">Semantic ATS Match Score:</span>
                             <span className="text-4xl text-primary font-bold text-glow">{atsScore}%</span>
-                            <span className="text-[9px] text-accent font-bold">CONCEPT COHERENCE CONFIRMED [BERT-V2]</span>
+                            <span className="text-[9px] text-accent font-bold">CONCEPT COHERENCE VERIFIED</span>
                           </div>
                         )}
                       </div>
@@ -556,7 +570,7 @@ export default function Projects() {
                     {/* FITSYNC SANDBOX */}
                     {currentProject.sandboxType === "fitness" && (
                       <div className="w-full max-w-sm flex flex-col gap-4 font-mono text-[11px]">
-                        <span className="text-zinc-400 uppercase font-bold">Biometric Ingestion Sim:</span>
+                        <span className="text-zinc-400 uppercase font-bold">Biometric Strain Sim:</span>
                         <div className="glass-panel p-5 rounded-lg border border-primary/15 flex flex-col gap-3 bg-black/80">
                           <div className="flex justify-between items-center">
                             <span className="text-zinc-400">Heart Rate (Active):</span>
@@ -567,57 +581,49 @@ export default function Projects() {
                             <span className="text-accent font-bold">14.8 / 21</span>
                           </div>
                           <div className="flex justify-between items-center">
-                            <span className="text-zinc-400">Recovery Status:</span>
-                            <span className="text-cyan-450 font-bold">78% (Ready)</span>
+                            <span className="text-zinc-400">AI Coach (Gemini/Claude):</span>
+                            <span className="text-cyan-400 font-bold">Recommended Hydration</span>
                           </div>
-                        </div>
-                        <button
-                          onClick={() => { Sound.playClick(); Sound.playSuccess(); }}
-                          className="w-full bg-zinc-900 border border-zinc-800 hover:border-primary/40 hover:text-primary py-2.5 rounded text-center transition-all cursor-pointer font-bold"
-                        >
-                          Trigger Biometric Sync Pulse
-                        </button>
-                      </div>
-                    )}
-
-                    {/* MINING PREDICTION SANDBOX */}
-                    {currentProject.sandboxType === "mining" && (
-                      <div className="w-full max-w-sm flex flex-col gap-4 font-mono text-[11px]">
-                        <span className="text-zinc-400 uppercase font-bold">Flotation Impurity Predictor:</span>
-                        <div className="flex flex-col gap-2">
-                          <div className="flex justify-between text-zinc-400">
-                            <span>Adjust Iron Feed %:</span>
-                            <span className="text-white font-bold">{miningInput.toFixed(2)}%</span>
-                          </div>
-                          <input
-                            type="range"
-                            min="2.0"
-                            max="8.0"
-                            step="0.1"
-                            value={miningInput}
-                            onChange={(e) => {
-                              const val = parseFloat(e.target.value);
-                              setMiningInput(val);
-                              setMiningPrediction(95.4 - (val * 0.77));
-                            }}
-                            className="w-full accent-primary bg-zinc-900 h-1.5 rounded-lg appearance-none cursor-pointer"
-                          />
-                        </div>
-                        <div className="glass-panel p-5 rounded-lg border border-primary/20 bg-black/80 flex flex-col items-center gap-1.5">
-                          <span className="text-[10px] text-zinc-400 uppercase">Predicted Flotation Silica %:</span>
-                          <span className="text-3xl text-primary font-bold text-glow">{miningPrediction.toFixed(3)}%</span>
-                          <span className="text-[9px] text-zinc-500">UNCERTAINTY BOUNDS: ±0.018</span>
                         </div>
                       </div>
                     )}
 
-                    {/* SMART CITY TRAFFIC SANDBOX */}
+                    {/* AQI FORECAST SANDBOX */}
+                    {currentProject.sandboxType === "aqi" && (
+                      <div className="w-full max-w-md flex flex-col gap-4 font-mono text-[11px]">
+                        <span className="text-zinc-400 uppercase font-bold">Select Model Architecture to Predict 30-Day AQI:</span>
+                        <div className="grid grid-cols-4 gap-2">
+                          {(["LSTM", "CNN-LSTM", "GRU", "Bi-LSTM"] as const).map((m) => (
+                            <button
+                              key={m}
+                              onClick={() => {
+                                Sound.playClick();
+                                setAqiSelectedModel(m);
+                                setAqiPredictedVal(m === "CNN-LSTM" ? 78.4 : m === "Bi-LSTM" ? 75.1 : m === "GRU" ? 81.2 : 84.6);
+                              }}
+                              className={`py-2 rounded font-bold uppercase transition-all cursor-pointer border ${
+                                aqiSelectedModel === m ? "bg-primary text-black border-primary shadow-[0_0_10px_#00ff66]" : "glass-panel border-zinc-800 text-zinc-400"
+                              }`}
+                            >
+                              {m}
+                            </button>
+                          ))}
+                        </div>
+                        <div className="glass-panel p-5 rounded-lg border border-primary/20 bg-black/90 flex flex-col items-center gap-1.5">
+                          <span className="text-[10px] text-zinc-400 uppercase">{aqiSelectedModel} Forecast PM2.5 / AQI:</span>
+                          <span className="text-3xl text-primary font-bold text-glow">{aqiPredictedVal} AQI</span>
+                          <span className="text-[9px] text-accent">R² ACCURACY SCORE: 0.964</span>
+                        </div>
+                      </div>
+                    )}
+
+                    {/* SMART TRAFFIC SANDBOX */}
                     {currentProject.sandboxType === "traffic" && (
                       <div className="w-full max-w-sm flex flex-col gap-4 font-mono text-[11px]">
                         <span className="text-zinc-400 uppercase font-bold">Intersection Density Simulator:</span>
                         <div className="flex flex-col gap-2">
                           <div className="flex justify-between text-zinc-400">
-                            <span>Vehicle Density Count:</span>
+                            <span>Vehicle Count (YOLO):</span>
                             <span className="text-white font-bold">{trafficDensity} Vehicles</span>
                           </div>
                           <input
@@ -639,10 +645,6 @@ export default function Projects() {
                             <span className={trafficDensity > 70 ? "text-red-400 font-bold" : "text-primary font-bold"}>
                               {trafficDensity > 70 ? "EXTEND GREEN [HIGH DEP]" : "REGULAR CYCLE"}
                             </span>
-                          </div>
-                          <div className="flex justify-between">
-                            <span>Estimated Queue Delay:</span>
-                            <span className="text-white">{(trafficDensity * 0.65).toFixed(1)}s</span>
                           </div>
                         </div>
                       </div>
@@ -689,8 +691,8 @@ export default function Projects() {
                   </div>
 
                   <div className="border-t border-primary/10 pt-4 mt-4 text-[9px] text-zinc-500 font-mono flex justify-between">
-                    <span>COGNITIVE ENGINE STABLE</span>
-                    <span>60 FPS // GPU ACCELERATED</span>
+                    <span>ENGINE STABLE</span>
+                    <span>GPU ACCELERATED</span>
                   </div>
                 </div>
               )}
