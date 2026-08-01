@@ -121,13 +121,11 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
             <LinkedIn className="w-4 h-4" />
           </a>
           <a
-            href="#contact"
+            href="/assets/resume/Purusottam_Dash_Resume.pdf"
+            download="Purusottam_Dash_Resume.pdf"
             className="hover:text-primary transition-colors"
-            title="Download CV"
-            onClick={() => {
-              Sound.playClick();
-              alert("Resume download triggered.");
-            }}
+            title="Download Resume PDF"
+            onClick={() => Sound.playClick()}
           >
             <FileText className="w-4 h-4" />
           </a>
@@ -175,11 +173,10 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
               <LinkedIn className="w-6 h-6" />
             </a>
             <a
-              href="#resume"
-              onClick={() => {
-                Sound.playClick();
-                alert("Resume download triggered.");
-              }}
+              href="/assets/resume/Purusottam_Dash_Resume.pdf"
+              download="Purusottam_Dash_Resume.pdf"
+              title="Download Resume PDF"
+              onClick={() => Sound.playClick()}
             >
               <FileText className="w-6 h-6" />
             </a>

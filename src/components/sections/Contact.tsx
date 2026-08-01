@@ -213,16 +213,15 @@ export default function Contact() {
                   <span className="font-mono text-[10px]">github.com/puruxai</span>
                 </a>
 
-                <button
-                  onClick={() => {
-                    Sound.playClick();
-                    alert("Downloading Purusottam Dash Resume Packet...");
-                  }}
-                  className="flex items-center gap-3 text-zinc-300 hover:text-primary transition-colors cursor-pointer text-left font-mono text-[10px]"
+                <a
+                  href="/assets/resume/Purusottam_Dash_Resume.pdf"
+                  download="Purusottam_Dash_Resume.pdf"
+                  onClick={() => Sound.playClick()}
+                  className="flex items-center gap-3 text-zinc-300 hover:text-primary transition-colors cursor-pointer font-mono text-[10px]"
                 >
                   <FileText className="w-4 h-4 text-primary shrink-0" />
-                  <span>Download Academic Resume</span>
-                </button>
+                  <span>Download Academic Resume (PDF)</span>
+                </a>
 
               </div>
             </div>

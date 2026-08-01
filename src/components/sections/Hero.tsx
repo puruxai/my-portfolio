@@ -442,16 +442,15 @@ export default function Hero() {
               <ArrowRight className="w-4 h-4" />
             </button>
 
-            <button
-              onClick={() => {
-                Sound.playClick();
-                alert("Downloading Purusottam Dash Academic Resume Packet...");
-              }}
+            <a
+              href="/assets/resume/Purusottam_Dash_Resume.pdf"
+              download="Purusottam_Dash_Resume.pdf"
+              onClick={() => Sound.playClick()}
               className="flex items-center justify-center gap-2 glass-panel border border-primary/25 hover:border-primary/60 text-white font-mono uppercase tracking-widest px-5 py-3.5 rounded-xl transition-all duration-300 cursor-pointer"
             >
               <span>Download Resume</span>
               <Download className="w-4 h-4 text-primary" />
-            </button>
+            </a>
 
             <button
               onClick={() => handleNav("contact")}
