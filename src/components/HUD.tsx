@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { Sound } from "@/utils/sound";
+import { getYoungMaleVoice } from "@/utils/voice";
 import { Volume2, VolumeX, Keyboard, Radio, UserCheck } from "lucide-react";
 
 interface HUDProps {
@@ -64,18 +65,16 @@ export default function HUD({ onOpenCommandPalette }: HUDProps) {
     Sound.playClick();
 
     const text = "Hello, and welcome. I am Purusottam Dash, an AI and Machine Learning Engineering Student passionate about building intelligent systems that solve real-world problems through Artificial Intelligence. My expertise includes Machine Learning, Deep Learning, Computer Vision, Generative AI, Python, TensorFlow, PyTorch, FastAPI, and modern AI development. This portfolio showcases my projects, internships, certifications, technical skills, and continuous learning journey. Thank you for visiting my portfolio. I hope you enjoy exploring my work.";
-    const utterance = new SpeechSynthesisUtterance(text);
     
-    // Select professional male AI voice if available
-    const voices = window.speechSynthesis.getVoices();
-    const maleVoice = voices.find(
-      (v) => v.lang.includes("en") && (v.name.includes("David") || v.name.includes("Male") || v.name.includes("Google") || v.name.includes("Natural"))
-    ) || voices.find((v) => v.lang.includes("en"));
+    // Prevent overlapping audio
+    window.speechSynthesis.cancel();
 
+    const utterance = new SpeechSynthesisUtterance(text);
+    const maleVoice = getYoungMaleVoice();
     if (maleVoice) utterance.voice = maleVoice;
-    
-    utterance.rate = 0.95;
-    utterance.pitch = 0.95;
+
+    utterance.rate = 0.96;
+    utterance.pitch = 1.0;
 
     utterance.onend = () => {
       setSpeechActive(false);

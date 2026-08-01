@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Sound } from "@/utils/sound";
+import { getYoungMaleVoice } from "@/utils/voice";
 import { 
   Terminal, Sparkles, Cpu, Award, BookOpen, GraduationCap, Calendar, MapPin, CheckCircle2,
   Play, Pause, RotateCcw, Volume2, VolumeX, Radio, ShieldCheck, Activity, Brain
@@ -28,8 +29,8 @@ export default function About() {
   const [activeSentenceIdx, setActiveSentenceIdx] = useState<number | null>(null);
   const [autoPlayed, setAutoPlayed] = useState(false);
 
-  // Female Voice Narration Controller
-  const playFemaleVoice = (startFromBeginning = false) => {
+  // Young Male AI Voice Narration Controller
+  const playVoice = (startFromBeginning = false) => {
     if (typeof window === "undefined" || !window.speechSynthesis) return;
 
     if (isMuted) return;
@@ -51,7 +52,7 @@ export default function About() {
     setIsPaused(false);
     Sound.playClick();
 
-    let sentenceIdx = startFromBeginning ? 0 : 0;
+    let sentenceIdx = 0;
 
     const speakSentence = () => {
       if (sentenceIdx >= sentences.length) {
@@ -65,29 +66,15 @@ export default function About() {
       setActiveSentenceIdx(sentenceIdx);
 
       const utterance = new SpeechSynthesisUtterance(sentences[sentenceIdx]);
-      
-      // Dedicated Female AI Voice Selection
-      const voices = window.speechSynthesis.getVoices();
-      const femaleVoice = voices.find(
-        (v) => v.lang.includes("en") && (
-          v.name.includes("Female") || 
-          v.name.includes("Zira") || 
-          v.name.includes("Samantha") || 
-          v.name.includes("Victoria") || 
-          v.name.includes("Google US English") || 
-          v.name.includes("Karen") ||
-          v.name.includes("Siri")
-        )
-      ) || voices.find((v) => v.lang.includes("en"));
+      const maleVoice = getYoungMaleVoice();
+      if (maleVoice) utterance.voice = maleVoice;
 
-      if (femaleVoice) utterance.voice = femaleVoice;
-
-      utterance.rate = 0.95;
-      utterance.pitch = 1.05; // Natural female pitch
+      utterance.rate = 0.96;
+      utterance.pitch = 1.0;
 
       utterance.onend = () => {
         sentenceIdx++;
-        setTimeout(speakSentence, 300);
+        setTimeout(speakSentence, 350);
       };
 
       utterance.onerror = () => {
@@ -112,7 +99,7 @@ export default function About() {
   };
 
   const replayVoice = () => {
-    playFemaleVoice(true);
+    playVoice(true);
   };
 
   const toggleMute = () => {
@@ -138,7 +125,7 @@ export default function About() {
             setAutoPlayed(true);
             // Delay voice slightly for smooth entrance
             setTimeout(() => {
-              playFemaleVoice(true);
+              playVoice(true);
             }, 600);
           }
         });
@@ -222,7 +209,7 @@ export default function About() {
               
               {/* Play / Pause Toggle */}
               <button
-                onClick={() => playFemaleVoice(false)}
+                onClick={() => playVoice(false)}
                 className={`flex items-center gap-1.5 px-4 py-2 rounded-xl border font-mono text-xs uppercase tracking-wider transition-all duration-300 cursor-pointer ${
                   isSpeaking && !isPaused
                     ? "bg-primary text-black font-bold border-primary shadow-[0_0_15px_#00ff66]"
