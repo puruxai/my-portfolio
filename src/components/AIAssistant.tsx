@@ -2,17 +2,21 @@
 
 import { useState, useEffect, useRef } from "react";
 import { Sound } from "@/utils/sound";
-import { MessageSquare, X, Send, Bot, Terminal, User } from "lucide-react";
+import { MessageSquare, X, Send, Bot, Terminal, User, Sparkles, FileText, Download } from "lucide-react";
 
 interface Message {
   sender: "user" | "ai";
   text: string;
+  hasResumeLink?: boolean;
 }
 
 export default function AIAssistant() {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
-    { sender: "ai", text: "Neural Assistant loaded. Ask me anything about Purusottam Dash's engineering background or project stack." }
+    { 
+      sender: "ai", 
+      text: "Hello! I am ChatGPT Me, Purusottam Dash's AI Portfolio Assistant. Ask me anything about his projects, internships, technical skills, certifications, or resume!" 
+    }
   ]);
   const [inputText, setInputText] = useState("");
   const [isTyping, setIsTyping] = useState(false);
@@ -30,11 +34,16 @@ export default function AIAssistant() {
     }
   }, [messages, isTyping]);
 
-  const quickQuestions = [
-    "Core Technical Stack?",
-    "Internship Details?",
-    "Recent ML Projects?",
-    "Is he open to hiring?"
+  // User requested suggested questions
+  const suggestedQuestions = [
+    "Who is Purusottam Dash?",
+    "Tell me about your projects.",
+    "Tell me about SwipeX.",
+    "What AI technologies do you know?",
+    "Show your internships.",
+    "Show your certifications.",
+    "How can I contact you?",
+    "Can I download your resume?"
   ];
 
   const handleSendMessage = (text: string) => {
@@ -45,126 +54,145 @@ export default function AIAssistant() {
     setInputText("");
     setIsTyping(true);
 
-    // Simulate AI response logic based on query matches
     setTimeout(() => {
       let reply = "";
-      const lower = text.toLowerCase();
+      let hasResumeLink = false;
+      const q = text.toLowerCase();
 
-      if (lower.includes("stack") || lower.includes("skill") || lower.includes("languages")) {
-        reply = "Purusottam Dash's primary stack is Python. He builds models using PyTorch, TensorFlow, Scikit-learn, OpenCV, and YOLO, combined with FastAPI and Next.js for web deployment pipelines.";
-      } else if (lower.includes("intern") || lower.includes("experience") || lower.includes("work")) {
-        reply = "He has completed three technical internships: AI/ML Project Scholar at Edunet Foundation, AI/ML Technical Intern at Infosys Springboard, and Machine Learning Intern at Unified Mentor.";
-      } else if (lower.includes("project") || lower.includes("work")) {
-        reply = "His major projects are: 1. SwipeX (AI Job Discovery), 2. FitSync (Health Dashboard), 3. Mining impurity Prediction, 4. Smart City Traffic detection (YOLO), and 5. Fire & Smoke Segmentation (YOLOv8-Seg).";
-      } else if (lower.includes("hire") || lower.includes("job") || lower.includes("contact")) {
-        reply = "Yes! Purusottam Dash is currently looking for AI/ML Engineering opportunities. You can use the Contact section at the bottom of the page or directly send an email via the form.";
+      if (q.includes("who is") || q.includes("purusottam") || q.includes("about")) {
+        reply = "Purusottam Dash is an AI/ML Engineering student at ITER, Siksha 'O' Anusandhan (SOA) University, Bhubaneswar (Sept 2024 – Sept 2028). He specializes in Machine Learning, Deep Learning, Computer Vision (YOLOv8), Time-Series Forecasters (LSTM/GRU), and Full-Stack AI development.";
+      } else if (q.includes("swipex")) {
+        reply = "SwipeX is an AI-Powered Job Discovery & Career Assistance Platform built with React, Vite, FastAPI, PostgreSQL/SQLite, JWT, and Docker. It features swipe-based job matching, AI resume parsing, ATS scoring, and recruiter analytics.";
+      } else if (q.includes("project")) {
+        reply = "Purusottam's top projects are:\n1. SwipeX — AI Job Discovery Platform\n2. FitSync — Enterprise Fitness & Health PWA\n3. Air Quality Prediction — LSTM, CNN-LSTM & GRU forecast model\n4. Smart City Traffic Detection — YOLO object detection\n5. Fire & Smoke Segmentation — Custom YOLOv8-Seg model";
+      } else if (q.includes("tech") || q.includes("skill") || q.includes("know")) {
+        reply = "Purusottam's tech stack includes Python, SQL, TensorFlow, Keras, PyTorch, Scikit-learn, YOLOv8, OpenCV, FastAPI, React.js, Vite, Tailwind CSS, Docker, Streamlit, Git/GitHub, and CI/CD pipelines.";
+      } else if (q.includes("intern")) {
+        reply = "Purusottam has completed 4 internships:\n1. Infosys Springboard — AI Intern (Mar 2026 – Present)\n2. iNeuBytes — AI Intern (Jul 2026 – Present)\n3. upSkill Campus — Data Science & ML Summer Intern (Jun 2026 – Jul 2026)\n4. Whizzo Infotech — Python Developer Intern (Sept 2024 – Nov 2024)";
+      } else if (q.includes("certif")) {
+        reply = "He holds 35+ accredited certifications across top global platforms, including Anthropic AI Fluency, Google AI Essentials, OpenAI Applied AI, Infosys Deep Learning & Computer Vision 101, Deloitte Data Analytics, Tata GenAI Analytics, and Walmart Software Engineering.";
+      } else if (q.includes("contact") || q.includes("reach") || q.includes("email")) {
+        reply = "You can contact Purusottam directly via email at purusottamdash0@gmail.com, or connect on LinkedIn (linkedin.com/in/purusottam-dash-b51a3a329) and GitHub (github.com/puruxai). He is located in Bhubaneswar, Odisha, India.";
+      } else if (q.includes("resume") || q.includes("cv") || q.includes("download")) {
+        reply = "Yes! You can download Purusottam Dash's official Academic Resume PDF directly below or using the 'Download Resume' buttons in the navbar and hero section.";
+        hasResumeLink = true;
       } else {
-        reply = "Interesting query. Purusottam Dash is specialized in Computer Vision (YOLO segmentation), Machine Learning prediction pipelines, and developing semantic search architectures. Let me know if you want to inspect a specific project code!";
+        reply = "Purusottam Dash is a dedicated AI/ML engineer skilled in Python, PyTorch, TensorFlow, YOLOv8 computer vision, and FastAPI AI web services. Feel free to ask about his projects, certifications, internships, or contact details!";
       }
 
-      // Stream text effect
       setIsTyping(false);
-      setMessages((prev) => [...prev, { sender: "ai", text: reply }]);
+      setMessages((prev) => [...prev, { sender: "ai", text: reply, hasResumeLink }]);
       Sound.playSuccess();
-    }, 1200);
+    }, 900);
   };
 
   return (
     <>
-      {/* Floating Toggle Icon (Bottom Left, opposite to HUD controls) */}
+      {/* Floating ChatGPT Me Trigger Button */}
       <div className="fixed bottom-6 left-6 z-40">
         <button
           onClick={toggleOpen}
-          className={`flex items-center justify-center w-12 h-12 rounded-full glass-panel glass-panel-hover border border-primary/20 text-primary transition-all duration-300 relative group ${
-            isOpen ? "border-primary rotate-90 shadow-[0_0_15px_rgba(0,255,102,0.4)] text-accent" : ""
+          className={`flex items-center gap-2.5 px-4 py-3 rounded-full glass-panel glass-panel-hover border border-primary/30 text-primary transition-all duration-300 relative group bg-black/80 shadow-[0_0_20px_rgba(0,255,102,0.25)] ${
+            isOpen ? "border-primary shadow-[0_0_30px_rgba(0,255,102,0.5)] text-accent" : ""
           }`}
-          title="Open AI Assistant"
+          title="ChatGPT Me - AI Assistant"
         >
-          {isOpen ? <X className="w-5 h-5" /> : <Bot className="w-5 h-5" />}
-          <span className="absolute left-14 bg-black/90 border border-primary/20 text-xs px-2.5 py-1 rounded text-primary opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap">
-            {isOpen ? "Close Terminal" : "AI Assistant Console"}
+          <Bot className="w-5 h-5 text-primary group-hover:rotate-12 transition-transform duration-300" />
+          <span className="font-mono text-xs font-bold tracking-wider text-white">
+            ChatGPT <span className="text-primary font-bold text-glow">Me</span>
           </span>
-          {!isOpen && (
-            <span className="absolute -top-1 -right-1 w-3 h-3 bg-primary rounded-full animate-ping" />
-          )}
+          <span className="w-2 h-2 bg-primary rounded-full animate-ping" />
         </button>
       </div>
 
-      {/* Interactive Holographic Chat Widget */}
+      {/* Holographic Chat Console Modal */}
       {isOpen && (
         <div 
-          className="fixed bottom-20 left-6 w-[90%] max-w-sm h-[400px] glass-panel rounded-lg overflow-hidden border border-primary/20 shadow-[0_0_40px_rgba(0,255,102,0.15)] z-40 flex flex-col justify-between font-mono text-[10px]"
+          className="fixed bottom-20 left-6 w-[92%] max-w-md h-[460px] glass-panel rounded-2xl overflow-hidden border border-primary/30 shadow-[0_0_50px_rgba(0,255,102,0.2)] z-40 flex flex-col justify-between font-mono text-xs bg-black/90 backdrop-blur-2xl"
           onClick={(e) => e.stopPropagation()}
         >
-          {/* Header console bar */}
-          <div className="flex items-center justify-between border-b border-primary/10 px-4 py-2.5 bg-black/40">
+          {/* Header bar */}
+          <div className="flex items-center justify-between border-b border-primary/20 px-4 py-3 bg-black/60 z-10">
             <div className="flex items-center gap-2">
-              <Terminal className="w-4 h-4 text-primary" />
-              <span className="text-white font-bold tracking-wider">NEURAL_ASSISTANT_V1</span>
+              <Bot className="w-4 h-4 text-primary" />
+              <span className="text-white font-bold tracking-wider text-xs">ChatGPT Me // Purusottam AI Knowledge</span>
             </div>
-            <button onClick={toggleOpen} className="text-zinc-500 hover:text-primary transition-colors">
+            <button onClick={toggleOpen} className="text-zinc-500 hover:text-primary transition-colors cursor-pointer">
               <X className="w-4 h-4" />
             </button>
           </div>
 
-          {/* Messages Area */}
-          <div className="flex-1 overflow-y-auto p-4 flex flex-col gap-3.5 bg-black/30">
+          {/* Messages Container */}
+          <div className="flex-1 overflow-y-auto p-4 flex flex-col gap-3.5 bg-black/40">
             {messages.map((msg, i) => (
-              <div key={i} className={`flex gap-2.5 max-w-[85%] ${msg.sender === "user" ? "self-end flex-row-reverse" : "self-start"}`}>
+              <div key={i} className={`flex gap-2.5 max-w-[88%] ${msg.sender === "user" ? "self-end flex-row-reverse" : "self-start"}`}>
                 <div className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 border ${
-                  msg.sender === "user" ? "bg-zinc-800 border-zinc-700 text-zinc-300" : "bg-primary/10 border-primary/20 text-primary"
+                  msg.sender === "user" ? "bg-zinc-800 border-zinc-700 text-zinc-300" : "bg-primary/10 border-primary/30 text-primary"
                 }`}>
                   {msg.sender === "user" ? <User className="w-3.5 h-3.5" /> : <Bot className="w-3.5 h-3.5" />}
                 </div>
-                <div className={`p-2.5 rounded leading-relaxed text-[10px] ${
-                  msg.sender === "user" ? "bg-zinc-900 border border-zinc-800 text-zinc-300" : "bg-primary/5 border border-primary/10 text-primary"
+                <div className={`p-3 rounded-xl leading-relaxed text-xs whitespace-pre-line ${
+                  msg.sender === "user" ? "bg-zinc-900 border border-zinc-800 text-zinc-200" : "bg-primary/10 border border-primary/20 text-primary/95"
                 }`}>
                   {msg.text}
+                  {msg.hasResumeLink && (
+                    <div className="mt-3 pt-2 border-t border-primary/20">
+                      <a
+                        href="/assets/resume/Purusottam_Dash_Resume.pdf"
+                        download="Purusottam_Dash_Resume.pdf"
+                        onClick={() => Sound.playClick()}
+                        className="inline-flex items-center gap-2 px-3 py-1.5 bg-primary text-black font-bold rounded-lg text-[10px] uppercase tracking-widest hover:brightness-110 transition-all cursor-pointer shadow-[0_0_12px_#00ff66]"
+                      >
+                        <Download className="w-3.5 h-3.5" />
+                        <span>Download PDF Resume</span>
+                      </a>
+                    </div>
+                  )}
                 </div>
               </div>
             ))}
             {isTyping && (
               <div className="flex gap-2.5 max-w-[85%] self-start">
-                <div className="w-6 h-6 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center text-primary animate-pulse">
+                <div className="w-6 h-6 rounded-full bg-primary/10 border border-primary/30 flex items-center justify-center text-primary animate-pulse">
                   <Bot className="w-3.5 h-3.5" />
                 </div>
-                <div className="p-2.5 rounded bg-primary/5 border border-primary/10 text-primary animate-pulse">
-                  Analyzing database...
+                <div className="p-3 rounded-xl bg-primary/5 border border-primary/10 text-primary animate-pulse">
+                  Thinking...
                 </div>
               </div>
             )}
             <div ref={messagesEndRef} />
           </div>
 
-          {/* Quick Questions buttons list */}
-          <div className="px-4 py-2 border-t border-primary/10 bg-black/40 flex flex-wrap gap-1.5 select-none">
-            {quickQuestions.map((q) => (
+          {/* Suggested Questions Grid */}
+          <div className="px-3 py-2 border-t border-primary/15 bg-black/60 flex flex-wrap gap-1.5 select-none max-h-28 overflow-y-auto">
+            {suggestedQuestions.map((q) => (
               <button
                 key={q}
                 onClick={() => handleSendMessage(q)}
                 disabled={isTyping}
-                className="bg-zinc-900 border border-zinc-800 hover:border-primary/20 hover:text-primary text-[8px] font-mono px-2 py-1 rounded transition-all cursor-pointer"
+                className="bg-zinc-900/90 border border-zinc-800 hover:border-primary/40 hover:text-primary text-[9px] font-mono px-2.5 py-1 rounded-lg transition-all cursor-pointer text-zinc-400"
               >
                 {q}
               </button>
             ))}
           </div>
 
-          {/* Footer input form */}
+          {/* Input Form */}
           <form 
             onSubmit={(e) => {
               e.preventDefault();
               handleSendMessage(inputText);
             }}
-            className="flex items-center border-t border-primary/10 px-4 py-2 bg-black/60"
+            className="flex items-center border-t border-primary/15 px-4 py-2.5 bg-black/80"
           >
             <input
               type="text"
-              placeholder="Ask a question..."
+              placeholder="Ask ChatGPT Me anything..."
               value={inputText}
               onChange={(e) => setInputText(e.target.value)}
               disabled={isTyping}
-              className="w-full bg-transparent border-none text-foreground placeholder-zinc-600 focus:outline-none focus:ring-0 text-[10px] font-mono"
+              className="w-full bg-transparent border-none text-white placeholder-zinc-500 focus:outline-none focus:ring-0 text-xs font-mono"
             />
             <button
               type="submit"

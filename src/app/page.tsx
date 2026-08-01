@@ -1,3 +1,4 @@
+import Preloader from "@/components/Preloader";
 import Hero from "@/components/sections/Hero";
 import About from "@/components/sections/About";
 import Skills from "@/components/sections/Skills";
@@ -7,40 +8,49 @@ import Certifications from "@/components/sections/Certifications";
 import Achievements from "@/components/sections/Achievements";
 import SocialIntegrations from "@/components/sections/SocialIntegrations";
 import Contact from "@/components/sections/Contact";
+import EndingSection from "@/components/sections/EndingSection";
 import AIAssistant from "@/components/AIAssistant";
 
 export default function Home() {
   return (
-    <div className="flex flex-col w-full relative z-10">
-      {/* Hero section with WebGL point clouds and coordinate overlays */}
-      <Hero />
+    <>
+      {/* Premium Preloader Loading Screen */}
+      <Preloader />
 
-      {/* Narrative grid with timeline nodes */}
-      <About />
+      <div className="flex flex-col w-full relative z-10">
+        {/* Hero section */}
+        <Hero />
 
-      {/* 3D skill tag sphere visualization matrix */}
-      <Skills />
+        {/* Executive summary & 3D About section */}
+        <About />
 
-      {/* Dynamic project showcase dashboards */}
-      <Projects />
+        {/* 3D skill tag sphere visualization matrix */}
+        <Skills />
 
-      {/* Internship milestones cards */}
-      <Experience />
+        {/* Dynamic project showcase dashboards */}
+        <Projects />
 
-      {/* Credentials gallery blocks */}
-      <Certifications />
+        {/* Internship milestones cards */}
+        <Experience />
 
-      {/* Core statistics counters */}
-      <Achievements />
+        {/* Credentials gallery blocks */}
+        <Certifications />
 
-      {/* GitHub streaks / languages and LinkedIn timeline mocks */}
-      <SocialIntegrations />
+        {/* Core statistics counters */}
+        <Achievements />
 
-      {/* Transmit SMTP packet console forms */}
-      <Contact />
+        {/* GitHub streaks / languages and LinkedIn integrations */}
+        <SocialIntegrations />
 
-      {/* Floating holographic chatbot terminal */}
-      <AIAssistant />
-    </div>
+        {/* Transmit SMTP packet console forms */}
+        <Contact />
+
+        {/* Premium 3D Ending Gratitude Section */}
+        <EndingSection />
+
+        {/* ChatGPT Me Floating AI Assistant */}
+        <AIAssistant />
+      </div>
+    </>
   );
 }
