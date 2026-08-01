@@ -209,7 +209,7 @@ export default function About() {
                 <Cpu className="w-5 h-5" />
               </div>
               <div className="flex flex-col">
-                <span className="text-white font-bold tracking-wider text-sm">FEMALE AI VOICE ASSISTANT</span>
+                <span className="text-white font-bold tracking-wider text-sm">VOICE ASSISTANT</span>
                 <span className="text-[10px] text-primary flex items-center gap-1.5">
                   <Radio className="w-3 h-3 text-primary animate-ping" />
                   <span>{isSpeaking ? (isPaused ? "NARRATION PAUSED" : "SYNCHRONIZED VOICE ACTIVE") : "READY FOR SPEECH"}</span>
