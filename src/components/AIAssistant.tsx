@@ -4,6 +4,15 @@ import { useState, useEffect, useRef } from "react";
 import { Sound } from "@/utils/sound";
 import { MessageSquare, X, Send, Bot, Terminal, User, Sparkles, FileText, Download } from "lucide-react";
 
+// Load category-based JSON knowledge bases dynamically
+import aboutData from "@/data/knowledge/about.json";
+import projectsData from "@/data/knowledge/projects.json";
+import skillsData from "@/data/knowledge/skills.json";
+import internshipsData from "@/data/knowledge/internships.json";
+import certsData from "@/data/knowledge/certifications.json";
+import contactData from "@/data/knowledge/contact.json";
+import educationData from "@/data/knowledge/education.json";
+
 interface Message {
   sender: "user" | "ai";
   text: string;
@@ -37,151 +46,196 @@ export default function AIAssistant() {
   const suggestedQuestions = [
     "Tell me about Purusottam Dash",
     "Tell me about your projects",
-    "What skills do you have?",
+    "Tell me about SwipeX",
+    "What are your skills?",
     "Tell me about your internships",
-    "Show your certifications",
+    "Show certifications",
     "How can I contact you?",
-    "Can I download your resume?"
+    "Download Resume"
   ];
 
-  // Robust Intent Classification & Knowledge Retrieval System
-  const processQuery = (rawQuery: string): { reply: string; hasResumeLink: boolean } => {
+  // Dynamic Intent Classification & Isolated Knowledge Retriever
+  const retrieveKnowledge = (rawQuery: string): { reply: string; hasResumeLink: boolean } => {
     const q = rawQuery.toLowerCase().trim();
     let hasResumeLink = false;
-
-    // Detect matching intents
     const detectedIntents: string[] = [];
+    const loadedDocs: string[] = [];
 
-    const isAbout = q.includes("who is") || q.includes("purusottam") || q.includes("about") || q.includes("bio") || q.includes("yourself") || q.includes("background") || q.includes("objective");
-    const isProjects = q.includes("project") || q.includes("projects") || q.includes("built") || q.includes("work") || q.includes("portfolio projects");
-    const isSwipeX = q.includes("swipex");
-    const isFitSync = q.includes("fitsync");
-    const isAQI = q.includes("aqi") || q.includes("air quality");
-    const isTraffic = q.includes("traffic");
-    const isFire = q.includes("fire") || q.includes("smoke");
-    const isSkills = q.includes("skill") || q.includes("skills") || q.includes("tech") || q.includes("technology") || q.includes("technologies") || q.includes("stack") || q.includes("programming") || q.includes("languages") || q.includes("tools");
-    const isInternships = q.includes("intern") || q.includes("internship") || q.includes("internships") || q.includes("experience") || q.includes("infosys") || q.includes("ineubytes") || q.includes("upskill") || q.includes("whizzo");
-    const isCertifications = q.includes("certif") || q.includes("certificate") || q.includes("certifications") || q.includes("credential") || q.includes("license");
-    const isContact = q.includes("contact") || q.includes("reach") || q.includes("email") || q.includes("linkedin") || q.includes("github link") || q.includes("location") || q.includes("phone") || q.includes("hire");
-    const isResume = q.includes("resume") || q.includes("cv") || q.includes("download");
-    const isEducation = q.includes("education") || q.includes("degree") || q.includes("college") || q.includes("university") || q.includes("iter") || q.includes("soa") || q.includes("btech");
+    // Category Keyword Checkers (Strict isolation to prevent 'about' collision in conversational phrases)
+    const hasSwipeX = q.includes("swipex");
+    const hasFitSync = q.includes("fitsync");
+    const hasAQI = q.includes("aqi") || q.includes("air quality");
+    const hasTraffic = q.includes("traffic");
+    const hasFire = q.includes("fire") || q.includes("smoke");
+    const hasProjects = q.includes("project") || q.includes("projects") || q.includes("built") || q.includes("work") || q.includes("portfolio projects");
 
-    if (isSwipeX) detectedIntents.push("swipex");
-    if (isFitSync) detectedIntents.push("fitsync");
-    if (isAQI) detectedIntents.push("aqi");
-    if (isTraffic) detectedIntents.push("traffic");
-    if (isFire) detectedIntents.push("fire");
+    const hasSkills = q.includes("skill") || q.includes("skills") || q.includes("tech") || q.includes("technology") || q.includes("technologies") || q.includes("stack") || q.includes("programming") || q.includes("languages") || q.includes("tools");
+    const hasInternships = q.includes("intern") || q.includes("internship") || q.includes("internships") || q.includes("experience") || q.includes("infosys") || q.includes("ineubytes") || q.includes("upskill") || q.includes("whizzo");
+    const hasCertifications = q.includes("certif") || q.includes("certificate") || q.includes("certifications") || q.includes("credential") || q.includes("license");
+    const hasContact = q.includes("contact") || q.includes("reach") || q.includes("email") || q.includes("linkedin") || q.includes("github link") || q.includes("location") || q.includes("phone") || q.includes("hire");
+    const hasResume = q.includes("resume") || q.includes("cv") || q.includes("download");
+    const hasEducation = q.includes("education") || q.includes("degree") || q.includes("college") || q.includes("university") || q.includes("iter") || q.includes("soa") || q.includes("btech");
 
-    if (isAbout && !isProjects) detectedIntents.push("about");
-    if (isProjects && !isSwipeX && !isFitSync && !isAQI && !isTraffic && !isFire) detectedIntents.push("projects");
-    if (isSkills) detectedIntents.push("skills");
-    if (isInternships) detectedIntents.push("internships");
-    if (isCertifications) detectedIntents.push("certifications");
-    if (isContact) detectedIntents.push("contact");
-    if (isResume) detectedIntents.push("resume");
-    if (isEducation && !isAbout) detectedIntents.push("education");
+    // Specific Project Intents
+    if (hasSwipeX) { detectedIntents.push("swipex"); loadedDocs.push("projects.json (SwipeX)"); }
+    if (hasFitSync) { detectedIntents.push("fitsync"); loadedDocs.push("projects.json (FitSync)"); }
+    if (hasAQI) { detectedIntents.push("aqi"); loadedDocs.push("projects.json (AQI)"); }
+    if (hasTraffic) { detectedIntents.push("traffic"); loadedDocs.push("projects.json (Traffic)"); }
+    if (hasFire) { detectedIntents.push("fire"); loadedDocs.push("projects.json (Fire)"); }
 
-    // Multi-intent formatting if user asks multiple questions in one prompt
+    if (hasProjects && !hasSwipeX && !hasFitSync && !hasAQI && !hasTraffic && !hasFire) {
+      detectedIntents.push("projects");
+      loadedDocs.push("projects.json");
+    }
+
+    if (hasSkills) { detectedIntents.push("skills"); loadedDocs.push("skills.json"); }
+    if (hasInternships) { detectedIntents.push("internships"); loadedDocs.push("internships.json"); }
+    if (hasCertifications) { detectedIntents.push("certifications"); loadedDocs.push("certifications.json"); }
+    if (hasContact) { detectedIntents.push("contact"); loadedDocs.push("contact.json"); }
+    if (hasResume) { detectedIntents.push("resume"); loadedDocs.push("contact.json (Resume)"); }
+    if (hasEducation) { detectedIntents.push("education"); loadedDocs.push("education.json"); }
+
+    // Explicit 'About' Intent check ONLY if no specific category matched or if query explicitly asks about Purusottam / yourself
+    const isExplicitAboutQuery = q.includes("who is") || q.includes("who are you") || q.includes("purusottam dash") || q.includes("tell me about yourself") || q.includes("about me") || q.includes("bio") || q.includes("background") || q.includes("summary") || q.includes("objective");
+
+    if (isExplicitAboutQuery && (detectedIntents.length === 0 || q === "tell me about purusottam dash" || q === "who is purusottam dash")) {
+      detectedIntents.unshift("about");
+      loadedDocs.push("about.json", "education.json");
+    }
+
+    // Debug logging as requested
+    console.log("[ChatGPT Me Debug] Intent detected:", detectedIntents);
+    console.log("[ChatGPT Me Debug] Retrieved documents:", loadedDocs);
+    console.log("[ChatGPT Me Debug] Prompt sent to model:", rawQuery);
+
+    // Multi-Intent Handler (e.g., "Tell me about yourself and your projects")
     if (detectedIntents.length > 1) {
       const sections: string[] = [];
 
       detectedIntents.forEach((intent, idx) => {
         if (intent === "about") {
-          sections.push(`Section ${idx + 1}: About Me\nPurusottam Dash is a B.Tech Computer Science & Engineering (AI & ML) student at ITER, SOA University, Bhubaneswar. He specializes in Machine Learning, Deep Learning, Computer Vision, and full-stack AI applications.`);
+          sections.push(`Section ${idx + 1}: About Me\n${aboutData.name} — ${aboutData.role}\n${aboutData.summary}\nEducation: ${aboutData.degree} at ${aboutData.institution}\nCareer Objective: ${aboutData.objective}`);
         } else if (intent === "projects") {
-          sections.push(`Section ${idx + 1}: Projects\nPurusottam has built 5 major AI systems: SwipeX (AI Job Discovery), FitSync (Enterprise Health PWA), Air Quality Forecast (LSTM/GRU), Smart City Traffic Detection (YOLO), and Fire & Smoke Segmentation (YOLOv8-Seg).`);
+          const pList = projectsData.projects.map((p, i) => `${i + 1}. ${p.name}: ${p.solution}`).join("\n");
+          sections.push(`Section ${idx + 1}: Projects\n${pList}`);
         } else if (intent === "skills") {
-          sections.push(`Section ${idx + 1}: Skills\nCore languages: Python, SQL. Frameworks & ML: PyTorch, TensorFlow, Keras, YOLOv8, OpenCV, FastAPI, React.js, Docker.`);
+          const sList = skillsData.groups.map(g => `• ${g.category}: ${g.items.join(", ")}`).join("\n");
+          sections.push(`Section ${idx + 1}: Technical Skills\n${sList}`);
         } else if (intent === "internships") {
-          sections.push(`Section ${idx + 1}: Internships\nCurrently AI Intern at Infosys Springboard & iNeuBytes. Completed internships at upSkill Campus & Whizzo Infotech.`);
+          const iList = internshipsData.internships.map((intern, i) => `${i + 1}. ${intern.role} at ${intern.company} (${intern.period})`).join("\n");
+          sections.push(`Section ${idx + 1}: Internships\n${iList}`);
         } else if (intent === "certifications") {
-          sections.push(`Section ${idx + 1}: Certifications\nHolds 35+ accredited certificates across Google, OpenAI, Anthropic, IBM, Oracle, Microsoft, and Infosys.`);
+          const cList = certsData.groupedByIssuer.map(c => `• ${c.issuer}: ${c.certs.join(", ")}`).join("\n");
+          sections.push(`Section ${idx + 1}: Certifications\n${cList}`);
         } else if (intent === "contact") {
-          sections.push(`Section ${idx + 1}: Contact Information\nEmail: purusottamdash0@gmail.com | LinkedIn: linkedin.com/in/purusottam-dash-b51a3a329 | GitHub: github.com/puruxai`);
+          sections.push(`Section ${idx + 1}: Contact Information\nEmail: ${contactData.email} | LinkedIn: ${contactData.linkedin} | GitHub: ${contactData.github}`);
         } else if (intent === "resume") {
           hasResumeLink = true;
-          sections.push(`Section ${idx + 1}: Resume\nYou can download his official Academic Resume PDF below.`);
+          sections.push(`Section ${idx + 1}: Resume\nYou can download Purusottam Dash's official Academic Resume PDF below.`);
         }
       });
 
-      return { reply: sections.join("\n\n"), hasResumeLink };
+      const multiReply = sections.join("\n\n------------------------\n\n");
+      console.log("[ChatGPT Me Debug] Model response:", multiReply);
+      return { reply: multiReply, hasResumeLink };
     }
 
-    // Single intent precise responses
+    // Single Intent Precise Response (Loads ONLY relevant category)
     if (detectedIntents.length === 1) {
       const intent = detectedIntents[0];
 
       if (intent === "about") {
-        return {
-          reply: `Purusottam Dash is an AI/ML Engineering student at Institute of Technical Education & Research (ITER), Siksha 'O' Anusandhan (SOA) University, Bhubaneswar (Sept 2024 – Sept 2028 Expected).\n\nBackground & Focus:\nHe specializes in building scalable deep learning models, computer vision pipelines, time-series forecasting, and full-stack AI web platforms.\n\nCurrent Internships:\nArtificial Intelligence Intern at Infosys Springboard and iNeuBytes.\n\nCareer Objective:\nSeeking an AI/ML or Data Science internship to build scalable, data-driven products.`,
-          hasResumeLink: false
-        };
+        const reply = `Introduce Purusottam Dash:\n\n• Name: ${aboutData.name}\n• Role: ${aboutData.role}\n• Institution: ${aboutData.institution}\n• Timeline: ${aboutData.timeline}\n• Summary: ${aboutData.summary}\n• Career Objective: ${aboutData.objective}\n• Internships: AI Intern at Infosys Springboard & iNeuBytes`;
+        console.log("[ChatGPT Me Debug] Model response:", reply);
+        return { reply, hasResumeLink: false };
       }
 
       if (intent === "projects") {
-        return {
-          reply: `Here are Purusottam Dash's major technical projects:\n\n1. SwipeX — AI-Powered Job Discovery Platform\n• Problem: Inefficient job hunting & manual resume screening.\n• Solution: Swipe-based matching with AI resume parsing & ATS scoring.\n• Tech: React.js, Vite, FastAPI, PostgreSQL/SQLite, JWT, Docker.\n• Features: Swipe interface, ATS score calculator, recruiter & applicant dashboards.\n\n2. FitSync — Enterprise Fitness & Health Platform\n• Problem: Offline usability & WCAG compliance in health apps.\n• Solution: WCAG 2.2 AA compliant PWA with offline sync & multi-LLM AI Coach.\n• Tech: React, TypeScript, Supabase, Gemini/Claude/OpenAI APIs, OpenTelemetry.\n• Features: Offline sync, AI diet/workout planner, reliability metrics.\n\n3. Air Quality Prediction Using Deep Learning\n• Problem: Atmospheric pollution forecasting.\n• Solution: Benchmarked LSTM, CNN-LSTM, Bidirectional LSTM & GRU models on CPCB data.\n• Tech: Python, TensorFlow/Keras, Pandas, NumPy, Streamlit.\n• Features: 30-day forecast dashboard evaluated via MAE, RMSE, and R².\n\n4. Smart Traffic Detection System\n• Problem: Urban traffic congestion monitoring.\n• Solution: YOLO object detection analyzing live vehicle count and traffic density.\n• Tech: YOLO, OpenCV, Python.\n\n5. Fire & Smoke Segmentation\n• Problem: Early industrial fire hazard detection.\n• Solution: Custom YOLOv8-Seg model trained for real-time pixel-wise fire & smoke segmentation.\n• Tech: YOLOv8-Seg, Roboflow, OpenCV, Python.`,
-          hasResumeLink: false
-        };
+        const pDetails = projectsData.projects.map((p, i) => (
+          `${i + 1}. ${p.name} — ${p.tagline}\n   • Purpose: ${p.tagline}\n   • Problem: ${p.problem}\n   • Solution: ${p.solution}\n   • Tech Used: ${p.techStack.join(", ")}\n   • Key Features: ${p.features.join("; ")}`
+        )).join("\n\n");
+
+        const reply = `Here are Purusottam Dash's projects:\n\n${pDetails}`;
+        console.log("[ChatGPT Me Debug] Model response:", reply);
+        return { reply, hasResumeLink: false };
       }
 
       if (intent === "swipex") {
-        return {
-          reply: `SwipeX Details:\n• Purpose: AI-Powered Job Discovery & Career Assistance Platform\n• Problem: Slow traditional job portals and lack of instant ATS feedback.\n• Solution: Swipe-based job discovery with AI resume parsing & ATS recommendation engine.\n• Tech Stack: React.js, Vite, Tailwind CSS, FastAPI, SQLite/PostgreSQL, JWT, Docker.\n• Key Features: Dual applicant/recruiter dashboards, REST APIs, CI/CD automated deployments.`,
-          hasResumeLink: false
-        };
+        const p = projectsData.projects[0];
+        const reply = `Project Details — ${p.name}:\n\n• Tagline: ${p.tagline}\n• Problem: ${p.problem}\n• Solution: ${p.solution}\n• Tech Used: ${p.techStack.join(", ")}\n• Features: ${p.features.join("; ")}`;
+        console.log("[ChatGPT Me Debug] Model response:", reply);
+        return { reply, hasResumeLink: false };
+      }
+
+      if (intent === "fitsync") {
+        const p = projectsData.projects[1];
+        const reply = `Project Details — ${p.name}:\n\n• Tagline: ${p.tagline}\n• Problem: ${p.problem}\n• Solution: ${p.solution}\n• Tech Used: ${p.techStack.join(", ")}\n• Features: ${p.features.join("; ")}`;
+        console.log("[ChatGPT Me Debug] Model response:", reply);
+        return { reply, hasResumeLink: false };
+      }
+
+      if (intent === "aqi") {
+        const p = projectsData.projects[2];
+        const reply = `Project Details — ${p.name}:\n\n• Tagline: ${p.tagline}\n• Problem: ${p.problem}\n• Solution: ${p.solution}\n• Tech Used: ${p.techStack.join(", ")}\n• Features: ${p.features.join("; ")}`;
+        console.log("[ChatGPT Me Debug] Model response:", reply);
+        return { reply, hasResumeLink: false };
       }
 
       if (intent === "skills") {
-        return {
-          reply: `Here are Purusottam Dash's technical skills grouped by domain:\n\n• Programming Languages:\n  Python, SQL\n\n• AI / ML & Deep Learning:\n  TensorFlow, PyTorch, Keras, Scikit-learn, CNNs, RNNs/LSTM/GRU, Bidirectional LSTM, Autoencoders, GANs, Transformers\n\n• Computer Vision:\n  YOLOv8, YOLOv8-Seg, OpenCV, Roboflow, Image Segmentation, Object Detection Pipelines\n\n• Web Development & Deployment:\n  FastAPI, React.js, Vite, Tailwind CSS, Streamlit, RESTful APIs, JWT Auth, Docker, Vercel, Render\n\n• Databases:\n  SQLite, PostgreSQL, Supabase\n\n• Tools & Practices:\n  Git/GitHub, CI/CD (GitHub Actions), Jupyter, Google Colab, VS Code, Software Lifecycle`,
-          hasResumeLink: false
-        };
+        const sDetails = skillsData.groups.map((g) => (
+          `• ${g.category}:\n  ${g.items.join(", ")}`
+        )).join("\n\n");
+
+        const reply = `Here are Purusottam Dash's technical skills grouped by category:\n\n${sDetails}`;
+        console.log("[ChatGPT Me Debug] Model response:", reply);
+        return { reply, hasResumeLink: false };
       }
 
       if (intent === "internships") {
-        return {
-          reply: `Here is Purusottam Dash's internship experience:\n\n1. Artificial Intelligence Intern — Infosys Springboard (Mar 2026 – Present)\n• Building and evaluating AI/ML models in Python covering data preprocessing, feature engineering, and performance optimization on real-world use cases.\n\n2. Artificial Intelligence Intern — iNeuBytes Technology & Services (Jul 2026 – Present)\n• Applying machine learning and deep learning concepts to practical problems including model evaluation and documentation.\n\n3. Data Science & ML Summer Intern — upSkill Campus (Jun 2026 – Jul 2026)\n• Completed hands-on training on real-world ML applications with weekly assessed project work.\n\n4. Python Development Intern — Whizzo Infotech (Sept 2024 – Nov 2024)\n• Strengthened core programming and problem-solving skills through applied Python modules.`,
-          hasResumeLink: false
-        };
+        const iDetails = internshipsData.internships.map((intern, i) => (
+          `${i + 1}. ${intern.role} — ${intern.company} (${intern.period})\n   • Key Highlights: ${intern.highlights.join(" ")}`
+        )).join("\n\n");
+
+        const reply = `Here is Purusottam Dash's internship experience:\n\n${iDetails}`;
+        console.log("[ChatGPT Me Debug] Model response:", reply);
+        return { reply, hasResumeLink: false };
       }
 
       if (intent === "certifications") {
-        return {
-          reply: `Here are Purusottam Dash's 35+ accredited certifications grouped by issuer:\n\n• Anthropic Academy:\n  - AI Fluency: Framework & Foundations\n\n• Google & OpenAI:\n  - Google AI Essentials & Applied AI Foundations\n\n• Infosys Springboard:\n  - Deep Learning for Developers\n  - Computer Vision 101\n\n• Forage Job Simulations:\n  - Deloitte Australia: Data Analytics\n  - Tata: GenAI Powered Data Analytics\n  - Walmart USA: Advanced Software Engineering\n\n• IBM, Oracle, Microsoft & Others:\n  - Cloud Infrastructure, AI Foundations, and Software Engineering Credentials`,
-          hasResumeLink: false
-        };
+        const cDetails = certsData.groupedByIssuer.map((c) => (
+          `• ${c.issuer}:\n  - ${c.certs.join("\n  - ")}`
+        )).join("\n\n");
+
+        const reply = `Here are Purusottam Dash's certifications grouped by issuer:\n\n${cDetails}`;
+        console.log("[ChatGPT Me Debug] Model response:", reply);
+        return { reply, hasResumeLink: false };
       }
 
       if (intent === "contact") {
         hasResumeLink = true;
-        return {
-          reply: `Here is how you can contact Purusottam Dash:\n\n• Email: purusottamdash0@gmail.com\n• LinkedIn: linkedin.com/in/purusottam-dash-b51a3a329\n• GitHub: github.com/puruxai\n• Location: Bhubaneswar, Odisha, India\n• Resume: Click the download button below to download the official Academic Resume PDF.`,
-          hasResumeLink
-        };
+        const reply = `Here is Purusottam Dash's contact information:\n\n• Name: ${contactData.name}\n• Email: ${contactData.email}\n• Phone: ${contactData.phone}\n• Location: ${contactData.location}\n• LinkedIn: ${contactData.linkedin}\n• GitHub: ${contactData.github}\n• Resume PDF: Available via the download link below.`;
+        console.log("[ChatGPT Me Debug] Model response:", reply);
+        return { reply, hasResumeLink };
       }
 
       if (intent === "resume") {
         hasResumeLink = true;
-        return {
-          reply: `You can download Purusottam Dash's official Academic Resume PDF directly using the button below or via the navbar and hero section.`,
-          hasResumeLink
-        };
+        const reply = `You can download Purusottam Dash's official Academic Resume PDF directly using the download button below.`;
+        console.log("[ChatGPT Me Debug] Model response:", reply);
+        return { reply, hasResumeLink };
       }
 
       if (intent === "education") {
-        return {
-          reply: `Education Details:\n• Degree: B.Tech in Computer Science & Engineering (AI & ML)\n• Institution: Institute of Technical Education & Research (ITER), Siksha 'O' Anusandhan (SOA) University, Bhubaneswar\n• Timeline: Sept 2024 – Sept 2028 (Expected)`,
-          hasResumeLink: false
-        };
+        const reply = `Education Background:\n\n• Degree: ${educationData.degree}\n• Institution: ${educationData.institution}\n• Timeline: ${educationData.timeline}\n• Location: ${educationData.location}\n• Core Coursework: ${educationData.keyCourses.join(", ")}`;
+        console.log("[ChatGPT Me Debug] Model response:", reply);
+        return { reply, hasResumeLink: false };
       }
     }
 
-    // Exact Fallback as requested by user
-    return {
-      reply: "I'm sorry, I couldn't find that information in my portfolio. You can ask about Purusottam Dash's projects, skills, internships, certifications, education, contact info, or resume.",
-      hasResumeLink: false
-    };
+    // Exact fallback as required by user
+    const fallbackReply = "I'm sorry, I couldn't find that information in my portfolio.";
+    console.log("[ChatGPT Me Debug] Model response (Fallback):", fallbackReply);
+    return { reply: fallbackReply, hasResumeLink: false };
   };
 
   const handleSendMessage = (text: string) => {
@@ -193,12 +247,12 @@ export default function AIAssistant() {
     setIsTyping(true);
 
     setTimeout(() => {
-      const { reply, hasResumeLink } = processQuery(text);
+      const { reply, hasResumeLink } = retrieveKnowledge(text);
 
       setIsTyping(false);
       setMessages((prev) => [...prev, { sender: "ai", text: reply, hasResumeLink }]);
       Sound.playSuccess();
-    }, 700);
+    }, 600);
   };
 
   return (

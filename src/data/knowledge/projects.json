@@ -1,0 +1,46 @@
+{
+  "category": "projects",
+  "title": "Purusottam Dash — Portfolio Projects",
+  "projects": [
+    {
+      "name": "SwipeX",
+      "tagline": "AI-Powered Job Discovery & Career Assistance Platform",
+      "problem": "Traditional job search engines are slow and lack immediate AI resume parsing or ATS scoring feedback.",
+      "solution": "Built a full-stack, swipe-based job discovery platform with AI-driven resume parsing, ATS scoring, and recruiter/applicant dashboards.",
+      "techStack": ["React.js", "Vite", "Tailwind CSS", "FastAPI", "SQLite", "PostgreSQL", "JWT Auth", "Docker", "Vercel", "Render"],
+      "features": ["Swipe-based job matching UI", "Automated ATS score calculator", "Dual recruiter & applicant dashboards", "RESTful FastAPI endpoints"]
+    },
+    {
+      "name": "FitSync",
+      "tagline": "Enterprise Fitness & Health Platform",
+      "problem": "Health platforms lack offline-first support and accessibility compliance.",
+      "solution": "Engineered a WCAG 2.2 AA compliant fitness PWA featuring offline-first sync and pluggable AI Coach module supporting Gemini, Claude, and OpenAI engines.",
+      "techStack": ["React", "TypeScript", "Vite", "Supabase", "Docker", "Vercel", "PWA", "OpenTelemetry"],
+      "features": ["Offline-first data sync", "AI Coach diet & fitness planner", "OpenTelemetry observability", "WCAG 2.2 AA accessibility compliance"]
+    },
+    {
+      "name": "Air Quality Prediction Using Deep Learning",
+      "tagline": "LSTM, CNN-LSTM & GRU Atmospheric Forecaster",
+      "problem": "Air pollution volatility requires high-accuracy multi-day forecasting models.",
+      "solution": "Benchmarked LSTM, CNN-LSTM, Bidirectional LSTM, and GRU models on historical CPCB/Kaggle data evaluated via MAE, RMSE, and R².",
+      "techStack": ["Python", "TensorFlow", "Keras", "Pandas", "NumPy", "Scikit-learn", "Plotly", "Streamlit"],
+      "features": ["30-day AQI forecast dashboard", "Model checkpointing & early stopping", "Missing-value preprocessing & feature engineering"]
+    },
+    {
+      "name": "Smart City Traffic Detection",
+      "tagline": "Real-Time Computer Vision Vehicle Counter",
+      "problem": "Urban traffic congestion management requires real-time automated vehicle density tracking.",
+      "solution": "Built a real-time object detection pipeline using YOLO architecture to monitor vehicle counts and traffic density.",
+      "techStack": ["Python", "YOLO", "OpenCV", "Roboflow"],
+      "features": ["Real-time vehicle counting", "Traffic density heatmaps", "Automated bounding box telemetry"]
+    },
+    {
+      "name": "Fire & Smoke Segmentation",
+      "tagline": "Custom YOLOv8-Seg Hazard Detection Model",
+      "problem": "Early industrial fire detection requires instant pixel-level segmentation.",
+      "solution": "Trained custom YOLOv8-Seg models for real-time pixel-wise fire and smoke detection.",
+      "techStack": ["Python", "YOLOv8-Seg", "OpenCV", "PyTorch", "Roboflow"],
+      "features": ["Pixel-wise hazard mask segmentation", "Low-latency inference", "High precision hazard alerting"]
+    }
+  ]
+}

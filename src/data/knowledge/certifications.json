@@ -1,0 +1,34 @@
+{
+  "category": "certifications",
+  "title": "Purusottam Dash — Accredited Certifications",
+  "groupedByIssuer": [
+    {
+      "issuer": "Anthropic Academy",
+      "certs": ["AI Fluency: Framework & Foundations"]
+    },
+    {
+      "issuer": "Google & OpenAI",
+      "certs": ["Google AI Essentials & Applied AI Foundations"]
+    },
+    {
+      "issuer": "Infosys Springboard",
+      "certs": ["Deep Learning for Developers", "Computer Vision 101"]
+    },
+    {
+      "issuer": "Forage Job Simulations",
+      "certs": [
+        "Deloitte Australia — Data Analytics Job Simulation",
+        "Tata — GenAI Powered Data Analytics Job Simulation",
+        "Walmart USA — Advanced Software Engineering Job Simulation"
+      ]
+    },
+    {
+      "issuer": "IBM, Oracle & Microsoft",
+      "certs": [
+        "IBM Cloud Infrastructure & AI Foundations",
+        "Oracle Cloud Infrastructure Specialist",
+        "Microsoft Data Science & AI Fundamentals"
+      ]
+    }
+  ]
+}

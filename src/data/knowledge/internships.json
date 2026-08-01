@@ -1,0 +1,41 @@
+{
+  "category": "internships",
+  "title": "Purusottam Dash — Internship Experience",
+  "internships": [
+    {
+      "role": "Artificial Intelligence Intern",
+      "company": "Infosys Springboard",
+      "period": "Mar 2026 – Present",
+      "highlights": [
+        "Building and evaluating AI/ML models in Python covering data preprocessing, feature engineering, and model training.",
+        "Performance optimization on project-based, real-world use cases."
+      ]
+    },
+    {
+      "role": "Artificial Intelligence Intern",
+      "company": "iNeuBytes Technology & Services Pvt. Ltd.",
+      "period": "Jul 2026 – Present",
+      "highlights": [
+        "Applying machine learning and deep learning concepts to practical problems including data preprocessing and model evaluation.",
+        "Developing technical documentation for production model architectures."
+      ]
+    },
+    {
+      "role": "Summer Intern — Data Science & ML",
+      "company": "upSkill Campus",
+      "period": "Jun 2026 – Jul 2026",
+      "highlights": [
+        "Completed hands-on training on real-world ML applications.",
+        "Collaborated with industry professionals on weekly assessed project work."
+      ]
+    },
+    {
+      "role": "Development Intern",
+      "company": "Whizzo Infotech",
+      "period": "Sept 2024 – Nov 2024",
+      "highlights": [
+        "Completed hands-on Python internship strengthening core programming and problem-solving skills."
+      ]
+    }
+  ]
+}

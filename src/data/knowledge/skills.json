@@ -1,0 +1,30 @@
+{
+  "category": "skills",
+  "title": "Purusottam Dash — Technical Skills Matrix",
+  "groups": [
+    {
+      "category": "Programming Languages",
+      "items": ["Python", "SQL"]
+    },
+    {
+      "category": "AI / Machine Learning & Deep Learning",
+      "items": ["TensorFlow", "Keras", "PyTorch", "Scikit-learn", "CNNs", "RNNs", "LSTM", "GRU", "Bidirectional LSTM", "Autoencoders", "GANs", "Attention / Transformers"]
+    },
+    {
+      "category": "Computer Vision",
+      "items": ["YOLOv8", "YOLOv8-Seg", "OpenCV", "Roboflow", "Image Segmentation", "Object Detection Pipelines"]
+    },
+    {
+      "category": "Web Development & Full-Stack AI",
+      "items": ["FastAPI", "React.js", "Vite", "Tailwind CSS", "Streamlit", "SQLite", "PostgreSQL", "JWT Auth", "Docker", "Vercel", "Render"]
+    },
+    {
+      "category": "Databases & Cloud",
+      "items": ["SQLite", "PostgreSQL", "Supabase", "Docker"]
+    },
+    {
+      "category": "Tools & Practices",
+      "items": ["Git", "GitHub", "CI/CD (GitHub Actions)", "Jupyter", "Google Colab", "VS Code", "Software Lifecycle"]
+    }
+  ]
+}
