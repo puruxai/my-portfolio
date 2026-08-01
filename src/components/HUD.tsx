@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { Sound } from "@/utils/sound";
-import { getYoungMaleVoice } from "@/utils/voice";
+import { getYoungMaleVoice, sanitizeTextForSpeech } from "@/utils/voice";
 import { Volume2, VolumeX, Keyboard, Radio, UserCheck } from "lucide-react";
 
 interface HUDProps {
@@ -69,11 +69,12 @@ export default function HUD({ onOpenCommandPalette }: HUDProps) {
     // Prevent overlapping audio
     window.speechSynthesis.cancel();
 
-    const utterance = new SpeechSynthesisUtterance(text);
+    const sanitizedText = sanitizeTextForSpeech(text);
+    const utterance = new SpeechSynthesisUtterance(sanitizedText);
     const maleVoice = getYoungMaleVoice();
     if (maleVoice) utterance.voice = maleVoice;
 
-    utterance.rate = 0.96;
+    utterance.rate = 0.94;
     utterance.pitch = 1.0;
 
     utterance.onend = () => {

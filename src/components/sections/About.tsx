@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Sound } from "@/utils/sound";
-import { getYoungMaleVoice } from "@/utils/voice";
+import { getYoungMaleVoice, sanitizeTextForSpeech } from "@/utils/voice";
 import { 
   Terminal, Sparkles, Cpu, Award, BookOpen, GraduationCap, Calendar, MapPin, CheckCircle2,
   Play, Pause, RotateCcw, Volume2, VolumeX, Radio, ShieldCheck, Activity, Brain
@@ -65,11 +65,12 @@ export default function About() {
 
       setActiveSentenceIdx(sentenceIdx);
 
-      const utterance = new SpeechSynthesisUtterance(sentences[sentenceIdx]);
+      const sanitizedSentence = sanitizeTextForSpeech(sentences[sentenceIdx]);
+      const utterance = new SpeechSynthesisUtterance(sanitizedSentence);
       const maleVoice = getYoungMaleVoice();
       if (maleVoice) utterance.voice = maleVoice;
 
-      utterance.rate = 0.96;
+      utterance.rate = 0.94;
       utterance.pitch = 1.0;
 
       utterance.onend = () => {
