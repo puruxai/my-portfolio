@@ -3,41 +3,80 @@
 import { useState } from "react";
 import Image from "next/image";
 import { Sound } from "@/utils/sound";
-import { Mail, Terminal, Send, CheckCircle2, FileText, MapPin, Activity, ShieldCheck } from "lucide-react";
+import { Mail, Terminal, Send, CheckCircle2, AlertTriangle, FileText, MapPin, Activity, ShieldCheck } from "lucide-react";
 import { GitHub, LinkedIn } from "@/components/icons";
 
 export default function Contact() {
-  const [formData, setFormData] = useState({ name: "", email: "", message: "" });
+  const [formData, setFormData] = useState({ name: "", email: "", message: "", bot_check: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [statusLogs, setStatusLogs] = useState<string[]>([]);
   const [submitted, setSubmitted] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name || !formData.email || !formData.message) return;
+    setErrorMessage(null);
+
+    // Client-side input validation
+    if (!formData.name.trim() || formData.name.trim().length < 2) {
+      setErrorMessage("Please enter a valid name (at least 2 characters).");
+      return;
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!formData.email.trim() || !emailRegex.test(formData.email.trim())) {
+      setErrorMessage("Please enter a valid email address.");
+      return;
+    }
+
+    if (!formData.message.trim() || formData.message.trim().length < 10) {
+      setErrorMessage("Please enter a message with at least 10 characters.");
+      return;
+    }
 
     Sound.playClick();
     setIsSubmitting(true);
-    setStatusLogs([]);
+    setStatusLogs([
+      "Initializing TLS encrypted transmission...",
+      "Validating input payload & spam shield...",
+      "Connecting to Server API Endpoint..."
+    ]);
 
-    const logs = [
-      "Initializing SMTP connection node...",
-      "Encrypting message payload via RSA-2048...",
-      "Routing to purusottamdash0@gmail.com...",
-      "Transmission status: 200 OK SUCCESS"
-    ];
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
 
-    logs.forEach((log, index) => {
-      setTimeout(() => {
-        setStatusLogs((prev) => [...prev, log]);
-        Sound.playHover();
-        if (index === logs.length - 1) {
+      const data = await res.json();
+
+      if (res.ok && data.success) {
+        setStatusLogs((prev) => [
+          ...prev,
+          "Transmitting payload to purusottamdash0@gmail.com...",
+          "Status: 200 OK SUCCESS"
+        ]);
+
+        setTimeout(() => {
           setIsSubmitting(false);
           setSubmitted(true);
           Sound.playSuccess();
-        }
-      }, index * 400);
-    });
+        }, 600);
+      } else {
+        setStatusLogs((prev) => [...prev, "Transmission Error: HTTP 500 / API Failure"]);
+        setIsSubmitting(false);
+        setErrorMessage(
+          data.error || "Unable to send the message. Please try again or contact me directly at: purusottamdash0@gmail.com"
+        );
+        Sound.playClick();
+      }
+    } catch (err) {
+      console.error("[Contact Form Submit Error]", err);
+      setStatusLogs((prev) => [...prev, "Network Connection Failed"]);
+      setIsSubmitting(false);
+      setErrorMessage("Unable to send the message. Please try again or contact me directly at: purusottamdash0@gmail.com");
+    }
   };
 
   return (
@@ -64,27 +103,30 @@ export default function Contact() {
             <div className="flex justify-between items-center border-b border-primary/10 pb-3 font-mono text-xs">
               <span className="text-white font-bold uppercase tracking-wider flex items-center gap-2">
                 <Terminal className="w-4 h-4 text-primary" />
-                <span>SEND_DIRECT_MESSAGE.exe</span>
+                <span>SEND_DIRECT_MESSAGE_TO_ME.EXE</span>
               </span>
               <span className="text-[9px] text-primary bg-primary/10 border border-primary/20 px-2 py-0.5 rounded font-bold">
-                ENCRYPTED SMTP
+                ENCRYPTED API
               </span>
             </div>
 
             {submitted ? (
-              <div className="py-12 flex flex-col items-center justify-center text-center gap-4 animate-fadeIn font-mono">
-                <div className="w-12 h-12 rounded-full bg-primary/10 border border-primary/30 flex items-center justify-center text-primary">
+              <div className="py-10 flex flex-col items-center justify-center text-center gap-4 animate-fadeIn font-mono">
+                <div className="w-12 h-12 rounded-full bg-primary/10 border border-primary/40 flex items-center justify-center text-primary shadow-[0_0_20px_rgba(0,255,102,0.4)]">
                   <CheckCircle2 className="w-6 h-6" />
                 </div>
-                <h4 className="text-white text-lg font-bold">MESSAGE TRANSMITTED SUCCESSFULLY</h4>
-                <p className="text-zinc-400 font-sans text-xs max-w-md">
-                  Thank you for reaching out, {formData.name}. Purusottam Dash has received your message at purusottamdash0@gmail.com and will respond shortly.
+                <h4 className="text-white text-base font-bold tracking-wider">✓ MESSAGE TRANSMITTED SUCCESSFULLY</h4>
+                <p className="text-zinc-300 font-sans text-xs max-w-md leading-relaxed">
+                  Your message has been securely delivered to Purusottam Dash.<br />
+                  I will get back to you as soon as possible.
                 </p>
                 <button
                   onClick={() => {
                     Sound.playClick();
                     setSubmitted(false);
-                    setFormData({ name: "", email: "", message: "" });
+                    setFormData({ name: "", email: "", message: "", bot_check: "" });
+                    setStatusLogs([]);
+                    setErrorMessage(null);
                   }}
                   className="mt-2 text-xs text-primary underline hover:text-white cursor-pointer"
                 >
@@ -93,6 +135,25 @@ export default function Contact() {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="flex flex-col gap-4 font-mono text-xs">
+                
+                {/* Honeypot anti-spam hidden input */}
+                <input
+                  type="text"
+                  name="bot_check"
+                  value={formData.bot_check}
+                  onChange={(e) => setFormData({ ...formData, bot_check: e.target.value })}
+                  className="hidden"
+                  tabIndex={-1}
+                  autoComplete="off"
+                />
+
+                {errorMessage && (
+                  <div className="p-3.5 rounded-lg bg-red-950/70 border border-red-500/40 text-red-300 font-mono text-[11px] flex items-center gap-2.5">
+                    <AlertTriangle className="w-4 h-4 text-red-400 shrink-0" />
+                    <span>{errorMessage}</span>
+                  </div>
+                )}
+
                 <div className="flex flex-col gap-1.5">
                   <label className="text-zinc-400 font-bold uppercase text-[10px]">Your Full Name</label>
                   <input
