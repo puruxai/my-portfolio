@@ -202,7 +202,7 @@ assets/
 
 🐙 GitHub:https://github.com/puruxai/my-portfolio.git
 
-🌐 Portfolio: YOUR_PORTFOLIO_URL
+🌐 Portfolio:https://purusottamdash.vercel.app/
 
 ---
 
