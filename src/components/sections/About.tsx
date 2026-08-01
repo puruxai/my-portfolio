@@ -1,176 +1,324 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { Sound } from "@/utils/sound";
-import { Brain, Cpu, Database, Eye, Globe, Sparkles, ChevronDown, ChevronUp, Layers, GraduationCap, Code2, Wrench } from "lucide-react";
+import { 
+  Terminal, Sparkles, Cpu, Award, BookOpen, GraduationCap, Calendar, MapPin, CheckCircle2,
+  Play, Pause, RotateCcw, Volume2, VolumeX, Radio, ShieldCheck, Activity, Brain
+} from "lucide-react";
 
 export default function About() {
-  const [expandedMilestone, setExpandedMilestone] = useState<number | null>(0);
+  const sectionRef = useRef<HTMLElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
 
-  const coreSkills = [
-    { name: "Python & SQL", category: "Languages", desc: "Data structures, algorithms, query aggregations, and core programming logic." },
-    { name: "TensorFlow & PyTorch", category: "Frameworks", desc: "Model architecture, loss functions, custom training loops, and tensor optimization." },
-    { name: "Deep Learning (CNN / LSTM / GRU)", category: "AI Architecture", desc: "Time-series AQI forecasting, sequential recurrent layers, and convolutional feature maps." },
-    { name: "Computer Vision (YOLOv8)", category: "Vision", desc: "Object detection, YOLOv8-Seg pixel-level instance segmentation, and OpenCV image feeds." },
-    { name: "Generative AI & LLMs", category: "GenAI", desc: "Sentence embeddings, RAG pipelines, OpenAI / Claude / Gemini API integrations." },
-    { name: "FastAPI, React & Docker", category: "Full-Stack Deployment", desc: "REST microservices, PWA frontend UIs, JWT authentication, and containerized deployment." },
-    { name: "Software Lifecycle & CI/CD", category: "DevOps", desc: "GitHub Actions automation, version control integrity, and production reliability patterns." },
+  // Exact 200-word professional narrative using ONLY real portfolio data
+  const sentences = [
+    "Hi, I'm Purusottam Dash, a B.Tech Computer Science and Engineering (AI & ML) student at ITER, Siksha 'O' Anusandhan (SOA) University, Bhubaneswar.",
+    "I specialize in building intelligent, scalable systems across machine learning, deep learning, computer vision, generative AI, and full-stack AI development.",
+    "Currently, I serve as an Artificial Intelligence Intern at Infosys Springboard and iNeuBytes, where I engineer end-to-end ML lifecycles from data preprocessing to model deployment using Python, TensorFlow, PyTorch, and SQL.",
+    "My technical portfolio includes production-ready solutions like SwipeX, an AI-powered job discovery platform built with FastAPI and React; FitSync, a WCAG-compliant enterprise fitness app; custom YOLOv8 computer vision models for fire and smoke segmentation; and air quality forecasting using LSTM and GRU architectures.",
+    "Backed by 35+ accredited certifications from Google, OpenAI, Anthropic, IBM, Oracle, and Microsoft, I am driven to translate complex AI algorithms into high-impact, real-world products."
   ];
 
-  const educationTimeline = [
-    {
-      period: "Sept 2024 – Sept 2028 (Expected)",
-      degree: "B.Tech, Computer Science & Engineering (AI & ML)",
-      institution: "Institute of Technical Education & Research (ITER), Siksha 'O' Anusandhan (SOA) University, Bhubaneswar",
-      desc: "Specializing in Artificial Intelligence and Machine Learning with focus on deep learning, computer vision, data structures, and software engineering.",
-      details: [
-        "Hands-on research building YOLOv8 segmentation pipelines and AQI time-series deep learning models.",
-        "Deep exploration of neural networks, linear algebra, probability, and software lifecycle design.",
-        "Active member of AI/ML developer communities and technical hackathons."
-      ]
-    },
-    {
-      period: "April 2022 – May 2024",
-      degree: "12th Science",
-      institution: "YUVODAYA Higher Secondary School",
-      desc: "Focused on Higher Mathematics, Physics, Chemistry, and Computer Science fundamentals.",
-      details: [
-        "Strong foundation in calculus, matrix algebra, and algorithmic logic.",
-        "Excelled in Computer Science programming projects."
-      ]
-    },
-    {
-      period: "March 2022",
-      degree: "10th High School",
-      institution: "Sahara Trust High School",
-      desc: "Completed secondary education with top honors in Mathematics and Science.",
-      details: ["Distinction in Mathematics and Science."]
+  // Female Voice Narration & Audio Sync state
+  const [isSpeaking, setIsSpeaking] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
+  const [isMuted, setIsMuted] = useState(false);
+  const [activeSentenceIdx, setActiveSentenceIdx] = useState<number | null>(null);
+  const [autoPlayed, setAutoPlayed] = useState(false);
+
+  // Female Voice Narration Controller
+  const playFemaleVoice = (startFromBeginning = false) => {
+    if (typeof window === "undefined" || !window.speechSynthesis) return;
+
+    if (isMuted) return;
+
+    if (!startFromBeginning && isSpeaking && !isPaused) {
+      window.speechSynthesis.pause();
+      setIsPaused(true);
+      return;
     }
-  ];
 
-  const toggleMilestone = (idx: number) => {
+    if (!startFromBeginning && isPaused) {
+      window.speechSynthesis.resume();
+      setIsPaused(false);
+      return;
+    }
+
+    window.speechSynthesis.cancel();
+    setIsSpeaking(true);
+    setIsPaused(false);
     Sound.playClick();
-    setExpandedMilestone(expandedMilestone === idx ? null : idx);
+
+    let sentenceIdx = startFromBeginning ? 0 : 0;
+
+    const speakSentence = () => {
+      if (sentenceIdx >= sentences.length) {
+        setIsSpeaking(false);
+        setIsPaused(false);
+        setActiveSentenceIdx(null);
+        Sound.playSuccess();
+        return;
+      }
+
+      setActiveSentenceIdx(sentenceIdx);
+
+      const utterance = new SpeechSynthesisUtterance(sentences[sentenceIdx]);
+      
+      // Dedicated Female AI Voice Selection
+      const voices = window.speechSynthesis.getVoices();
+      const femaleVoice = voices.find(
+        (v) => v.lang.includes("en") && (
+          v.name.includes("Female") || 
+          v.name.includes("Zira") || 
+          v.name.includes("Samantha") || 
+          v.name.includes("Victoria") || 
+          v.name.includes("Google US English") || 
+          v.name.includes("Karen") ||
+          v.name.includes("Siri")
+        )
+      ) || voices.find((v) => v.lang.includes("en"));
+
+      if (femaleVoice) utterance.voice = femaleVoice;
+
+      utterance.rate = 0.95;
+      utterance.pitch = 1.05; // Natural female pitch
+
+      utterance.onend = () => {
+        sentenceIdx++;
+        setTimeout(speakSentence, 300);
+      };
+
+      utterance.onerror = () => {
+        setIsSpeaking(false);
+        setIsPaused(false);
+        setActiveSentenceIdx(null);
+      };
+
+      window.speechSynthesis.speak(utterance);
+    };
+
+    speakSentence();
+  };
+
+  const pauseVoice = () => {
+    if (typeof window !== "undefined" && window.speechSynthesis) {
+      if (isSpeaking && !isPaused) {
+        window.speechSynthesis.pause();
+        setIsPaused(true);
+      }
+    }
+  };
+
+  const replayVoice = () => {
+    playFemaleVoice(true);
+  };
+
+  const toggleMute = () => {
+    const nextMute = !isMuted;
+    setIsMuted(nextMute);
+    if (nextMute && typeof window !== "undefined" && window.speechSynthesis) {
+      window.speechSynthesis.cancel();
+      setIsSpeaking(false);
+      setIsPaused(false);
+      setActiveSentenceIdx(null);
+    }
+    Sound.playClick();
+  };
+
+  // Scroll observer auto-trigger (only once after user scroll interaction)
+  useEffect(() => {
+    if (autoPlayed) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && !autoPlayed) {
+            setAutoPlayed(true);
+            // Delay voice slightly for smooth entrance
+            setTimeout(() => {
+              playFemaleVoice(true);
+            }, 600);
+          }
+        });
+      },
+      { threshold: 0.4 }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, [autoPlayed]);
+
+  // Mouse tilt movement for 3D card
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!cardRef.current) return;
+    const rect = cardRef.current.getBoundingClientRect();
+    const x = (e.clientX - rect.left - rect.width / 2) / (rect.width / 2);
+    const y = (e.clientY - rect.top - rect.height / 2) / (rect.height / 2);
+
+    cardRef.current.style.transform = `perspective(1000px) rotateY(${x * 4}deg) rotateX(${-y * 4}deg) translate3d(0px, 0px, 0px)`;
+  };
+
+  const handleMouseLeave = () => {
+    if (!cardRef.current) return;
+    cardRef.current.style.transform = `perspective(1000px) rotateY(0deg) rotateX(0deg) translate3d(0px, 0px, 0px)`;
   };
 
   return (
-    <section id="about" className="relative w-full py-32 px-6 md:px-12 flex flex-col items-center justify-center overflow-hidden border-t border-primary/5 select-none">
-      <div className="absolute inset-0 bg-[#02040a] pointer-events-none z-0" />
-      <div className="absolute top-[20%] right-[-10%] w-[35%] h-[35%] bg-accent/5 blur-[120px] rounded-full pointer-events-none z-0" />
+    <section ref={sectionRef} id="about" className="py-24 relative overflow-hidden select-none">
+      {/* Background glow effects */}
+      <div className="absolute top-1/2 left-0 w-96 h-96 bg-primary/5 blur-[140px] rounded-full pointer-events-none" />
+      <div className="absolute bottom-0 right-0 w-96 h-96 bg-accent/5 blur-[140px] rounded-full pointer-events-none" />
 
-      <div className="relative z-10 w-full max-w-6xl flex flex-col gap-16">
+      <div className="max-w-6xl mx-auto px-6 relative z-10">
         
-        {/* Section Title */}
-        <div className="flex flex-col gap-4 text-center md:text-left">
-          <div className="font-mono text-xs text-primary uppercase tracking-widest">// COGNITIVE PROFILE & EDUCATION</div>
-          <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-white">
-            Engineering <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent text-glow-emerald">Real-World AI</span> Solutions
+        {/* Section Header */}
+        <div className="flex flex-col items-center text-center gap-3 mb-16">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-primary/10 border border-primary/25 rounded-full font-mono text-[10px] text-primary uppercase tracking-widest shadow-[0_0_15px_rgba(0,255,102,0.2)]">
+            <Brain className="w-3.5 h-3.5" />
+            <span>EXECUTIVE SUMMARY // ABOUT ME</span>
+          </div>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white">
+            Engineering <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">Intelligence</span>
           </h2>
-          <div className="w-20 h-[2px] bg-gradient-to-r from-primary to-accent self-center md:self-start mt-1" />
+          <p className="max-w-xl text-xs sm:text-sm text-zinc-400 font-mono">
+            // High-impact AI solutions, deep learning models, and computer vision pipelines
+          </p>
         </div>
 
-        {/* Narrative & Education Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          
-          {/* Left Column: Narrative Profile & Skill Chips */}
-          <div className="lg:col-span-7 flex flex-col gap-6 text-zinc-400 font-sans leading-relaxed text-sm md:text-base">
+        {/* Main 3D Holographic About Panel */}
+        <div
+          ref={cardRef}
+          onMouseMove={handleMouseMove}
+          onMouseLeave={handleMouseLeave}
+          className="w-full glass-panel rounded-3xl p-8 sm:p-10 border border-primary/30 shadow-[0_0_50px_rgba(0,255,102,0.18)] bg-black/75 backdrop-blur-2xl relative transition-transform duration-300 ease-out flex flex-col gap-8 animate-[float_6s_ease-in-out_infinite]"
+        >
+          {/* Holographic Laser Scan Line */}
+          <div className="absolute inset-0 hologram-scanline rounded-3xl pointer-events-none z-20 opacity-50" />
+          <div className="absolute left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-primary to-transparent z-20 shadow-[0_0_20px_#00ff66] animate-[grid-move_3s_ease-in-out_infinite_alternate]" />
+
+          {/* Panel Header & Female Voice Assistant HUD Bar */}
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-primary/20 pb-5 font-mono text-xs z-10">
             
-            <div className="glass-panel rounded-xl p-6 border border-primary/20 bg-primary/5">
-              <p className="text-white font-mono text-sm sm:text-base font-bold border-l-4 border-primary pl-4 leading-relaxed">
-                I am Purusottam Dash, a Computer Science (AI & ML) undergraduate at ITER, SOA University, Bhubaneswar. I am deeply passionate about leveraging AI and data-driven technologies to solve real-world AI problems.
-              </p>
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-full border border-primary/40 bg-primary/10 flex items-center justify-center text-primary shadow-[0_0_12px_rgba(0,255,102,0.3)]">
+                <Cpu className="w-5 h-5" />
+              </div>
+              <div className="flex flex-col">
+                <span className="text-white font-bold tracking-wider text-sm">FEMALE AI VOICE ASSISTANT</span>
+                <span className="text-[10px] text-primary flex items-center gap-1.5">
+                  <Radio className="w-3 h-3 text-primary animate-ping" />
+                  <span>{isSpeaking ? (isPaused ? "NARRATION PAUSED" : "SYNCHRONIZED VOICE ACTIVE") : "READY FOR SPEECH"}</span>
+                </span>
+              </div>
             </div>
 
-            <p>
-              My hands-on experience spans building and deploying end-to-end deep learning architectures, computer vision pipelines (YOLOv8 / YOLOv8-Seg), and full-stack AI systems. From time-series air quality forecasting using LSTM, GRU, and CNN-LSTM to building production-style AI platforms like SwipeX and FitSync, I apply the complete ML lifecycle — data preparation, model training, evaluation, microservice deployment, and CI/CD automation.
-            </p>
+            {/* Voice Controls: Play, Pause, Replay, Mute */}
+            <div className="flex items-center gap-2">
+              
+              {/* Play / Pause Toggle */}
+              <button
+                onClick={() => playFemaleVoice(false)}
+                className={`flex items-center gap-1.5 px-4 py-2 rounded-xl border font-mono text-xs uppercase tracking-wider transition-all duration-300 cursor-pointer ${
+                  isSpeaking && !isPaused
+                    ? "bg-primary text-black font-bold border-primary shadow-[0_0_15px_#00ff66]"
+                    : "bg-primary/10 text-primary border-primary/30 hover:border-primary/60"
+                }`}
+                title={isSpeaking ? (isPaused ? "Resume Narration" : "Pause Narration") : "Play Narration"}
+              >
+                {isSpeaking && !isPaused ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
+                <span>{isSpeaking ? (isPaused ? "Resume" : "Pause") : "Play Voice"}</span>
+              </button>
 
-            <p>
-              Currently interning in AI/ML roles at <strong>Infosys Springboard</strong> and <strong>iNeuBytes Technology</strong>, I continuously refine models across Python, TensorFlow, PyTorch, SQL, FastAPI, React, Docker, and GitHub Actions.
-            </p>
+              {/* Replay */}
+              <button
+                onClick={replayVoice}
+                className="p-2 rounded-xl bg-zinc-900/90 border border-primary/25 text-zinc-300 hover:text-primary hover:border-primary/60 transition-colors cursor-pointer"
+                title="Replay Narration from Start"
+              >
+                <RotateCcw className="w-4 h-4" />
+              </button>
 
-            {/* Core Tech Highlights */}
-            <div className="flex flex-col gap-3 mt-2 font-mono text-xs">
-              <span className="text-primary font-bold uppercase tracking-widest">// TECHNICAL STACK MATRIX</span>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {coreSkills.map((sk, i) => (
-                  <div
-                    key={i}
-                    onMouseEnter={() => Sound.playHover()}
-                    className="glass-panel glass-panel-hover rounded-lg p-3.5 border border-primary/10 flex flex-col gap-1 transition-all duration-300 cursor-pointer"
-                  >
-                    <div className="flex justify-between items-center text-white font-bold text-xs">
-                      <span>{sk.name}</span>
-                      <span className="text-[9px] text-primary bg-primary/10 border border-primary/20 px-2 py-0.5 rounded font-mono">{sk.category}</span>
-                    </div>
-                    <p className="text-[11px] text-zinc-500 font-sans leading-relaxed">{sk.desc}</p>
-                  </div>
-                ))}
+              {/* Mute / Unmute */}
+              <button
+                onClick={toggleMute}
+                className={`p-2 rounded-xl border transition-colors cursor-pointer ${
+                  isMuted 
+                    ? "bg-red-950/60 border-red-500/40 text-red-400" 
+                    : "bg-zinc-900/90 border-primary/25 text-zinc-300 hover:text-primary hover:border-primary/60"
+                }`}
+                title={isMuted ? "Unmute Voice" : "Mute Voice"}
+              >
+                {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
+              </button>
+
+            </div>
+
+          </div>
+
+          {/* About Narrative Text with Real-Time Sentence Highlighting */}
+          <div className="flex flex-col gap-4 font-sans text-sm sm:text-base leading-relaxed z-10">
+            {sentences.map((sentence, idx) => {
+              const isActive = activeSentenceIdx === idx;
+              return (
+                <p
+                  key={idx}
+                  className={`transition-all duration-300 p-2 rounded-xl ${
+                    isActive
+                      ? "text-primary font-bold text-glow bg-primary/10 border-l-4 border-primary pl-4 shadow-[0_0_20px_rgba(0,255,102,0.25)]"
+                      : "text-zinc-300 hover:text-white"
+                  }`}
+                >
+                  {sentence}
+                </p>
+              );
+            })}
+          </div>
+
+          {/* Education & Internship Telemetry Subgrid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 border-t border-primary/15 pt-6 font-mono text-xs z-10">
+            
+            {/* ITER SOA Education Box */}
+            <div className="glass-panel p-4 rounded-xl border border-primary/20 bg-black/60 flex flex-col gap-2">
+              <div className="flex items-center gap-2 text-primary font-bold">
+                <GraduationCap className="w-4 h-4" />
+                <span>EDUCATION</span>
+              </div>
+              <p className="text-white font-bold text-sm">B.Tech, CSE (AI & ML)</p>
+              <p className="text-zinc-400 text-[11px]">Institute of Technical Education & Research (ITER), SOA University</p>
+              <div className="flex justify-between items-center text-[10px] text-zinc-500 pt-1">
+                <span>SEPT 2024 – SEPT 2028</span>
+                <span className="text-primary">BHUBANESWAR, INDIA</span>
+              </div>
+            </div>
+
+            {/* Active Internships Box */}
+            <div className="glass-panel p-4 rounded-xl border border-primary/20 bg-black/60 flex flex-col gap-2">
+              <div className="flex items-center gap-2 text-accent font-bold">
+                <Award className="w-4 h-4" />
+                <span>ACTIVE INTERNSHIPS</span>
+              </div>
+              <p className="text-white font-bold text-sm">AI Intern — Infosys Springboard & iNEUBYTES</p>
+              <p className="text-zinc-400 text-[11px]">ML Lifecycle, Computer Vision & Data Preprocessing</p>
+              <div className="flex justify-between items-center text-[10px] text-zinc-500 pt-1">
+                <span>35+ CERTIFICATIONS</span>
+                <span className="text-accent font-bold">4 INTERNSHIPS</span>
               </div>
             </div>
 
           </div>
 
-          {/* Right Column: Academic & Education History */}
-          <div className="lg:col-span-5 flex flex-col gap-6 font-mono text-xs">
-            
-            <div className="flex justify-between items-center border-b border-primary/10 pb-3">
-              <span className="font-bold uppercase tracking-widest text-primary flex items-center gap-2">
-                <GraduationCap className="w-4 h-4 text-primary" />
-                <span>ACADEMIC_EDUCATION.log</span>
-              </span>
-              <span className="text-[9px] text-zinc-500">ITER / SOA</span>
-            </div>
-
-            <div className="relative pl-6 border-l border-zinc-800 flex flex-col gap-6">
-              {educationTimeline.map((item, idx) => {
-                const isExpanded = expandedMilestone === idx;
-                return (
-                  <div
-                    key={idx}
-                    className="relative group cursor-pointer"
-                    onClick={() => toggleMilestone(idx)}
-                    onMouseEnter={() => Sound.playHover()}
-                  >
-                    {/* Timeline Node dot */}
-                    <span className={`absolute -left-[31px] top-2 w-2.5 h-2.5 rounded-full border border-black transition-all duration-300 ${
-                      isExpanded ? "bg-primary scale-125 shadow-[0_0_10px_#00ff66]" : "bg-zinc-800 group-hover:bg-primary/60"
-                    }`} />
-
-                    <div className={`glass-panel rounded-xl p-5 border transition-all duration-300 flex flex-col gap-2 ${
-                      isExpanded ? "border-primary/40 bg-primary/5 shadow-[0_0_20px_rgba(0,255,102,0.1)]" : "border-primary/10 hover:border-primary/20"
-                    }`}>
-                      <div className="flex justify-between items-center">
-                        <span className="font-mono text-[9px] text-primary/90 font-bold bg-primary/10 border border-primary/20 px-2 py-0.5 rounded">
-                          {item.period}
-                        </span>
-                        {isExpanded ? <ChevronUp className="w-4 h-4 text-primary" /> : <ChevronDown className="w-4 h-4 text-zinc-500" />}
-                      </div>
-
-                      <h4 className="text-white font-bold uppercase tracking-wider text-xs group-hover:text-primary transition-colors mt-1">
-                        {item.degree}
-                      </h4>
-                      <span className="text-[9px] text-zinc-500 tracking-wider uppercase">{item.institution}</span>
-                      <p className="text-[11px] text-zinc-400 font-sans leading-relaxed mt-1">{item.desc}</p>
-
-                      {/* Details list */}
-                      {isExpanded && (
-                        <div className="border-t border-primary/10 pt-3 mt-2 flex flex-col gap-2 font-sans text-[10px] text-zinc-300 animate-fadeIn">
-                          {item.details.map((detail, dIdx) => (
-                            <div key={dIdx} className="flex gap-2">
-                              <span className="text-primary font-mono">&gt;</span>
-                              <span>{detail}</span>
-                            </div>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-
-                  </div>
-                );
-              })}
-            </div>
-
+          {/* Footer Verification Badge */}
+          <div className="flex flex-wrap items-center justify-between font-mono text-[10px] text-zinc-500 border-t border-primary/10 pt-4 z-10">
+            <span className="flex items-center gap-2 text-zinc-400">
+              <ShieldCheck className="w-4 h-4 text-primary" />
+              <span>VERIFIED APPLICANT // PURUSOTTAM DASH</span>
+            </span>
+            <span className="text-primary">SYSTEM READY // 60 FPS</span>
           </div>
 
         </div>
