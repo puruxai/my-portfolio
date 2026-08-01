@@ -15,7 +15,7 @@ export default function AIAssistant() {
   const [messages, setMessages] = useState<Message[]>([
     { 
       sender: "ai", 
-      text: "Hello! I am ChatGPT Me, Purusottam Dash's AI Portfolio Assistant. Ask me anything about his projects, internships, technical skills, certifications, or resume!" 
+      text: "Hello! I am ChatGPT Me, Purusottam Dash's AI Portfolio Assistant. Ask me anything about his projects, internships, technical skills, certifications, education, or resume!" 
     }
   ]);
   const [inputText, setInputText] = useState("");
@@ -34,17 +34,155 @@ export default function AIAssistant() {
     }
   }, [messages, isTyping]);
 
-  // User requested suggested questions
   const suggestedQuestions = [
-    "Who is Purusottam Dash?",
-    "Tell me about your projects.",
-    "Tell me about SwipeX.",
-    "What AI technologies do you know?",
-    "Show your internships.",
-    "Show your certifications.",
+    "Tell me about Purusottam Dash",
+    "Tell me about your projects",
+    "What skills do you have?",
+    "Tell me about your internships",
+    "Show your certifications",
     "How can I contact you?",
     "Can I download your resume?"
   ];
+
+  // Robust Intent Classification & Knowledge Retrieval System
+  const processQuery = (rawQuery: string): { reply: string; hasResumeLink: boolean } => {
+    const q = rawQuery.toLowerCase().trim();
+    let hasResumeLink = false;
+
+    // Detect matching intents
+    const detectedIntents: string[] = [];
+
+    const isAbout = q.includes("who is") || q.includes("purusottam") || q.includes("about") || q.includes("bio") || q.includes("yourself") || q.includes("background") || q.includes("objective");
+    const isProjects = q.includes("project") || q.includes("projects") || q.includes("built") || q.includes("work") || q.includes("portfolio projects");
+    const isSwipeX = q.includes("swipex");
+    const isFitSync = q.includes("fitsync");
+    const isAQI = q.includes("aqi") || q.includes("air quality");
+    const isTraffic = q.includes("traffic");
+    const isFire = q.includes("fire") || q.includes("smoke");
+    const isSkills = q.includes("skill") || q.includes("skills") || q.includes("tech") || q.includes("technology") || q.includes("technologies") || q.includes("stack") || q.includes("programming") || q.includes("languages") || q.includes("tools");
+    const isInternships = q.includes("intern") || q.includes("internship") || q.includes("internships") || q.includes("experience") || q.includes("infosys") || q.includes("ineubytes") || q.includes("upskill") || q.includes("whizzo");
+    const isCertifications = q.includes("certif") || q.includes("certificate") || q.includes("certifications") || q.includes("credential") || q.includes("license");
+    const isContact = q.includes("contact") || q.includes("reach") || q.includes("email") || q.includes("linkedin") || q.includes("github link") || q.includes("location") || q.includes("phone") || q.includes("hire");
+    const isResume = q.includes("resume") || q.includes("cv") || q.includes("download");
+    const isEducation = q.includes("education") || q.includes("degree") || q.includes("college") || q.includes("university") || q.includes("iter") || q.includes("soa") || q.includes("btech");
+
+    if (isSwipeX) detectedIntents.push("swipex");
+    if (isFitSync) detectedIntents.push("fitsync");
+    if (isAQI) detectedIntents.push("aqi");
+    if (isTraffic) detectedIntents.push("traffic");
+    if (isFire) detectedIntents.push("fire");
+
+    if (isAbout && !isProjects) detectedIntents.push("about");
+    if (isProjects && !isSwipeX && !isFitSync && !isAQI && !isTraffic && !isFire) detectedIntents.push("projects");
+    if (isSkills) detectedIntents.push("skills");
+    if (isInternships) detectedIntents.push("internships");
+    if (isCertifications) detectedIntents.push("certifications");
+    if (isContact) detectedIntents.push("contact");
+    if (isResume) detectedIntents.push("resume");
+    if (isEducation && !isAbout) detectedIntents.push("education");
+
+    // Multi-intent formatting if user asks multiple questions in one prompt
+    if (detectedIntents.length > 1) {
+      const sections: string[] = [];
+
+      detectedIntents.forEach((intent, idx) => {
+        if (intent === "about") {
+          sections.push(`Section ${idx + 1}: About Me\nPurusottam Dash is a B.Tech Computer Science & Engineering (AI & ML) student at ITER, SOA University, Bhubaneswar. He specializes in Machine Learning, Deep Learning, Computer Vision, and full-stack AI applications.`);
+        } else if (intent === "projects") {
+          sections.push(`Section ${idx + 1}: Projects\nPurusottam has built 5 major AI systems: SwipeX (AI Job Discovery), FitSync (Enterprise Health PWA), Air Quality Forecast (LSTM/GRU), Smart City Traffic Detection (YOLO), and Fire & Smoke Segmentation (YOLOv8-Seg).`);
+        } else if (intent === "skills") {
+          sections.push(`Section ${idx + 1}: Skills\nCore languages: Python, SQL. Frameworks & ML: PyTorch, TensorFlow, Keras, YOLOv8, OpenCV, FastAPI, React.js, Docker.`);
+        } else if (intent === "internships") {
+          sections.push(`Section ${idx + 1}: Internships\nCurrently AI Intern at Infosys Springboard & iNeuBytes. Completed internships at upSkill Campus & Whizzo Infotech.`);
+        } else if (intent === "certifications") {
+          sections.push(`Section ${idx + 1}: Certifications\nHolds 35+ accredited certificates across Google, OpenAI, Anthropic, IBM, Oracle, Microsoft, and Infosys.`);
+        } else if (intent === "contact") {
+          sections.push(`Section ${idx + 1}: Contact Information\nEmail: purusottamdash0@gmail.com | LinkedIn: linkedin.com/in/purusottam-dash-b51a3a329 | GitHub: github.com/puruxai`);
+        } else if (intent === "resume") {
+          hasResumeLink = true;
+          sections.push(`Section ${idx + 1}: Resume\nYou can download his official Academic Resume PDF below.`);
+        }
+      });
+
+      return { reply: sections.join("\n\n"), hasResumeLink };
+    }
+
+    // Single intent precise responses
+    if (detectedIntents.length === 1) {
+      const intent = detectedIntents[0];
+
+      if (intent === "about") {
+        return {
+          reply: `Purusottam Dash is an AI/ML Engineering student at Institute of Technical Education & Research (ITER), Siksha 'O' Anusandhan (SOA) University, Bhubaneswar (Sept 2024 – Sept 2028 Expected).\n\nBackground & Focus:\nHe specializes in building scalable deep learning models, computer vision pipelines, time-series forecasting, and full-stack AI web platforms.\n\nCurrent Internships:\nArtificial Intelligence Intern at Infosys Springboard and iNeuBytes.\n\nCareer Objective:\nSeeking an AI/ML or Data Science internship to build scalable, data-driven products.`,
+          hasResumeLink: false
+        };
+      }
+
+      if (intent === "projects") {
+        return {
+          reply: `Here are Purusottam Dash's major technical projects:\n\n1. SwipeX — AI-Powered Job Discovery Platform\n• Problem: Inefficient job hunting & manual resume screening.\n• Solution: Swipe-based matching with AI resume parsing & ATS scoring.\n• Tech: React.js, Vite, FastAPI, PostgreSQL/SQLite, JWT, Docker.\n• Features: Swipe interface, ATS score calculator, recruiter & applicant dashboards.\n\n2. FitSync — Enterprise Fitness & Health Platform\n• Problem: Offline usability & WCAG compliance in health apps.\n• Solution: WCAG 2.2 AA compliant PWA with offline sync & multi-LLM AI Coach.\n• Tech: React, TypeScript, Supabase, Gemini/Claude/OpenAI APIs, OpenTelemetry.\n• Features: Offline sync, AI diet/workout planner, reliability metrics.\n\n3. Air Quality Prediction Using Deep Learning\n• Problem: Atmospheric pollution forecasting.\n• Solution: Benchmarked LSTM, CNN-LSTM, Bidirectional LSTM & GRU models on CPCB data.\n• Tech: Python, TensorFlow/Keras, Pandas, NumPy, Streamlit.\n• Features: 30-day forecast dashboard evaluated via MAE, RMSE, and R².\n\n4. Smart Traffic Detection System\n• Problem: Urban traffic congestion monitoring.\n• Solution: YOLO object detection analyzing live vehicle count and traffic density.\n• Tech: YOLO, OpenCV, Python.\n\n5. Fire & Smoke Segmentation\n• Problem: Early industrial fire hazard detection.\n• Solution: Custom YOLOv8-Seg model trained for real-time pixel-wise fire & smoke segmentation.\n• Tech: YOLOv8-Seg, Roboflow, OpenCV, Python.`,
+          hasResumeLink: false
+        };
+      }
+
+      if (intent === "swipex") {
+        return {
+          reply: `SwipeX Details:\n• Purpose: AI-Powered Job Discovery & Career Assistance Platform\n• Problem: Slow traditional job portals and lack of instant ATS feedback.\n• Solution: Swipe-based job discovery with AI resume parsing & ATS recommendation engine.\n• Tech Stack: React.js, Vite, Tailwind CSS, FastAPI, SQLite/PostgreSQL, JWT, Docker.\n• Key Features: Dual applicant/recruiter dashboards, REST APIs, CI/CD automated deployments.`,
+          hasResumeLink: false
+        };
+      }
+
+      if (intent === "skills") {
+        return {
+          reply: `Here are Purusottam Dash's technical skills grouped by domain:\n\n• Programming Languages:\n  Python, SQL\n\n• AI / ML & Deep Learning:\n  TensorFlow, PyTorch, Keras, Scikit-learn, CNNs, RNNs/LSTM/GRU, Bidirectional LSTM, Autoencoders, GANs, Transformers\n\n• Computer Vision:\n  YOLOv8, YOLOv8-Seg, OpenCV, Roboflow, Image Segmentation, Object Detection Pipelines\n\n• Web Development & Deployment:\n  FastAPI, React.js, Vite, Tailwind CSS, Streamlit, RESTful APIs, JWT Auth, Docker, Vercel, Render\n\n• Databases:\n  SQLite, PostgreSQL, Supabase\n\n• Tools & Practices:\n  Git/GitHub, CI/CD (GitHub Actions), Jupyter, Google Colab, VS Code, Software Lifecycle`,
+          hasResumeLink: false
+        };
+      }
+
+      if (intent === "internships") {
+        return {
+          reply: `Here is Purusottam Dash's internship experience:\n\n1. Artificial Intelligence Intern — Infosys Springboard (Mar 2026 – Present)\n• Building and evaluating AI/ML models in Python covering data preprocessing, feature engineering, and performance optimization on real-world use cases.\n\n2. Artificial Intelligence Intern — iNeuBytes Technology & Services (Jul 2026 – Present)\n• Applying machine learning and deep learning concepts to practical problems including model evaluation and documentation.\n\n3. Data Science & ML Summer Intern — upSkill Campus (Jun 2026 – Jul 2026)\n• Completed hands-on training on real-world ML applications with weekly assessed project work.\n\n4. Python Development Intern — Whizzo Infotech (Sept 2024 – Nov 2024)\n• Strengthened core programming and problem-solving skills through applied Python modules.`,
+          hasResumeLink: false
+        };
+      }
+
+      if (intent === "certifications") {
+        return {
+          reply: `Here are Purusottam Dash's 35+ accredited certifications grouped by issuer:\n\n• Anthropic Academy:\n  - AI Fluency: Framework & Foundations\n\n• Google & OpenAI:\n  - Google AI Essentials & Applied AI Foundations\n\n• Infosys Springboard:\n  - Deep Learning for Developers\n  - Computer Vision 101\n\n• Forage Job Simulations:\n  - Deloitte Australia: Data Analytics\n  - Tata: GenAI Powered Data Analytics\n  - Walmart USA: Advanced Software Engineering\n\n• IBM, Oracle, Microsoft & Others:\n  - Cloud Infrastructure, AI Foundations, and Software Engineering Credentials`,
+          hasResumeLink: false
+        };
+      }
+
+      if (intent === "contact") {
+        hasResumeLink = true;
+        return {
+          reply: `Here is how you can contact Purusottam Dash:\n\n• Email: purusottamdash0@gmail.com\n• LinkedIn: linkedin.com/in/purusottam-dash-b51a3a329\n• GitHub: github.com/puruxai\n• Location: Bhubaneswar, Odisha, India\n• Resume: Click the download button below to download the official Academic Resume PDF.`,
+          hasResumeLink
+        };
+      }
+
+      if (intent === "resume") {
+        hasResumeLink = true;
+        return {
+          reply: `You can download Purusottam Dash's official Academic Resume PDF directly using the button below or via the navbar and hero section.`,
+          hasResumeLink
+        };
+      }
+
+      if (intent === "education") {
+        return {
+          reply: `Education Details:\n• Degree: B.Tech in Computer Science & Engineering (AI & ML)\n• Institution: Institute of Technical Education & Research (ITER), Siksha 'O' Anusandhan (SOA) University, Bhubaneswar\n• Timeline: Sept 2024 – Sept 2028 (Expected)`,
+          hasResumeLink: false
+        };
+      }
+    }
+
+    // Exact Fallback as requested by user
+    return {
+      reply: "I'm sorry, I couldn't find that information in my portfolio. You can ask about Purusottam Dash's projects, skills, internships, certifications, education, contact info, or resume.",
+      hasResumeLink: false
+    };
+  };
 
   const handleSendMessage = (text: string) => {
     if (!text.trim()) return;
@@ -55,35 +193,12 @@ export default function AIAssistant() {
     setIsTyping(true);
 
     setTimeout(() => {
-      let reply = "";
-      let hasResumeLink = false;
-      const q = text.toLowerCase();
-
-      if (q.includes("who is") || q.includes("purusottam") || q.includes("about")) {
-        reply = "Purusottam Dash is an AI/ML Engineering student at ITER, Siksha 'O' Anusandhan (SOA) University, Bhubaneswar (Sept 2024 – Sept 2028). He specializes in Machine Learning, Deep Learning, Computer Vision (YOLOv8), Time-Series Forecasters (LSTM/GRU), and Full-Stack AI development.";
-      } else if (q.includes("swipex")) {
-        reply = "SwipeX is an AI-Powered Job Discovery & Career Assistance Platform built with React, Vite, FastAPI, PostgreSQL/SQLite, JWT, and Docker. It features swipe-based job matching, AI resume parsing, ATS scoring, and recruiter analytics.";
-      } else if (q.includes("project")) {
-        reply = "Purusottam's top projects are:\n1. SwipeX — AI Job Discovery Platform\n2. FitSync — Enterprise Fitness & Health PWA\n3. Air Quality Prediction — LSTM, CNN-LSTM & GRU forecast model\n4. Smart City Traffic Detection — YOLO object detection\n5. Fire & Smoke Segmentation — Custom YOLOv8-Seg model";
-      } else if (q.includes("tech") || q.includes("skill") || q.includes("know")) {
-        reply = "Purusottam's tech stack includes Python, SQL, TensorFlow, Keras, PyTorch, Scikit-learn, YOLOv8, OpenCV, FastAPI, React.js, Vite, Tailwind CSS, Docker, Streamlit, Git/GitHub, and CI/CD pipelines.";
-      } else if (q.includes("intern")) {
-        reply = "Purusottam has completed 4 internships:\n1. Infosys Springboard — AI Intern (Mar 2026 – Present)\n2. iNeuBytes — AI Intern (Jul 2026 – Present)\n3. upSkill Campus — Data Science & ML Summer Intern (Jun 2026 – Jul 2026)\n4. Whizzo Infotech — Python Developer Intern (Sept 2024 – Nov 2024)";
-      } else if (q.includes("certif")) {
-        reply = "He holds 35+ accredited certifications across top global platforms, including Anthropic AI Fluency, Google AI Essentials, OpenAI Applied AI, Infosys Deep Learning & Computer Vision 101, Deloitte Data Analytics, Tata GenAI Analytics, and Walmart Software Engineering.";
-      } else if (q.includes("contact") || q.includes("reach") || q.includes("email")) {
-        reply = "You can contact Purusottam directly via email at purusottamdash0@gmail.com, or connect on LinkedIn (linkedin.com/in/purusottam-dash-b51a3a329) and GitHub (github.com/puruxai). He is located in Bhubaneswar, Odisha, India.";
-      } else if (q.includes("resume") || q.includes("cv") || q.includes("download")) {
-        reply = "Yes! You can download Purusottam Dash's official Academic Resume PDF directly below or using the 'Download Resume' buttons in the navbar and hero section.";
-        hasResumeLink = true;
-      } else {
-        reply = "Purusottam Dash is a dedicated AI/ML engineer skilled in Python, PyTorch, TensorFlow, YOLOv8 computer vision, and FastAPI AI web services. Feel free to ask about his projects, certifications, internships, or contact details!";
-      }
+      const { reply, hasResumeLink } = processQuery(text);
 
       setIsTyping(false);
       setMessages((prev) => [...prev, { sender: "ai", text: reply, hasResumeLink }]);
       Sound.playSuccess();
-    }, 900);
+    }, 700);
   };
 
   return (
@@ -108,7 +223,7 @@ export default function AIAssistant() {
       {/* Holographic Chat Console Modal */}
       {isOpen && (
         <div 
-          className="fixed bottom-20 left-6 w-[92%] max-w-md h-[460px] glass-panel rounded-2xl overflow-hidden border border-primary/30 shadow-[0_0_50px_rgba(0,255,102,0.2)] z-40 flex flex-col justify-between font-mono text-xs bg-black/90 backdrop-blur-2xl"
+          className="fixed bottom-20 left-6 w-[92%] max-w-md h-[480px] glass-panel rounded-2xl overflow-hidden border border-primary/30 shadow-[0_0_50px_rgba(0,255,102,0.2)] z-40 flex flex-col justify-between font-mono text-xs bg-black/90 backdrop-blur-2xl"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Header bar */}
@@ -157,7 +272,7 @@ export default function AIAssistant() {
                   <Bot className="w-3.5 h-3.5" />
                 </div>
                 <div className="p-3 rounded-xl bg-primary/5 border border-primary/10 text-primary animate-pulse">
-                  Thinking...
+                  Analyzing portfolio knowledge...
                 </div>
               </div>
             )}
