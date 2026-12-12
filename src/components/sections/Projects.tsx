@@ -62,6 +62,12 @@ export default function Projects() {
                       <span className="font-semibold text-slate-100">What I built: </span>
                       {project.built}
                     </p>
+                    {project.challengeAndLearning && (
+                      <p>
+                        <span className="font-semibold text-slate-100">Challenge &amp; learning: </span>
+                        {project.challengeAndLearning}
+                      </p>
+                    )}
                     {project.result && (
                       <p>
                         <span className="font-semibold text-slate-100">Result: </span>
