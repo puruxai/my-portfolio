@@ -6,15 +6,29 @@ import contactData from "@/data/knowledge/contact.json";
 
 export default function Hero() {
   return (
-    <section className="w-full max-w-5xl mx-auto px-6 pt-12 pb-16 md:pt-16 md:pb-20">
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center">
+    <section className="w-full max-w-5xl mx-auto px-5 sm:px-6 pt-8 pb-12 md:pt-12 md:pb-14">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10 items-center">
+        {/* Portrait: centered above name on mobile, right column on desktop */}
+        <div className="order-1 md:order-2 md:col-span-4 flex justify-center md:justify-end">
+          <div className="relative w-44 h-52 sm:w-52 sm:h-60 md:w-56 md:h-68 rounded-xl overflow-hidden border border-slate-800 bg-[#111720]">
+            <Image
+              src={aboutData.photo}
+              alt="Purusottam Dash"
+              fill
+              priority
+              sizes="(max-width: 768px) 176px, 224px"
+              className="object-cover object-top"
+            />
+          </div>
+        </div>
+
         {/* Text Content */}
-        <div className="md:col-span-8 flex flex-col gap-4 text-left">
+        <div className="order-2 md:order-1 md:col-span-8 flex flex-col gap-3.5 text-left">
           <p className="text-sm font-medium text-[#38bdf8]">
             {aboutData.availability}
           </p>
 
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-slate-100 leading-tight">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-slate-100 leading-[1.1]">
             {aboutData.name}
           </h1>
 
@@ -30,7 +44,7 @@ export default function Hero() {
           <div className="flex flex-wrap items-center gap-3 pt-2">
             <a
               href="#projects"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#38bdf8] text-[#081018] text-sm font-semibold hover:bg-[#7dd3fc] transition-colors"
+              className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#38bdf8] text-[#081018] text-sm font-semibold hover:bg-[#7dd3fc] hover:-translate-y-0.5 transition-all duration-150"
             >
               <span>View Projects</span>
               <ArrowDownRight className="w-4 h-4" />
@@ -39,7 +53,7 @@ export default function Hero() {
             <a
               href={contactData.resumeDownloadPath}
               download="Purusottam_Dash_Resume.pdf"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md border border-slate-700 bg-[#111720] text-slate-100 text-sm font-medium hover:border-slate-500 transition-colors"
+              className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2.5 rounded-md border border-slate-700 bg-[#111720] text-slate-100 text-sm font-medium hover:border-slate-500 hover:-translate-y-0.5 transition-all duration-150"
             >
               <Download className="w-4 h-4 text-[#38bdf8]" />
               <span>Resume</span>
@@ -49,7 +63,7 @@ export default function Hero() {
               href={contactData.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md border border-slate-700 bg-[#111720] text-slate-100 text-sm font-medium hover:border-slate-500 transition-colors"
+              className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2.5 rounded-md border border-slate-700 bg-[#111720] text-slate-100 text-sm font-medium hover:border-slate-500 hover:-translate-y-0.5 transition-all duration-150"
             >
               <GitHub className="w-4 h-4 text-slate-300" />
               <span>GitHub</span>
@@ -59,25 +73,11 @@ export default function Hero() {
               href={contactData.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md border border-slate-700 bg-[#111720] text-slate-100 text-sm font-medium hover:border-slate-500 transition-colors"
+              className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2.5 rounded-md border border-slate-700 bg-[#111720] text-slate-100 text-sm font-medium hover:border-slate-500 hover:-translate-y-0.5 transition-all duration-150"
             >
               <LinkedIn className="w-4 h-4 text-slate-300" />
               <span>LinkedIn</span>
             </a>
-          </div>
-        </div>
-
-        {/* Portrait */}
-        <div className="md:col-span-4 flex justify-start md:justify-end">
-          <div className="relative w-52 h-64 sm:w-60 sm:h-72 rounded-xl overflow-hidden border border-slate-800 bg-[#111720]">
-            <Image
-              src={aboutData.photo}
-              alt="Purusottam Dash"
-              fill
-              priority
-              sizes="(max-width: 768px) 208px, 240px"
-              className="object-cover object-top"
-            />
           </div>
         </div>
       </div>

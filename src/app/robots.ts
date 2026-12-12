@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://puruxai.vercel.app/sitemap.xml",
+    sitemap: "https://purusottamdash.vercel.app/sitemap.xml",
   };
 }

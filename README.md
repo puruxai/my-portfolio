@@ -2,17 +2,17 @@
 
 Personal portfolio website for **Purusottam Dash**, B.Tech CSE (AI & ML) student at ITER, Siksha 'O' Anusandhan University, Bhubaneswar.
 
-Live site: [https://puruxai.vercel.app](https://puruxai.vercel.app)
+Live site: [https://purusottamdash.vercel.app](https://purusottamdash.vercel.app)
 
 ## Sections
 
 - **Hero**: Introduction, availability for AI/ML and Data Science internships, and links to projects, resume, GitHub, and LinkedIn.
-- **Projects**: SwipeX, Air Quality Index Prediction, FreshLens AI, and FitSync with verified technical details, screenshots/diagrams, and repository links.
+- **Projects**: SwipeX, Air Quality Index Prediction, FreshLens AI, and FitSync with verified technical details, screenshots/diagrams, expandable problem/challenge notes, and repository links.
 - **Experience**: Internships at Infosys Springboard, upSkill Campus, and Whizzo Infotech.
-- **Skills**: Grouped tools and frameworks across Python, SQL, ML/DL, Computer Vision, Data Visualization, Web/Backend, and Databases/Deployment.
-- **Education**: B.Tech CSE (AI & ML), Sept 2024 – Sept 2028 (expected).
-- **Certifications**: Resume certifications with an option to expand additional courses and simulations.
-- **Contact**: Contact form backed by `/api/contact` (Resend) along with email, GitHub, LinkedIn, and PDF resume download.
+- **Skills**: Compact rows grouped by category across Python, SQL, ML/DL, Computer Vision, Data, Web/Backend, Databases, and Deployment tools.
+- **Education**: B.Tech CSE (AI & ML), 2024–2028.
+- **Certifications**: Resume certifications with a toggle to show the rest.
+- **Contact**: Contact form backed by `/api/contact` (Resend) alongside email, GitHub, LinkedIn, and PDF resume download.
 
 ## Tech Stack
 

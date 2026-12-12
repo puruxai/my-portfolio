@@ -4,10 +4,14 @@
       "id": "swipex",
       "name": "SwipeX",
       "tagline": "Swipe-based job discovery and resume analysis platform",
+      "bullets": [
+        "Built resume parsing for PDF, DOCX, and TXT files with automated skill extraction.",
+        "Implemented a rule-based 9-category ATS scorer and TF-IDF cosine-similarity job matcher.",
+        "Created candidate, recruiter, and admin dashboards with FastAPI, JWT auth, and Docker."
+      ],
       "problem": "Job seekers often scroll through mismatched listings without clear feedback on missing skills or how their resume fits a role.",
-      "built": "I built a swipe-based job discovery web app with resume parsing (PDF, DOCX, TXT), a rule-based 9-category ATS scorer, TF-IDF cosine-similarity job matching, and candidate, recruiter, and admin dashboards.",
       "challengeAndLearning": "Parsing varied PDF and DOCX resume layouts reliably was the hardest part; I learned how to pair TF-IDF similarity with explicit skill-overlap checks so match scores stay easy to explain.",
-      "techStack": ["React", "Vite", "Tailwind CSS", "FastAPI", "Python", "Scikit-learn", "JWT", "SQLite", "PostgreSQL", "Docker"],
+      "techStack": ["React", "Vite", "Tailwind CSS", "FastAPI", "Python", "Scikit-learn", "JWT", "PostgreSQL", "Docker"],
       "result": "Deterministic ATS scoring and TF-IDF job matching backed by FastAPI endpoints and PyTest backend tests.",
       "image": "/projects/swipex.png",
       "imageAlt": "Screenshot of the SwipeX live web application",
@@ -18,11 +22,15 @@
       "id": "aqi-prediction",
       "name": "Air Quality Index Prediction",
       "tagline": "Comparing deep learning sequence models for daily AQI forecasting",
+      "bullets": [
+        "Cleaned multi-city CPCB pollutant records (PM2.5, PM10, NO, NO2, CO, O3) and missing values.",
+        "Trained LSTM, CNN-LSTM, Bidirectional LSTM, and GRU models in TensorFlow/Keras with early stopping.",
+        "Evaluated fixed-window forecasts via MAE, RMSE, and R² and exported a 30-day forecast."
+      ],
       "problem": "Daily air quality data contains missing pollutant readings and seasonal swings, making multi-day forecasting unreliable without preprocessing.",
-      "built": "I built an analysis and sequence-forecasting notebook that cleans multi-city pollutant records (PM2.5, PM10, NO, NO2, CO, O3) and compares four TensorFlow/Keras models (LSTM, CNN-LSTM, Bidirectional LSTM, and GRU) with early stopping and checkpointing.",
       "challengeAndLearning": "Handling missing city-level pollutant values and shaping sequence windows without data leakage was challenging; I learned that a simpler tuned LSTM outperformed deeper CNN-LSTM and GRU baselines on this dataset.",
       "techStack": ["Python", "TensorFlow", "Keras", "Pandas", "NumPy", "Scikit-learn"],
-      "result": "LSTM performed best on the test split with R² 0.849, MAE 32.05, and RMSE 44.32 (compared with GRU RMSE 68.01, Bidirectional LSTM RMSE 70.29, and CNN-LSTM RMSE 72.11).",
+      "result": "LSTM performed best on the test split with R² 0.849, MAE 32.05, and RMSE 44.32 (vs. GRU RMSE 68.01, Bi-LSTM RMSE 70.29, CNN-LSTM RMSE 72.11).",
       "image": "/projects/aqi-prediction.png",
       "imageAlt": "Actual vs Predicted AQI plot from the LSTM notebook evaluation",
       "githubUrl": "https://github.com/puruxai/purusottamdash0-collab-Air-Quality-Index-AQI-Prediction-Using-Deep-Learning-LSTM-CNN-LSTM-",
@@ -31,9 +39,13 @@
     {
       "id": "freshlens-ai",
       "name": "FreshLens AI",
-      "tagline": "AI-powered food freshness monitoring, shelf-life estimation, and FEFO inventory system",
+      "tagline": "AI-powered food freshness monitoring and FEFO inventory system",
+      "bullets": [
+        "Built a multi-role Next.js and FastAPI platform with PostgreSQL inventory and MongoDB telemetry.",
+        "Added 7-factor shelf-life estimation, FEFO expiry rotation, and PDF/Excel report exports.",
+        "Structured a PyTorch CNN path in cv_pipeline.py with OpenCV heuristics for demo mode."
+      ],
       "problem": "Retailers and warehouses lose perishable stock when storage temperature, humidity, and expiry-first rotation are tracked manually.",
-      "built": "I built a multi-role web platform with Next.js, FastAPI, PostgreSQL, and MongoDB for FEFO inventory tracking, 7-factor shelf-life estimation, and PDF/Excel reporting. In cv_pipeline.py, I structured a PyTorch CNN inference path paired with OpenCV color and texture heuristics for demo mode when trained weights are not loaded.",
       "challengeAndLearning": "Coordinating inventory transactions in PostgreSQL with climate telemetry in MongoDB across five RBAC roles was complex; I learned to keep OpenCV heuristic fallbacks clearly separated from trained neural inference paths.",
       "techStack": ["Next.js", "TypeScript", "FastAPI", "Python", "PyTorch", "OpenCV", "PostgreSQL", "MongoDB", "Docker"],
       "result": "Supports 5 RBAC roles and passes 22/22 backend PyTest checks; image scans use OpenCV heuristics unless trained CNN weights are supplied.",
@@ -46,8 +58,12 @@
       "id": "fitsync",
       "name": "FitSync",
       "tagline": "Offline-ready fitness tracker PWA with Supabase sync",
+      "bullets": [
+        "Built a React, TypeScript, and Vite PWA with service-worker caching for offline access.",
+        "Synced step, hydration, weight, and workout planner logs to Supabase with local storage fallback.",
+        "Connected the AI coach through a Supabase Edge Function with offline workout and diet templates."
+      ],
       "problem": "Fitness web apps stop working on unreliable mobile connections and often mix UI state directly with backend API calls.",
-      "built": "I built a React, TypeScript, and Vite PWA with service-worker caching and a repository adapter layer. Step logs, hydration tracking, weight logs, and the workout planner sync to Supabase when configured and fall back to local storage offline, while the AI coach routes to a Supabase Edge Function or offline workout and nutrition templates.",
       "challengeAndLearning": "Keeping offline local storage and live Supabase state consistent without leaking AI API keys in the browser was the main challenge; I learned to isolate data sources with repository adapters and proxy AI requests through a server-side Edge Function.",
       "techStack": ["React", "TypeScript", "Vite", "Tailwind CSS", "Supabase", "PWA"],
       "result": "Includes 38 Vitest unit tests and 7 Playwright end-to-end tests in the repository.",

@@ -16,7 +16,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://puruxai.vercel.app"),
+  metadataBase: new URL("https://purusottamdash.vercel.app"),
   title: {
     default: "Purusottam Dash | AI/ML Engineering Student",
     template: "%s | Purusottam Dash",
@@ -43,26 +43,17 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://puruxai.vercel.app",
+    url: "https://purusottamdash.vercel.app",
     title: "Purusottam Dash | AI/ML Engineering Student",
     description:
       "Projects, experience, and skills of Purusottam Dash across deep learning, computer vision, and full-stack engineering.",
     siteName: "Purusottam Dash Portfolio",
-    images: [
-      {
-        url: "/purusottam_photo.jpg",
-        width: 800,
-        height: 1000,
-        alt: "Purusottam Dash",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Purusottam Dash | AI/ML Engineering Student",
     description:
       "Projects, experience, and skills of Purusottam Dash across deep learning, computer vision, and full-stack engineering.",
-    images: ["/purusottam_photo.jpg"],
   },
   robots: {
     index: true,
@@ -108,7 +99,7 @@ export default function RootLayout({
       "Python",
       "SQL",
     ],
-    url: "https://puruxai.vercel.app",
+    url: "https://purusottamdash.vercel.app",
     sameAs: [
       "https://github.com/puruxai",
       "https://www.linkedin.com/in/purusottam-dash-b51a3a329",
