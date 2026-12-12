@@ -1,11 +1,7 @@
 {
-  "category": "about",
-  "title": "Purusottam Dash — Professional Profile",
   "name": "Purusottam Dash",
-  "role": "AI/ML Engineering Student",
-  "institution": "Institute of Technical Education & Research (ITER), Siksha 'O' Anusandhan (SOA) University, Bhubaneswar",
-  "degree": "B.Tech in Computer Science & Engineering (AI & ML)",
-  "timeline": "Sept 2024 – Sept 2028 (Expected)",
-  "summary": "AI/ML Engineering undergraduate with hands-on experience building and deploying deep learning, computer vision, and full-stack AI systems. Currently interning in AI/ML roles at Infosys Springboard and iNeuBytes, applying the ML lifecycle across Python, TensorFlow, PyTorch, and SQL.",
-  "objective": "Seeking an AI/ML or Data Science internship to build scalable, data-driven products."
+  "headline": "AI/ML Engineering Student | Computer Vision & Deep Learning",
+  "availability": "Open to AI/ML and Data Science internships",
+  "photo": "/purusottam_photo.jpg",
+  "bio": "I am a B.Tech Computer Science and Engineering (AI & ML) student at ITER, Siksha 'O' Anusandhan University in Bhubaneswar (Sept 2024 – Sept 2028, expected). I build deep learning, computer vision, and full-stack web applications using Python, TensorFlow, PyTorch, FastAPI, and React."
 }

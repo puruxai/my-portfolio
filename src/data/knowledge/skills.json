@@ -1,30 +1,28 @@
 {
-  "category": "skills",
-  "title": "Purusottam Dash — Technical Skills Matrix",
   "groups": [
     {
-      "category": "Programming Languages",
+      "category": "Languages",
       "items": ["Python", "SQL"]
     },
     {
-      "category": "AI / Machine Learning & Deep Learning",
-      "items": ["TensorFlow", "Keras", "PyTorch", "Scikit-learn", "CNNs", "RNNs", "LSTM", "GRU", "Bidirectional LSTM", "Autoencoders", "GANs", "Attention / Transformers"]
+      "category": "ML & Deep Learning",
+      "items": ["TensorFlow", "Keras", "PyTorch", "Scikit-learn", "CNN", "LSTM/GRU", "Transformers"]
     },
     {
       "category": "Computer Vision",
-      "items": ["YOLOv8", "YOLOv8-Seg", "OpenCV", "Roboflow", "Image Segmentation", "Object Detection Pipelines"]
+      "items": ["YOLOv8", "OpenCV", "Roboflow"]
     },
     {
-      "category": "Web Development & Full-Stack AI",
-      "items": ["FastAPI", "React.js", "Vite", "Tailwind CSS", "Streamlit", "SQLite", "PostgreSQL", "JWT Auth", "Docker", "Vercel", "Render"]
+      "category": "Data & Visualization",
+      "items": ["Pandas", "NumPy", "Matplotlib", "Seaborn", "Plotly"]
     },
     {
-      "category": "Databases & Cloud",
-      "items": ["SQLite", "PostgreSQL", "Supabase", "Docker"]
+      "category": "Web & Backend",
+      "items": ["FastAPI", "React", "Tailwind", "Streamlit"]
     },
     {
-      "category": "Tools & Practices",
-      "items": ["Git", "GitHub", "CI/CD (GitHub Actions)", "Jupyter", "Google Colab", "VS Code", "Software Lifecycle"]
+      "category": "Databases & Tools",
+      "items": ["SQLite", "PostgreSQL", "Docker", "Git", "GitHub Actions", "Vercel", "Render"]
     }
   ]
 }

@@ -1,85 +1,44 @@
-# 🚀 Purusottam Dash — AI/ML Engineer Portfolio
+# Purusottam Dash — Portfolio
 
-<div align="center">
+Personal portfolio website for **Purusottam Dash**, B.Tech CSE (AI & ML) student at ITER, Siksha 'O' Anusandhan University, Bhubaneswar.
 
-# 👋 Hi, I'm Purusottam Dash
+Live site: [https://puruxai.vercel.app](https://puruxai.vercel.app)
 
-### AI/ML Engineer • Computer Vision • Deep Learning • Generative AI
+## Sections
 
-Building intelligent, scalable, and impactful AI solutions through Machine Learning, Deep Learning, and Modern Web Technologies.
+- **Hero**: Introduction, availability for AI/ML and Data Science internships, and links to projects, resume, GitHub, and LinkedIn.
+- **Projects**: SwipeX, Air Quality Index Prediction, FreshLens AI, and FitSync with verified technical details, screenshots/diagrams, and repository links.
+- **Experience**: Internships at Infosys Springboard, upSkill Campus, and Whizzo Infotech.
+- **Skills**: Grouped tools and frameworks across Python, SQL, ML/DL, Computer Vision, Data Visualization, Web/Backend, and Databases/Deployment.
+- **Education**: B.Tech CSE (AI & ML), Sept 2024 – Sept 2028 (expected).
+- **Certifications**: Resume certifications with an option to expand additional courses and simulations.
+- **Contact**: Contact form backed by `/api/contact` (Resend) along with email, GitHub, LinkedIn, and PDF resume download.
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-blue?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/purusottam-dash-b51a3a329)
-[![GitHub](https://img.shields.io/badge/GitHub-Follow-black?style=for-the-badge&logo=github)](https://github.com/puruxai)
-[![Email](https://img.shields.io/badge/Email-Contact-red?style=for-the-badge&logo=gmail)](mailto:purusottamdash0@gmail.com)
+## Tech Stack
 
-</div>
+- Next.js 16 (App Router, Turbopack, TypeScript)
+- React 19
+- Tailwind CSS 4
+- Structured JSON data in `src/data/knowledge/` as the single source of truth
 
----
-
-## 🌟 About
-
-This repository contains my production-grade AI/ML portfolio website built with modern web technologies, 3D Canvas visualizers, and interactive neural interfaces.
-
-The portfolio showcases my:
-
-- 🤖 **AI & Machine Learning Projects**: SwipeX, FitSync, Mining Quality Prediction, Smart City Traffic, Fire & Smoke Segmentation
-- 🧠 **Deep Learning & Vision Models**: YOLOv8 Instance Segmentation, PyTorch, TensorFlow
-- 👨‍💻 **Professional Experience**: Edunet Foundation, Infosys Springboard, Unified Mentor
-- 📜 **Verified Credentials**: Google AI, IBM, Oracle, Anthropic, GCP, Forage, FutureSkills, Crio
-- 💼 **Technical Skill Matrix**: 3D Tag Sphere, SVG Capability Radar Chart, Interactive Matrix
-
----
-
-## ⚡ Tech Stack & Architecture
-
-- **Core Framework**: Next.js 16 (App Router, Turbopack, TypeScript)
-- **3D & Visuals**: Three.js, `@react-three/fiber`, `@react-three/drei`
-- **Animations & Physics**: GSAP, Framer Motion, Lenis Smooth Scroll
-- **Audio Synthesizer**: Custom Web Audio API ambient hum & sound generator
-- **Design System**: Dark Futuristic Glassmorphism, Neon Green (`#00ff66`), Emerald (`#10b981`)
-
----
-
-## 🚀 Getting Started
-
-Clone the repository:
-
-```bash
-git clone https://github.com/puruxai/my-portfolio.git
-cd my-portfolio
-```
-
-Install dependencies:
+## Local Development
 
 ```bash
 npm install
-```
-
-Start development server:
-
-```bash
 npm run dev
 ```
 
-Build for production:
+To enable email sending via `/api/contact`, set `RESEND_API_KEY` in `.env.local`.
+
+Build and lint:
 
 ```bash
+npm run lint
 npm run build
 ```
 
----
+## Contact
 
-## 📬 Contact Information
-
-- 📧 **Email**: purusottamdash0@gmail.com
-- 💼 **LinkedIn**: [purusottam-dash-b51a3a329](https://www.linkedin.com/in/purusottam-dash-b51a3a329)
-- 🐙 **GitHub**: [puruxai](https://github.com/puruxai)
-- 🌐 **Repository**: [puruxai/my-portfolio](https://github.com/puruxai/my-portfolio)
-
----
-
-<div align="center">
-
-Made with ❤️ by **Purusottam Dash**
-
-</div>
+- Email: purusottamdash0@gmail.com
+- GitHub: [https://github.com/puruxai](https://github.com/puruxai)
+- LinkedIn: [https://www.linkedin.com/in/purusottam-dash-b51a3a329](https://www.linkedin.com/in/purusottam-dash-b51a3a329)

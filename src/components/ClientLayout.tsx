@@ -1,201 +1,125 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import CustomCursor from "@/components/CustomCursor";
-import HUD from "@/components/HUD";
-import CommandPalette from "@/components/CommandPalette";
-import { Terminal, FileText, Menu, X } from "lucide-react";
-import { GitHub, LinkedIn } from "@/components/icons";
-import { Sound } from "@/utils/sound";
+import { useState } from "react";
+import { Menu, X } from "lucide-react";
+import contactData from "@/data/knowledge/contact.json";
 
-import Lenis from "lenis";
+const NAV_LINKS = [
+  { label: "Projects", href: "#projects" },
+  { label: "Experience", href: "#experience" },
+  { label: "Skills", href: "#skills" },
+  { label: "Contact", href: "#contact" },
+];
 
 export default function ClientLayout({ children }: { children: React.ReactNode }) {
-  const [paletteOpen, setPaletteOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  useEffect(() => {
-    // Lenis Smooth Scroll Initialization
-    const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-    });
-
-    let animationFrameId: number;
-    function raf(time: number) {
-      lenis.raf(time);
-      animationFrameId = requestAnimationFrame(raf);
-    }
-
-    animationFrameId = requestAnimationFrame(raf);
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.ctrlKey || e.metaKey) && e.key === "k") {
-        e.preventDefault();
-        setPaletteOpen((prev) => !prev);
-      }
-      if (e.key === "Escape") {
-        setPaletteOpen(false);
-      }
-    };
-    window.addEventListener("keydown", handleKeyDown);
-
-    // Initialize click resume sound listener
-    const resumeAudio = () => {
-      Sound.startAmbient();
-      window.removeEventListener("click", resumeAudio);
-      window.removeEventListener("touchstart", resumeAudio);
-    };
-
-    window.addEventListener("click", resumeAudio);
-    window.addEventListener("touchstart", resumeAudio);
-
-    return () => {
-      cancelAnimationFrame(animationFrameId);
-      lenis.destroy();
-      window.removeEventListener("keydown", handleKeyDown);
-      window.removeEventListener("click", resumeAudio);
-      window.removeEventListener("touchstart", resumeAudio);
-    };
-  }, []);
-
-  const navigateTo = (id: string) => {
-    Sound.playClick();
-    setMobileMenuOpen(false);
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
   return (
-    <div className="relative min-h-screen bg-zinc-950 text-slate-100 flex flex-col font-sans selection:bg-primary/30 selection:text-white">
-      {/* Background elements */}
-      <div className="fixed inset-0 radial-grid-bg opacity-35 pointer-events-none z-0" />
-      <div className="fixed top-[-10%] left-[-10%] w-[50%] h-[50%] bg-[#00ff66]/5 blur-[120px] rounded-full pointer-events-none z-0 animate-pulse-slow" />
-      <div className="fixed bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-[#10b981]/5 blur-[120px] rounded-full pointer-events-none z-0 animate-pulse-slow" style={{ animationDelay: '2s' }} />
+    <div className="min-h-screen flex flex-col bg-[#0b0f14] text-slate-100 font-sans">
+      {/* Clean Sticky Header */}
+      <header className="sticky top-0 z-40 w-full bg-[#0b0f14] border-b border-slate-800">
+        <div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+          <a
+            href="#top"
+            className="text-base font-semibold tracking-tight text-slate-100 hover:text-[#38bdf8] transition-colors"
+          >
+            Purusottam Dash
+          </a>
 
-      {/* Futuristic Floating Header */}
-      <header className="fixed top-4 left-1/2 transform -translate-x-1/2 w-[90%] max-w-6xl glass-panel rounded-full z-40 px-6 py-3 flex items-center justify-between border border-primary/10 shadow-[0_4px_30px_rgba(0,0,0,0.4)]">
-        <div className="flex items-center gap-2 cursor-pointer group" onClick={() => navigateTo("hero")}>
-          <Terminal className="w-5 h-5 text-primary group-hover:rotate-12 transition-transform duration-300" />
-          <span className="font-mono text-sm tracking-widest font-bold text-white relative flex items-center">
-            PURUX<span className="text-primary font-bold text-glow drop-shadow-[0_0_8px_#00ff66] animate-pulse">AI</span>
-            <span className="absolute inset-0 bg-gradient-to-r from-transparent via-primary/30 to-transparent w-full h-full animate-[grid-move_3s_ease-in-out_infinite_alternate] pointer-events-none opacity-40" />
-          </span>
-        </div>
-
-        {/* Desktop navigation links */}
-        <nav className="hidden md:flex items-center gap-6 font-mono text-xs text-zinc-400">
-          {["about", "skills", "projects", "experience", "certifications", "contact"].map((section) => (
-            <button
-              key={section}
-              onClick={() => navigateTo(section)}
-              className="hover:text-primary transition-colors uppercase tracking-widest relative py-1 group"
+          {/* Desktop Navigation */}
+          <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-7 text-sm font-medium">
+            {NAV_LINKS.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="text-slate-300 hover:text-white transition-colors"
+              >
+                {link.label}
+              </a>
+            ))}
+            <a
+              href={contactData.resumeDownloadPath}
+              download="Purusottam_Dash_Resume.pdf"
+              className="px-3.5 py-1.5 rounded-md bg-[#38bdf8] text-[#081018] font-semibold hover:bg-[#7dd3fc] transition-colors"
             >
-              {section}
-              <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-primary transition-all duration-300 group-hover:w-full" />
-            </button>
-          ))}
-        </nav>
+              Resume
+            </a>
+          </nav>
 
-        {/* Action icons */}
-        <div className="hidden md:flex items-center gap-4 text-zinc-400">
-          <a
-            href="https://github.com/puruxai"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-primary transition-colors"
-            title="GitHub Portfolio"
-            onClick={() => Sound.playClick()}
+          {/* Mobile Menu Button */}
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            className="md:hidden p-2 -mr-2 text-slate-300 hover:text-white"
+            aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileMenuOpen}
           >
-            <GitHub className="w-4 h-4" />
-          </a>
-          <a
-            href="https://www.linkedin.com/in/purusottam-dash-b51a3a329"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-primary transition-colors"
-            title="LinkedIn Profile"
-            onClick={() => Sound.playClick()}
-          >
-            <LinkedIn className="w-4 h-4" />
-          </a>
-          <a
-            href="/assets/resume/Purusottam_Dash_Resume.pdf"
-            download="Purusottam_Dash_Resume.pdf"
-            className="hover:text-primary transition-colors"
-            title="Download Resume PDF"
-            onClick={() => Sound.playClick()}
-          >
-            <FileText className="w-4 h-4" />
-          </a>
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
         </div>
 
-        {/* Mobile menu toggle */}
-        <button
-          onClick={() => {
-            Sound.playClick();
-            setMobileMenuOpen(!mobileMenuOpen);
-          }}
-          className="md:hidden text-zinc-400 hover:text-primary transition-colors"
-        >
-          {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-        </button>
+        {/* Mobile Menu Dropdown */}
+        {mobileMenuOpen && (
+          <nav
+            aria-label="Mobile navigation"
+            className="md:hidden border-t border-slate-800 bg-[#0b0f14] px-6 py-4 flex flex-col gap-3 text-base"
+          >
+            {NAV_LINKS.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className="py-1.5 text-slate-200 hover:text-[#38bdf8] transition-colors"
+              >
+                {link.label}
+              </a>
+            ))}
+            <a
+              href={contactData.resumeDownloadPath}
+              download="Purusottam_Dash_Resume.pdf"
+              onClick={() => setMobileMenuOpen(false)}
+              className="mt-1 inline-flex items-center justify-center px-4 py-2.5 rounded-md bg-[#38bdf8] text-[#081018] font-semibold text-sm"
+            >
+              Download Resume
+            </a>
+          </nav>
+        )}
       </header>
 
-      {/* Mobile Drawer Navigation */}
-      {mobileMenuOpen && (
-        <div className="fixed inset-0 bg-black/95 z-30 flex flex-col justify-center items-center gap-8 md:hidden font-mono text-lg">
-          {["about", "skills", "projects", "experience", "certifications", "contact"].map((section) => (
-            <button
-              key={section}
-              onClick={() => navigateTo(section)}
-              className="text-zinc-300 hover:text-primary transition-colors uppercase tracking-widest text-xl"
-            >
-              {section}
-            </button>
-          ))}
-          <div className="flex gap-6 text-zinc-400 mt-6">
+      <main id="top" className="flex-1 w-full">
+        {children}
+      </main>
+
+      {/* Clean Minimal Footer */}
+      <footer className="w-full border-t border-slate-800 bg-[#0b0f14] py-8 px-6">
+        <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm text-slate-400">
+          <p>{contactData.name} — {contactData.location}</p>
+          <div className="flex flex-wrap items-center gap-6">
             <a
-              href="https://github.com/puruxai"
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => Sound.playClick()}
+              href={`mailto:${contactData.email}`}
+              className="hover:text-slate-100 transition-colors"
             >
-              <GitHub className="w-6 h-6" />
+              {contactData.email}
             </a>
             <a
-              href="https://www.linkedin.com/in/purusottam-dash-b51a3a329"
+              href={contactData.github}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => Sound.playClick()}
+              className="hover:text-slate-100 transition-colors"
             >
-              <LinkedIn className="w-6 h-6" />
+              GitHub
             </a>
             <a
-              href="/assets/resume/Purusottam_Dash_Resume.pdf"
-              download="Purusottam_Dash_Resume.pdf"
-              title="Download Resume PDF"
-              onClick={() => Sound.playClick()}
+              href={contactData.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-slate-100 transition-colors"
             >
-              <FileText className="w-6 h-6" />
+              LinkedIn
             </a>
           </div>
         </div>
-      )}
-
-      {/* Content wrapper */}
-      <main className="flex-1 w-full relative z-10">{children}</main>
-
-      {/* Global Interactive HUD overlay */}
-      <HUD onOpenCommandPalette={() => setPaletteOpen(true)} />
-
-      {/* Custom Holographic Command Palette */}
-      <CommandPalette isOpen={paletteOpen} onClose={() => setPaletteOpen(false)} />
-
-      {/* Glowing Neon Custom Cursor */}
-      <CustomCursor />
+      </footer>
     </div>
   );
 }

@@ -1,34 +1,82 @@
 {
-  "category": "certifications",
-  "title": "Purusottam Dash — Accredited Certifications",
-  "groupedByIssuer": [
+  "resumeCertifications": [
     {
-      "issuer": "Anthropic Academy",
-      "certs": ["AI Fluency: Framework & Foundations"]
+      "title": "AI Fluency",
+      "issuer": "Anthropic Academy"
     },
     {
-      "issuer": "Google & OpenAI",
-      "certs": ["Google AI Essentials & Applied AI Foundations"]
+      "title": "Google AI Essentials and Applied AI Foundations",
+      "issuer": "Google / OpenAI"
     },
     {
-      "issuer": "Infosys Springboard",
-      "certs": ["Deep Learning for Developers", "Computer Vision 101"]
+      "title": "Deep Learning for Developers and Computer Vision 101",
+      "issuer": "Infosys Springboard"
     },
     {
-      "issuer": "Forage Job Simulations",
-      "certs": [
-        "Deloitte Australia — Data Analytics Job Simulation",
-        "Tata — GenAI Powered Data Analytics Job Simulation",
-        "Walmart USA — Advanced Software Engineering Job Simulation"
-      ]
+      "title": "Data Analytics Job Simulation",
+      "issuer": "Deloitte, Forage"
     },
     {
-      "issuer": "IBM, Oracle & Microsoft",
-      "certs": [
-        "IBM Cloud Infrastructure & AI Foundations",
-        "Oracle Cloud Infrastructure Specialist",
-        "Microsoft Data Science & AI Fundamentals"
-      ]
+      "title": "GenAI Data Analytics Job Simulation",
+      "issuer": "Tata, Forage"
+    },
+    {
+      "title": "Advanced Software Engineering Job Simulation",
+      "issuer": "Walmart, Forage"
+    }
+  ],
+  "additionalCertifications": [
+    {
+      "title": "Claude 101",
+      "issuer": "Anthropic Academy"
+    },
+    {
+      "title": "AI Foundations",
+      "issuer": "OpenAI"
+    },
+    {
+      "title": "AI Fundamentals",
+      "issuer": "IBM"
+    },
+    {
+      "title": "Getting Started with AI",
+      "issuer": "IBM"
+    },
+    {
+      "title": "Introduction to Artificial Intelligence (AI)",
+      "issuer": "IBM"
+    },
+    {
+      "title": "AI Foundations Associate",
+      "issuer": "Oracle"
+    },
+    {
+      "title": "AI Concepts for Developers",
+      "issuer": "Microsoft"
+    },
+    {
+      "title": "Introduction to Data Science",
+      "issuer": "Cisco Networking Academy"
+    },
+    {
+      "title": "JP Morgan Chase – Software Engineering Job Simulation",
+      "issuer": "Forage"
+    },
+    {
+      "title": "Yuva AI For All",
+      "issuer": "FutureSkills Prime"
+    },
+    {
+      "title": "Java Programming",
+      "issuer": "Crio.do"
+    },
+    {
+      "title": "TCS iON Young Professional",
+      "issuer": "TCS iON"
+    },
+    {
+      "title": "Introduction to Deep Learning, NLP, and Prompt Engineering",
+      "issuer": "Infosys Springboard"
     }
   ]
 }

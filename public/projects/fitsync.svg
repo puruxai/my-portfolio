@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="FitSync offline-first PWA architecture diagram">
+  <rect width="1200" height="750" fill="#0d131b" />
+  <rect x="48" y="48" width="1104" height="654" rx="16" fill="#111822" stroke="#1e293b" stroke-width="2" />
+
+  <text x="88" y="112" fill="#f1f5f9" font-family="system-ui, -apple-system, sans-serif" font-size="30" font-weight="700">FitSync — Offline-First PWA Architecture</text>
+  <text x="88" y="148" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="18">React + TypeScript + Vite • Service Worker Cache • Repository Adapter Layer • Supabase</text>
+
+  <!-- Client UI -->
+  <rect x="88" y="210" width="300" height="175" rx="12" fill="#0b0f14" stroke="#334155" stroke-width="2" />
+  <text x="114" y="254" fill="#38bdf8" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="600">CLIENT PWA</text>
+  <text x="114" y="288" fill="#f1f5f9" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="600">React + Service Worker</text>
+  <text x="114" y="324" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="15">• Steps, hydration &amp; weight logs</text>
+  <text x="114" y="348" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="15">• Workout planner &amp; PDF export</text>
+
+  <!-- Arrow 1 -->
+  <line x1="388" y1="297" x2="452" y2="297" stroke="#38bdf8" stroke-width="2.5" />
+  <polygon points="452,290 466,297 452,304" fill="#38bdf8" />
+
+  <!-- Adapter Layer -->
+  <rect x="466" y="210" width="310" height="175" rx="12" fill="#0b0f14" stroke="#38bdf8" stroke-width="2" />
+  <text x="492" y="254" fill="#38bdf8" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="600">DUAL-MODE ADAPTER</text>
+  <text x="492" y="288" fill="#f1f5f9" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="600">Repository Pattern</text>
+  <text x="492" y="324" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="15">• Routes to Supabase when configured</text>
+  <text x="492" y="348" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="15">• Local storage fallback when offline</text>
+
+  <!-- Arrow 2 -->
+  <line x1="776" y1="297" x2="840" y2="297" stroke="#38bdf8" stroke-width="2.5" />
+  <polygon points="840,290 854,297 840,304" fill="#38bdf8" />
+
+  <!-- Supabase Cloud -->
+  <rect x="854" y="210" width="258" height="175" rx="12" fill="#0b0f14" stroke="#334155" stroke-width="2" />
+  <text x="880" y="254" fill="#38bdf8" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="600">BACKEND</text>
+  <text x="880" y="288" fill="#f1f5f9" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="600">Supabase + RLS</text>
+  <text x="880" y="324" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="15">Auth, Postgres tables,</text>
+  <text x="880" y="348" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="15">and SQL migration schema</text>
+
+  <!-- AI Coach Module -->
+  <rect x="88" y="445" width="490" height="160" rx="12" fill="#0b0f14" stroke="#334155" stroke-width="2" />
+  <text x="114" y="488" fill="#38bdf8" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="600">AI COACH BOUNDARY</text>
+  <text x="114" y="522" fill="#f1f5f9" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="600">Supabase Edge Function Gateway</text>
+  <text x="114" y="556" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="15">Calls Gemini, OpenAI, or Claude server-side with JWT validation;</text>
+  <text x="114" y="578" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="15">uses offline workout and diet templates when unconfigured.</text>
+
+  <!-- Testing & Resilience -->
+  <rect x="614" y="445" width="498" height="160" rx="12" fill="#0b0f14" stroke="#334155" stroke-width="2" />
+  <text x="640" y="488" fill="#38bdf8" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="600">QUALITY &amp; TESTING</text>
+  <text x="640" y="522" fill="#f1f5f9" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="600">Automated Test Coverage</text>
+  <text x="640" y="556" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="15">• 38 Vitest unit specs &amp; 7 Playwright E2E specs in repo</text>
+  <text x="640" y="578" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="15">• Circuit breaker &amp; retry wrappers around remote calls</text>
+
+  <!-- Footer Note -->
+  <text x="88" y="662" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="15">Note: Core tracking &amp; planner use Supabase/local storage; dashboard feed uses sample preview entries.</text>
+</svg>

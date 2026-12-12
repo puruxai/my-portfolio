@@ -1,9 +1,6 @@
 {
-  "category": "education",
-  "title": "Purusottam Dash — Academic Background",
   "degree": "B.Tech in Computer Science & Engineering (AI & ML)",
-  "institution": "Institute of Technical Education & Research (ITER), Siksha 'O' Anusandhan (SOA) University, Bhubaneswar",
-  "timeline": "Sept 2024 – Sept 2028 (Expected)",
+  "institution": "Institute of Technical Education & Research (ITER), Siksha 'O' Anusandhan University",
   "location": "Bhubaneswar, Odisha, India",
-  "keyCourses": ["Data Structures & Algorithms", "Linear Algebra", "Machine Learning", "Deep Learning", "Computer Vision", "Database Management Systems", "Software Lifecycle & CI/CD"]
+  "timeline": "Sept 2024 – Sept 2028 (Expected)"
 }

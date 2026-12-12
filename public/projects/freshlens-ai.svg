@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="FreshLens AI system architecture diagram">
+  <rect width="1200" height="750" fill="#0d131b" />
+  <rect x="48" y="48" width="1104" height="654" rx="16" fill="#111822" stroke="#1e293b" stroke-width="2" />
+
+  <text x="88" y="112" fill="#f1f5f9" font-family="system-ui, -apple-system, sans-serif" font-size="30" font-weight="700">FreshLens AI — System Architecture</text>
+  <text x="88" y="148" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="18">5-Role RBAC • 7-Factor Shelf-Life Pipeline • FEFO Inventory • OpenCV Demo + PyTorch CNN Path</text>
+
+  <!-- Frontend box -->
+  <rect x="88" y="210" width="290" height="150" rx="12" fill="#0b0f14" stroke="#334155" stroke-width="2" />
+  <text x="114" y="256" fill="#38bdf8" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="600">WEB CLIENT</text>
+  <text x="114" y="290" fill="#f1f5f9" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="600">Next.js Dashboards</text>
+  <text x="114" y="324" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="15">Consumer • Retail • Warehouse</text>
+  <text x="114" y="346" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="15">Inspector • Admin</text>
+
+  <!-- Arrow 1 -->
+  <line x1="378" y1="285" x2="452" y2="285" stroke="#38bdf8" stroke-width="2.5" />
+  <polygon points="452,278 466,285 452,292" fill="#38bdf8" />
+
+  <!-- FastAPI Backend box -->
+  <rect x="466" y="195" width="320" height="180" rx="12" fill="#0b0f14" stroke="#38bdf8" stroke-width="2" />
+  <text x="492" y="240" fill="#38bdf8" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="600">API &amp; SCORING ENGINE</text>
+  <text x="492" y="274" fill="#f1f5f9" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="600">FastAPI + JWT RBAC</text>
+  <text x="492" y="308" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="15">• FEFO inventory rotation logic</text>
+  <text x="492" y="332" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="15">• 7-factor shelf-life estimation</text>
+  <text x="492" y="356" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="15">• PDF &amp; Excel compliance exports</text>
+
+  <!-- Arrow 2 -->
+  <line x1="786" y1="285" x2="860" y2="285" stroke="#38bdf8" stroke-width="2.5" />
+  <polygon points="860,278 874,285 860,292" fill="#38bdf8" />
+
+  <!-- Vision Pipeline box -->
+  <rect x="874" y="210" width="238" height="150" rx="12" fill="#0b0f14" stroke="#334155" stroke-width="2" />
+  <text x="898" y="254" fill="#38bdf8" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="600">cv_pipeline.py</text>
+  <text x="898" y="288" fill="#f1f5f9" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="600">Vision Module</text>
+  <text x="898" y="320" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="15">OpenCV color/texture</text>
+  <text x="898" y="342" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="15">+ PyTorch CNN path</text>
+
+  <!-- Vertical Connectors to Databases -->
+  <line x1="550" y1="375" x2="550" y2="455" stroke="#475569" stroke-width="2" />
+  <line x1="700" y1="375" x2="700" y2="455" stroke="#475569" stroke-width="2" />
+
+  <!-- PostgreSQL box -->
+  <rect x="190" y="455" width="390" height="155" rx="12" fill="#0b0f14" stroke="#334155" stroke-width="2" />
+  <text x="220" y="498" fill="#38bdf8" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="600">TRANSACTIONAL STORE</text>
+  <text x="220" y="532" fill="#f1f5f9" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="600">PostgreSQL + SQLAlchemy</text>
+  <text x="220" y="566" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="15">Inventory items, supply batches, inspection logs, users</text>
+
+  <!-- MongoDB box -->
+  <rect x="620" y="455" width="390" height="155" rx="12" fill="#0b0f14" stroke="#334155" stroke-width="2" />
+  <text x="650" y="498" fill="#38bdf8" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="600">TELEMETRY &amp; SCANS</text>
+  <text x="650" y="532" fill="#f1f5f9" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="600">MongoDB + Beanie ODM</text>
+  <text x="650" y="566" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="15">Temperature/humidity logs, scan metadata, alerts</text>
+
+  <!-- Footer Verification Note -->
+  <text x="88" y="662" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="15">Verified in repo: 22/22 backend PyTest checks • Docker Compose stack</text>
+</svg>
