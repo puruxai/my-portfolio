@@ -6,23 +6,15 @@
     },
     {
       "category": "ML & Deep Learning",
-      "items": ["TensorFlow", "Keras", "PyTorch", "Scikit-learn", "CNN", "LSTM/GRU", "Transformers"]
+      "items": ["TensorFlow", "Keras", "PyTorch", "Scikit-learn", "CNN", "LSTM", "GRU"]
     },
     {
-      "category": "Computer Vision",
-      "items": ["YOLOv8", "OpenCV", "Roboflow"]
+      "category": "Computer Vision & Data",
+      "items": ["YOLOv8", "OpenCV", "Pandas", "NumPy"]
     },
     {
-      "category": "Data & Visualization",
-      "items": ["Pandas", "NumPy", "Matplotlib", "Seaborn", "Plotly"]
-    },
-    {
-      "category": "Web & Backend",
-      "items": ["FastAPI", "React", "Tailwind", "Streamlit"]
-    },
-    {
-      "category": "Databases & Tools",
-      "items": ["SQLite", "PostgreSQL", "Docker", "Git", "GitHub Actions", "Vercel", "Render"]
+      "category": "Web, Databases & Tools",
+      "items": ["FastAPI", "React", "Streamlit", "PostgreSQL", "Docker", "Git"]
     }
   ]
 }
