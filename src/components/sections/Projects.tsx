@@ -33,6 +33,8 @@ export default function Projects() {
           {projectsData.projects.map((project) => {
             const isSvg = project.image.endsWith(".svg");
             const isExpanded = Boolean(expandedIds[project.id]);
+            const useCover =
+              project.id === "swipex" || project.id === "freshlens-ai";
 
             return (
               <article
@@ -48,7 +50,7 @@ export default function Projects() {
                     unoptimized={isSvg}
                     sizes="(max-width: 768px) 100vw, 480px"
                     className={
-                      project.id === "swipex"
+                      useCover
                         ? "object-cover object-top"
                         : "object-contain p-2"
                     }
@@ -59,6 +61,11 @@ export default function Projects() {
                 <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-4 text-left">
                   <div className="flex flex-col gap-3.5">
                     <div>
+                      {"contextLabel" in project && project.contextLabel && (
+                        <p className="text-sm font-medium text-slate-400 mb-1">
+                          {project.contextLabel}
+                        </p>
+                      )}
                       <h3 className="text-xl font-semibold text-slate-100">
                         {project.name}
                       </h3>

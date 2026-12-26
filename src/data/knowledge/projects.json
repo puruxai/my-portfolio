@@ -39,19 +39,38 @@
     {
       "id": "freshlens-ai",
       "name": "FreshLens AI",
-      "tagline": "AI-powered food freshness monitoring and FEFO inventory system",
+      "contextLabel": "Infosys Springboard internship project",
+      "tagline": "Food freshness tracker with role-based dashboards and a photo check",
       "bullets": [
-        "Built a multi-role Next.js and FastAPI platform with PostgreSQL inventory and MongoDB telemetry.",
-        "Added 7-factor shelf-life estimation, FEFO expiry rotation, and PDF/Excel report exports.",
-        "Structured a PyTorch CNN path in cv_pipeline.py with OpenCV heuristics for demo mode."
+        "Built a web app with 5 roles using Next.js, TypeScript, FastAPI, and Supabase PostgreSQL.",
+        "Added shelf-life estimates, days-left sorting, storage readings with charts, and PDF/Excel reports.",
+        "Integrated a photo check using an EfficientNet-B0 ONNX model trained on 3,200 images of 8 fruits, with an OpenCV rule-based fallback."
       ],
-      "problem": "Retailers and warehouses lose perishable stock when storage temperature, humidity, and expiry-first rotation are tracked manually.",
-      "challengeAndLearning": "Coordinating inventory transactions in PostgreSQL with climate telemetry in MongoDB across five RBAC roles was complex; I learned to keep OpenCV heuristic fallbacks clearly separated from trained neural inference paths.",
-      "techStack": ["Next.js", "TypeScript", "FastAPI", "Python", "PyTorch", "OpenCV", "PostgreSQL", "MongoDB", "Docker"],
-      "result": "Supports 5 RBAC roles and passes 22/22 backend PyTest checks; image scans use OpenCV heuristics unless trained CNN weights are supplied.",
-      "image": "/projects/freshlens-ai.svg",
-      "imageAlt": "Architecture overview diagram for FreshLens AI",
+      "problem": "Kitchens, stores, and warehouses lose perishable food when expiry dates, storage temperatures, and inspection checks are tracked manually.",
+      "challengeAndLearning": "Keeping the 5-fold GroupKFold model evaluation honest and stopping out-of-scope images from getting confident predictions was the hardest part; I learned how to use temperature scaling with entropy abstention and fall back to OpenCV rules when the ONNX model is disabled.",
+      "techStack": ["Next.js", "TypeScript", "FastAPI", "Python", "PostgreSQL", "Supabase", "ONNX", "OpenCV", "Vercel", "GitHub Actions"],
+      "result": "5-fold out-of-fold accuracy of 75.25% on 8 fruits. It does not work well on unseen fruits or phone photos.",
+      "image": "/projects/home-desktop.png",
+      "imageAlt": "Screenshot of the FreshLens home page showing shelf-life tracking",
       "githubUrl": "https://github.com/puruxai/FreshLens-AI",
+      "demoUrl": "https://fresh-lens-web.vercel.app"
+    },
+    {
+      "id": "nmt-seq2seq",
+      "name": "German-to-English Machine Translation",
+      "tagline": "Comparing Seq2Seq LSTM and GRU models with and without attention",
+      "bullets": [
+        "Trained four encoder-decoder models in TensorFlow/Keras on the Multi30k German-English dataset.",
+        "Added Bahdanau attention to LSTM and GRU models and compared them with plain baselines.",
+        "Scored every model with sacreBLEU and plotted attention heatmaps and failure cases."
+      ],
+      "problem": "A plain encoder-decoder squeezes a whole sentence into one fixed vector, so translations drift away from the input, especially on longer sentences.",
+      "challengeAndLearning": "Translations of long sentences still repeat words or invent details, as my failure analysis file shows. I learned that attention helps a lot, but the 12,000-word vocabulary, the 40-token limit and greedy decoding also hold quality back.",
+      "techStack": ["Python", "TensorFlow", "Keras", "Seq2Seq", "Bahdanau Attention", "sacreBLEU", "Pandas", "Matplotlib"],
+      "result": "Attention GRU scored the best BLEU at 25.92 and Attention LSTM 25.70, against 13.87 for the Baseline LSTM and 11.96 for the Baseline GRU.",
+      "image": "/projects/nmt-bleu.png",
+      "imageAlt": "Bar chart of BLEU scores for the four Seq2Seq models",
+      "githubUrl": "https://github.com/puruxai/Neural-Machine-Translation-using-Seq2seq-Models",
       "demoUrl": ""
     },
     {

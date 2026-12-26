@@ -6,7 +6,7 @@
     },
     {
       "category": "ML & Deep Learning",
-      "items": ["TensorFlow", "Keras", "PyTorch", "Scikit-learn", "CNN", "LSTM", "GRU"]
+      "items": ["TensorFlow", "Keras", "PyTorch", "Scikit-learn", "CNN", "LSTM", "GRU", "Seq2Seq", "Attention", "NLP"]
     },
     {
       "category": "Computer Vision & Data",

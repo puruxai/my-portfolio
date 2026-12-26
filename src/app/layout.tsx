@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     template: "%s | Purusottam Dash",
   },
   description:
-    "Portfolio of Purusottam Dash, a B.Tech CSE (AI & ML) student at ITER, SOA University building deep learning, computer vision, and full-stack AI applications.",
+    "Portfolio of Purusottam Dash, a B.Tech CSE (AI & ML) student at ITER, SOA University building deep learning, NLP, computer vision, and full-stack AI applications.",
   keywords: [
     "Purusottam Dash",
     "puruxai",
