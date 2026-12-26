@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ArrowUp, Menu, X } from "lucide-react";
 import contactData from "@/data/knowledge/contact.json";
 
@@ -12,11 +14,16 @@ const NAV_LINKS = [
 ];
 
 export default function ClientLayout({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  const isResumePage = pathname === "/resume";
+
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("");
   const [showBackToTop, setShowBackToTop] = useState(false);
 
   useEffect(() => {
+    if (isResumePage) return;
+
     const sectionIds = ["projects", "experience", "skills", "education", "certifications", "contact"];
 
     const updateScrollState = () => {
@@ -28,7 +35,6 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
         return;
       }
 
-      // Highlight Contact when scrolled to the bottom of the page
       if (
         window.innerHeight + window.scrollY >=
         document.documentElement.scrollHeight - 80
@@ -49,7 +55,6 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
         }
       }
 
-      // Keep Education and Certifications grouped under Skills/Contact flow or highlight exact nav match
       if (current === "education" || current === "certifications") {
         setActiveSection("skills");
       } else {
@@ -60,7 +65,11 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
     updateScrollState();
     window.addEventListener("scroll", updateScrollState, { passive: true });
     return () => window.removeEventListener("scroll", updateScrollState);
-  }, []);
+  }, [isResumePage]);
+
+  if (isResumePage) {
+    return <>{children}</>;
+  }
 
   const scrollToTop = () => {
     const prefersReduced = window.matchMedia(
@@ -103,13 +112,12 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
                 </a>
               );
             })}
-            <a
-              href={contactData.resumeDownloadPath}
-              download="Purusottam_Dash_Resume.pdf"
+            <Link
+              href="/resume"
               className="ml-2 min-h-[44px] px-4 inline-flex items-center rounded-md bg-[#38bdf8] text-[#081018] font-semibold hover:bg-[#7dd3fc] transition-colors"
             >
               Resume
-            </a>
+            </Link>
           </nav>
 
           {/* Mobile Menu Button */}
@@ -148,14 +156,13 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
                 </a>
               );
             })}
-            <a
-              href={contactData.resumeDownloadPath}
-              download="Purusottam_Dash_Resume.pdf"
+            <Link
+              href="/resume"
               onClick={() => setMobileMenuOpen(false)}
               className="mt-2 min-h-[44px] inline-flex items-center justify-center px-4 py-2.5 rounded-md bg-[#38bdf8] text-[#081018] font-semibold text-sm hover:bg-[#7dd3fc] transition-colors"
             >
-              Download Resume
-            </a>
+              Resume
+            </Link>
           </nav>
         )}
       </header>
@@ -175,6 +182,12 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
             >
               {contactData.email}
             </a>
+            <Link
+              href="/resume"
+              className="min-h-[44px] min-w-[44px] px-1.5 inline-flex items-center justify-center hover:text-slate-100 transition-colors"
+            >
+              Resume
+            </Link>
             <a
               href={contactData.github}
               target="_blank"

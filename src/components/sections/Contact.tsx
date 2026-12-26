@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Mail, FileText, Send, CheckCircle2, AlertCircle } from "lucide-react";
+import Link from "next/link";
+import { Mail, FileText, Download, Send, CheckCircle2, AlertCircle } from "lucide-react";
 import { GitHub, LinkedIn } from "@/components/icons";
 import Reveal from "@/components/Reveal";
 import contactData from "@/data/knowledge/contact.json";
@@ -234,13 +235,21 @@ export default function Contact() {
               <span>LinkedIn Profile</span>
             </a>
 
+            <Link
+              href="/resume"
+              className="min-h-[44px] inline-flex items-center gap-3 text-base text-slate-300 hover:text-[#38bdf8] transition-colors"
+            >
+              <FileText className="w-4 h-4 text-[#38bdf8] shrink-0" />
+              <span>View resume</span>
+            </Link>
+
             <a
               href={contactData.resumeDownloadPath}
               download="Purusottam_Dash_Resume.pdf"
               className="min-h-[44px] inline-flex items-center gap-3 text-base text-slate-300 hover:text-[#38bdf8] transition-colors"
             >
-              <FileText className="w-4 h-4 text-[#38bdf8] shrink-0" />
-              <span>Download Resume (PDF)</span>
+              <Download className="w-4 h-4 text-[#38bdf8] shrink-0" />
+              <span>Download PDF</span>
             </a>
           </div>
         </div>

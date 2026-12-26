@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { ArrowDownRight, Download } from "lucide-react";
+import Link from "next/link";
+import { ArrowDownRight, FileText } from "lucide-react";
 import { GitHub, LinkedIn } from "@/components/icons";
 import aboutData from "@/data/knowledge/about.json";
 import contactData from "@/data/knowledge/contact.json";
@@ -50,14 +51,13 @@ export default function Hero() {
               <ArrowDownRight className="w-4 h-4" />
             </a>
 
-            <a
-              href={contactData.resumeDownloadPath}
-              download="Purusottam_Dash_Resume.pdf"
+            <Link
+              href="/resume"
               className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2.5 rounded-md border border-slate-700 bg-[#111720] text-slate-100 text-sm font-medium hover:border-slate-500 hover:-translate-y-0.5 transition-all duration-150"
             >
-              <Download className="w-4 h-4 text-[#38bdf8]" />
+              <FileText className="w-4 h-4 text-[#38bdf8]" />
               <span>Resume</span>
-            </a>
+            </Link>
 
             <a
               href={contactData.github}
