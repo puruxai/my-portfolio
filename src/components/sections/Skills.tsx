@@ -5,33 +5,36 @@ export default function Skills() {
   return (
     <section
       id="skills"
-      className="w-full max-w-5xl mx-auto px-5 sm:px-6 py-12 md:py-16 border-t border-slate-800"
+      className="w-full bg-[#EFE9E4] text-[#141414] py-20 sm:py-24 px-5 sm:px-8"
     >
-      <Reveal>
-        <div className="mb-8 text-left">
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-100">
+      <Reveal className="max-w-7xl mx-auto">
+        <div className="mb-12 text-left max-w-2xl">
+          <p className="font-mono text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] text-[#453f3a]">
+            Capabilities
+          </p>
+          <h2 className="mt-2 font-black uppercase tracking-[-0.03em] leading-[0.9] text-[clamp(2.4rem,5.5vw,4.25rem)] text-[#141414]">
             Skills
           </h2>
-          <p className="mt-1.5 text-base text-slate-400">
-            Tools, frameworks, and languages I use across projects.
+          <p className="mt-4 text-[17px] sm:text-[18px] text-[#453f3a] leading-[1.6]">
+            Tools, frameworks, and languages I work with across AI and full-stack projects.
           </p>
         </div>
 
-        {/* Compact rows grouped by category */}
-        <div className="divide-y divide-slate-800 border-y border-slate-800 text-left">
+        {/* Big grouped rows with rounded black-outline tags filling orange on hover */}
+        <div className="divide-y divide-[#141414]/15 border-y border-[#141414]/15 text-left">
           {skillsData.groups.map((group) => (
             <div
               key={group.category}
-              className="py-4 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-center"
+              className="py-7 sm:py-8 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start md:items-center"
             >
-              <h3 className="sm:col-span-4 text-base font-medium text-slate-200">
+              <h3 className="md:col-span-4 text-lg sm:text-xl font-extrabold uppercase tracking-tight text-[#141414]">
                 {group.category}
               </h3>
-              <ul className="sm:col-span-8 flex flex-wrap gap-2">
+              <ul className="md:col-span-8 flex flex-wrap gap-2.5">
                 {group.items.map((item) => (
                   <li
                     key={item}
-                    className="px-3 py-1 rounded-md bg-[#111720] border border-slate-800 text-sm text-slate-300"
+                    className="px-4 py-2 rounded-full border-[1.5px] border-[#141414] text-sm sm:text-base font-semibold text-[#141414] hover:bg-[#FF8A00] hover:border-[#FF8A00] transition-colors duration-150 select-none"
                   >
                     {item}
                   </li>

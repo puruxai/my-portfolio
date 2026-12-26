@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import ClientLayout from "@/components/ClientLayout";
 
@@ -8,9 +8,13 @@ const geistSans = Geist({
   subsets: ["latin"],
 });
 
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
 export const viewport: Viewport = {
-  themeColor: "#0b0f14",
-  colorScheme: "dark",
+  themeColor: "#EFE9E4",
   width: "device-width",
   initialScale: 1,
 };
@@ -107,14 +111,17 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className={`${geistSans.variable} h-full antialiased dark`}>
+    <html
+      lang="en"
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+    >
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="min-h-full flex flex-col bg-[#0b0f14] text-slate-100 antialiased selection:bg-[#38bdf8]/30 selection:text-white">
+      <body className="min-h-full flex flex-col bg-[#EFE9E4] text-[#141414] antialiased">
         <ClientLayout>{children}</ClientLayout>
       </body>
     </html>

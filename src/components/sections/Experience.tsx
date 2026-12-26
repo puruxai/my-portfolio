@@ -5,37 +5,57 @@ export default function Experience() {
   return (
     <section
       id="experience"
-      className="w-full max-w-5xl mx-auto px-5 sm:px-6 py-12 md:py-16 border-t border-slate-800"
+      className="w-full bg-[#141414] text-[#EFE9E4] py-20 sm:py-24 px-5 sm:px-8"
     >
-      <Reveal>
-        <div className="mb-8 text-left">
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-100">
+      <Reveal className="max-w-7xl mx-auto">
+        <div className="mb-12 text-left max-w-2xl">
+          <p className="font-mono text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] text-[#b8b2ac]">
+            Internships
+          </p>
+          <h2 className="mt-2 font-black uppercase tracking-[-0.03em] leading-[0.9] text-[clamp(2.4rem,5.5vw,4.25rem)] text-[#EFE9E4]">
             Experience
           </h2>
-          <p className="mt-1.5 text-base text-slate-400">
-            Internships and practical machine learning and Python work.
+          <p className="mt-4 text-[17px] sm:text-[18px] text-[#b8b2ac] leading-[1.6]">
+            Practical AI, machine learning, and Python engineering roles.
           </p>
         </div>
 
-        {/* Simple Vertical Timeline */}
-        <ol className="relative border-l border-slate-800 ml-2 pl-6 sm:pl-8 space-y-8 text-left">
+        {/* Vertical Timeline: mono dates on the left, thin line with orange dots */}
+        <ol className="relative border-l border-white/20 md:border-l-0 ml-2 md:ml-0 pl-6 md:pl-0 space-y-10 text-left">
           {internshipsData.internships.map((item) => (
-            <li key={`${item.company}-${item.period}`} className="relative">
+            <li
+              key={`${item.company}-${item.period}`}
+              className="relative grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-8 items-start"
+            >
+              {/* Mobile Orange Dot */}
               <span
                 aria-hidden="true"
-                className="absolute -left-[30px] sm:-left-[38px] top-2 w-2.5 h-2.5 rounded-full bg-[#38bdf8] ring-4 ring-[#0b0f14]"
+                className="md:hidden absolute -left-[31px] top-1.5 w-3 h-3 rounded-full bg-[#FF8A00] ring-4 ring-[#141414]"
               />
-              <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
-                <h3 className="text-lg font-semibold text-slate-100">
-                  {item.role} — <span className="text-slate-300 font-medium">{item.company}</span>
-                </h3>
-                <p className="text-sm font-medium text-[#38bdf8] shrink-0">
+
+              {/* Left Column: Mono Dates */}
+              <div className="md:col-span-3 md:text-right md:pr-6 pt-0.5">
+                <p className="font-mono text-sm font-medium text-[#b8b2ac]">
                   {item.period}
                 </p>
               </div>
-              <p className="mt-1.5 text-base text-slate-300 leading-relaxed max-w-3xl">
-                {item.summary}
-              </p>
+
+              {/* Right Column with Desktop Vertical Line & Orange Dot */}
+              <div className="md:col-span-9 relative md:border-l md:border-white/20 md:pl-8 pb-2">
+                <span
+                  aria-hidden="true"
+                  className="hidden md:block absolute -left-[6.5px] top-2 w-3 h-3 rounded-full bg-[#FF8A00] ring-4 ring-[#141414]"
+                />
+                <h3 className="text-xl sm:text-2xl font-bold text-[#EFE9E4]">
+                  {item.role}{" "}
+                  <span className="font-medium text-[#b8b2ac]">
+                    — {item.company}
+                  </span>
+                </h3>
+                <p className="mt-2.5 text-[17px] text-[#b8b2ac] leading-[1.65] max-w-3xl">
+                  {item.summary}
+                </p>
+              </div>
             </li>
           ))}
         </ol>

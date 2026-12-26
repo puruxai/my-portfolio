@@ -17,12 +17,11 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          backgroundColor: "#0b0f14",
-          border: "2px solid #38bdf8",
+          backgroundColor: "#FF8A00",
           borderRadius: "6px",
-          color: "#f1f5f9",
+          color: "#141414",
           fontSize: 16,
-          fontWeight: 700,
+          fontWeight: 900,
           letterSpacing: "-0.04em",
         }}
       >

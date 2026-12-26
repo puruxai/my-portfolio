@@ -7,6 +7,8 @@ import { ArrowUp, Menu, X } from "lucide-react";
 import contactData from "@/data/knowledge/contact.json";
 
 const NAV_LINKS = [
+  { id: "home", label: "Home", href: "#home" },
+  { id: "about", label: "About", href: "#about" },
   { id: "projects", label: "Projects", href: "#projects" },
   { id: "experience", label: "Experience", href: "#experience" },
   { id: "skills", label: "Skills", href: "#skills" },
@@ -18,20 +20,29 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
   const isResumePage = pathname === "/resume";
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState<string>("");
-  const [showBackToTop, setShowBackToTop] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>("home");
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
     if (isResumePage) return;
 
-    const sectionIds = ["projects", "experience", "skills", "education", "certifications", "contact"];
+    const sectionIds = [
+      "home",
+      "about",
+      "projects",
+      "experience",
+      "skills",
+      "education",
+      "certifications",
+      "contact",
+    ];
 
     const updateScrollState = () => {
       const y = window.scrollY;
-      setShowBackToTop(y > 380);
+      setScrolled(y > 12);
 
-      if (y < 180) {
-        setActiveSection("");
+      if (y < 140) {
+        setActiveSection("home");
         return;
       }
 
@@ -44,7 +55,7 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
       }
 
       const offset = 120;
-      let current = "";
+      let current = "home";
       for (const id of sectionIds) {
         const el = document.getElementById(id);
         if (el) {
@@ -82,19 +93,30 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#0b0f14] text-slate-100 font-sans">
-      {/* Fixed Header */}
-      <header className="fixed top-0 left-0 right-0 z-40 w-full bg-[#0b0f14] border-b border-slate-800">
-        <div className="max-w-5xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between">
+    <div className="min-h-screen flex flex-col bg-[#EFE9E4] text-[#141414] font-sans">
+      {/* Slim Sticky Light Header */}
+      <header
+        className={`sticky top-0 z-40 w-full bg-[#EFE9E4]/95 backdrop-blur-sm border-b transition-[border-color] duration-150 ${
+          scrolled ? "border-[#141414]/15" : "border-transparent"
+        }`}
+      >
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+          {/* Initials in Orange Square */}
           <a
-            href="#top"
-            className="min-h-[44px] inline-flex items-center text-base font-semibold tracking-tight text-slate-100 hover:text-[#38bdf8] transition-colors"
+            href="#home"
+            aria-label="Purusottam Dash — Home"
+            className="min-h-[44px] min-w-[44px] inline-flex items-center group"
           >
-            Purusottam Dash
+            <span className="w-9 h-9 rounded-md bg-[#FF8A00] text-[#141414] inline-flex items-center justify-center font-extrabold text-sm tracking-tight transition-transform duration-150 group-hover:-translate-y-0.5">
+              PD
+            </span>
           </a>
 
-          {/* Desktop Navigation */}
-          <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-2 text-sm font-medium">
+          {/* Center Small Uppercase Navigation */}
+          <nav
+            aria-label="Primary navigation"
+            className="hidden md:flex items-center justify-center gap-1 text-xs font-semibold uppercase tracking-[0.08em]"
+          >
             {NAV_LINKS.map((link) => {
               const isActive = activeSection === link.id;
               return (
@@ -102,89 +124,116 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
                   key={link.href}
                   href={link.href}
                   aria-current={isActive ? "location" : undefined}
-                  className={`min-h-[44px] px-3 inline-flex items-center rounded-md transition-colors ${
+                  className={`min-h-[44px] px-3 inline-flex items-center gap-1.5 rounded-full transition-colors duration-150 ${
                     isActive
-                      ? "text-[#38bdf8] bg-[#111720]"
-                      : "text-slate-300 hover:text-white"
+                      ? "text-[#141414] font-bold"
+                      : "text-[#453f3a] hover:text-[#141414]"
                   }`}
                 >
-                  {link.label}
+                  {isActive && (
+                    <span
+                      aria-hidden="true"
+                      className="w-1.5 h-1.5 rounded-full bg-[#FF8A00]"
+                    />
+                  )}
+                  <span>{link.label}</span>
                 </a>
               );
             })}
+          </nav>
+
+          {/* Right Black Resume Button */}
+          <div className="hidden md:flex items-center">
             <Link
               href="/resume"
-              className="ml-2 min-h-[44px] px-4 inline-flex items-center rounded-md bg-[#38bdf8] text-[#081018] font-semibold hover:bg-[#7dd3fc] transition-colors"
+              className="min-h-[44px] px-5 inline-flex items-center justify-center rounded-full bg-[#141414] text-[#EFE9E4] text-xs font-bold uppercase tracking-[0.08em] hover:bg-[#FF8A00] hover:text-[#141414] transition-colors duration-150"
             >
               Resume
             </Link>
-          </nav>
+          </div>
 
-          {/* Mobile Menu Button */}
+          {/* Mobile Menu Trigger */}
           <button
             type="button"
-            onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="md:hidden min-h-[44px] min-w-[44px] inline-flex items-center justify-center -mr-2 text-slate-200 hover:text-white rounded-md cursor-pointer"
-            aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+            onClick={() => setMobileMenuOpen(true)}
+            className="md:hidden min-h-[44px] min-w-[44px] inline-flex items-center justify-center -mr-2 text-[#141414] rounded-md cursor-pointer"
+            aria-label="Open menu"
             aria-expanded={mobileMenuOpen}
           >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            <Menu className="w-6 h-6" />
           </button>
         </div>
+      </header>
 
-        {/* Mobile Menu Dropdown */}
-        {mobileMenuOpen && (
-          <nav
-            aria-label="Mobile navigation"
-            className="md:hidden border-t border-slate-800 bg-[#0b0f14] px-5 py-3 flex flex-col gap-1 text-base"
-          >
+      {/* Full-screen Mobile Menu */}
+      {mobileMenuOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile navigation"
+          className="md:hidden fixed inset-0 z-50 bg-[#141414] text-[#EFE9E4] flex flex-col justify-between p-6"
+        >
+          <div className="flex items-center justify-between h-12">
+            <span className="w-9 h-9 rounded-md bg-[#FF8A00] text-[#141414] inline-flex items-center justify-center font-extrabold text-sm tracking-tight">
+              PD
+            </span>
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(false)}
+              aria-label="Close menu"
+              className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-full border border-white/20 text-[#EFE9E4] hover:border-[#FF8A00] cursor-pointer"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
+
+          <nav className="flex flex-col gap-2 my-auto">
             {NAV_LINKS.map((link) => {
               const isActive = activeSection === link.id;
               return (
                 <a
                   key={link.href}
                   href={link.href}
-                  aria-current={isActive ? "location" : undefined}
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`min-h-[44px] px-3 inline-flex items-center rounded-md transition-colors ${
+                  className={`min-h-[48px] px-2 inline-flex items-center gap-3 text-3xl font-black uppercase tracking-[-0.03em] transition-colors ${
                     isActive
-                      ? "text-[#38bdf8] bg-[#111720] font-medium"
-                      : "text-slate-200 hover:text-[#38bdf8]"
+                      ? "text-[#FF8A00]"
+                      : "text-[#EFE9E4] hover:text-[#FF8A00]"
                   }`}
                 >
-                  {link.label}
+                  <span>{link.label}</span>
                 </a>
               );
             })}
             <Link
               href="/resume"
               onClick={() => setMobileMenuOpen(false)}
-              className="mt-2 min-h-[44px] inline-flex items-center justify-center px-4 py-2.5 rounded-md bg-[#38bdf8] text-[#081018] font-semibold text-sm hover:bg-[#7dd3fc] transition-colors"
+              className="mt-5 min-h-[48px] px-6 rounded-full inline-flex items-center justify-center bg-[#FF8A00] text-[#141414] font-extrabold text-sm uppercase tracking-[0.08em]"
             >
               Resume
             </Link>
           </nav>
-        )}
-      </header>
 
-      <main id="top" className="flex-1 w-full pt-16">
+          <p className="text-sm text-[#b8b2ac] border-t border-white/10 pt-4">
+            {contactData.email}
+          </p>
+        </div>
+      )}
+
+      <main id="top" className="flex-1 w-full">
         {children}
       </main>
 
       {/* Footer */}
-      <footer className="w-full border-t border-slate-800 bg-[#0b0f14] py-6 px-5 sm:px-6">
-        <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm text-slate-400">
-          <p>{contactData.name} — {contactData.location}</p>
+      <footer className="w-full bg-[#141414] border-t border-white/10 py-8 px-5 sm:px-8 text-[#b8b2ac]">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm">
+          <p>
+            © {new Date().getFullYear()} {contactData.name}
+          </p>
           <div className="flex flex-wrap items-center gap-3">
-            <a
-              href={`mailto:${contactData.email}`}
-              className="min-h-[44px] min-w-[44px] px-1.5 inline-flex items-center hover:text-slate-100 transition-colors"
-            >
-              {contactData.email}
-            </a>
             <Link
               href="/resume"
-              className="min-h-[44px] min-w-[44px] px-1.5 inline-flex items-center justify-center hover:text-slate-100 transition-colors"
+              className="min-h-[44px] min-w-[44px] px-2 inline-flex items-center justify-center hover:text-[#EFE9E4] transition-colors"
             >
               Resume
             </Link>
@@ -192,7 +241,7 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
               href={contactData.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="min-h-[44px] min-w-[44px] px-1.5 inline-flex items-center justify-center hover:text-slate-100 transition-colors"
+              className="min-h-[44px] min-w-[44px] px-2 inline-flex items-center justify-center hover:text-[#EFE9E4] transition-colors"
             >
               GitHub
             </a>
@@ -200,34 +249,21 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
               href={contactData.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="min-h-[44px] min-w-[44px] px-1.5 inline-flex items-center justify-center hover:text-slate-100 transition-colors"
+              className="min-h-[44px] min-w-[44px] px-2 inline-flex items-center justify-center hover:text-[#EFE9E4] transition-colors"
             >
               LinkedIn
             </a>
             <button
               type="button"
               onClick={scrollToTop}
-              className="min-h-[44px] px-3 inline-flex items-center gap-1.5 rounded-md border border-slate-800 bg-[#111720] text-slate-200 hover:border-slate-600 hover:text-white transition-colors cursor-pointer"
+              className="min-h-[44px] px-4 inline-flex items-center gap-1.5 rounded-full bg-[#FF8A00] text-[#141414] font-bold text-xs uppercase tracking-wider hover:bg-[#ffa033] transition-colors cursor-pointer"
             >
-              <ArrowUp className="w-4 h-4 text-[#38bdf8]" />
-              <span>Back to top</span>
+              <ArrowUp className="w-4 h-4" />
+              <span>Top</span>
             </button>
           </div>
         </div>
       </footer>
-
-      {/* Floating Back to Top button when scrolled */}
-      {showBackToTop && (
-        <button
-          type="button"
-          onClick={scrollToTop}
-          aria-label="Back to top"
-          className="fixed bottom-5 right-5 z-30 min-h-[44px] min-w-[44px] px-3 inline-flex items-center justify-center gap-1.5 rounded-md border border-slate-700 bg-[#111720] text-slate-100 text-sm font-medium shadow-md hover:border-slate-500 hover:bg-[#161e2a] transition-colors cursor-pointer"
-        >
-          <ArrowUp className="w-4 h-4 text-[#38bdf8]" />
-          <span className="hidden sm:inline">Top</span>
-        </button>
-      )}
     </div>
   );
 }

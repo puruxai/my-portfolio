@@ -2,12 +2,22 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Mail, FileText, Download, Send, CheckCircle2, AlertCircle } from "lucide-react";
+import {
+  Mail,
+  FileText,
+  Download,
+  Send,
+  Check,
+  Copy,
+  CheckCircle2,
+  AlertCircle,
+} from "lucide-react";
 import { GitHub, LinkedIn } from "@/components/icons";
 import Reveal from "@/components/Reveal";
 import contactData from "@/data/knowledge/contact.json";
 
 export default function Contact() {
+  const [copied, setCopied] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -17,6 +27,16 @@ export default function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(contactData.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.href = `mailto:${contactData.email}`;
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -69,29 +89,109 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="w-full max-w-5xl mx-auto px-5 sm:px-6 py-12 md:py-16 border-t border-slate-800"
+      className="w-full bg-[#141414] text-[#EFE9E4] py-20 sm:py-24 px-5 sm:px-8"
     >
-      <Reveal>
-        <div className="mb-8 text-left">
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-100">
-            Contact
-          </h2>
-          <p className="mt-1.5 text-base text-slate-400">
-            Reach out about AI/ML or Data Science internships, projects, or collaboration.
+      <Reveal className="max-w-7xl mx-auto">
+        <div className="mb-12 text-left">
+          <p className="font-mono text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] text-[#b8b2ac]">
+            Get in Touch
           </p>
+          <h2 className="mt-2 font-black uppercase tracking-[-0.03em] leading-[0.9] text-[clamp(2.25rem,6.2vw,5rem)] text-[#EFE9E4]">
+            LET&apos;S WORK <span className="text-[#FF8A00]">TOGETHER</span>
+          </h2>
         </div>
 
-        {/* Form and direct links side by side on desktop (md+), stacked on mobile */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
-          {/* Form */}
-          <div className="md:col-span-7 rounded-xl border border-slate-800 bg-[#111720] p-5 sm:p-6 text-left">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          {/* Left: Large Copy-to-Clipboard Email & Social Buttons */}
+          <div className="lg:col-span-6 flex flex-col gap-6 text-left">
+            <p className="text-[17px] sm:text-[18px] text-[#b8b2ac] leading-[1.65] max-w-lg">
+              Open to AI/ML and Data Science internships, engineering roles, and project collaborations.
+            </p>
+
+            {/* Large Copy-to-Clipboard Email Action */}
+            <div className="flex flex-col items-start gap-2">
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                aria-label={`Copy email address ${contactData.email}`}
+                className="group min-h-[48px] inline-flex flex-wrap items-center gap-3 text-left text-xl sm:text-2xl md:text-[26px] font-bold tracking-tight text-[#EFE9E4] hover:text-[#FF8A00] transition-colors cursor-pointer break-all"
+              >
+                <span className="underline decoration-white/25 underline-offset-4 group-hover:decoration-[#FF8A00]">
+                  {contactData.email}
+                </span>
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-white/20 bg-[#1e1e1e] text-xs font-mono uppercase tracking-wider text-[#EFE9E4]">
+                  {copied ? (
+                    <>
+                      <Check className="w-3.5 h-3.5 text-[#FF8A00]" />
+                      <span>Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3.5 h-3.5 text-[#FF8A00]" />
+                      <span>Copy</span>
+                    </>
+                  )}
+                </span>
+              </button>
+              <a
+                href={`mailto:${contactData.email}`}
+                className="min-h-[44px] inline-flex items-center gap-2 text-sm text-[#b8b2ac] hover:text-[#EFE9E4] transition-colors"
+              >
+                <Mail className="w-4 h-4 text-[#FF8A00]" />
+                <span>Open default mail app</span>
+              </a>
+            </div>
+
+            {/* Social & Resume Buttons */}
+            <div className="flex flex-wrap gap-3 pt-2">
+              <a
+                href={contactData.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="min-h-[44px] px-5 inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-[#1e1e1e] text-sm font-semibold text-[#EFE9E4] hover:border-[#FF8A00] hover:text-[#FF8A00] transition-colors"
+              >
+                <GitHub className="w-4 h-4" />
+                <span>GitHub</span>
+              </a>
+
+              <a
+                href={contactData.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="min-h-[44px] px-5 inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-[#1e1e1e] text-sm font-semibold text-[#EFE9E4] hover:border-[#FF8A00] hover:text-[#FF8A00] transition-colors"
+              >
+                <LinkedIn className="w-4 h-4" />
+                <span>LinkedIn</span>
+              </a>
+
+              <Link
+                href="/resume"
+                className="min-h-[44px] px-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#1e1e1e] text-sm font-semibold text-[#EFE9E4] hover:border-[#FF8A00] hover:text-[#FF8A00] transition-colors"
+              >
+                <FileText className="w-4 h-4 text-[#FF8A00]" />
+                <span>View resume</span>
+              </Link>
+
+              <a
+                href={contactData.resumeDownloadPath}
+                download="Purusottam_Dash_Resume.pdf"
+                className="min-h-[44px] px-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#1e1e1e] text-sm font-semibold text-[#EFE9E4] hover:border-[#FF8A00] hover:text-[#FF8A00] transition-colors"
+              >
+                <Download className="w-4 h-4 text-[#FF8A00]" />
+                <span>Download PDF</span>
+              </a>
+            </div>
+          </div>
+
+          {/* Right: Contact Form */}
+          <div className="lg:col-span-6 rounded-3xl border border-white/15 bg-[#1e1e1e] p-6 sm:p-8 text-left">
             {submitted ? (
               <div className="py-4 flex flex-col items-start gap-3">
-                <div className="inline-flex items-center gap-2 text-[#38bdf8] font-semibold text-base">
+                <div className="inline-flex items-center gap-2 text-[#FF8A00] font-bold text-base">
                   <CheckCircle2 className="w-5 h-5" />
                   <span>Message sent</span>
                 </div>
-                <p className="text-base text-slate-300 leading-relaxed">
+                <p className="text-[17px] text-[#b8b2ac] leading-relaxed">
                   Thank you for reaching out. Your message has been delivered to{" "}
                   {contactData.email}, and I will reply as soon as I can.
                 </p>
@@ -102,7 +202,7 @@ export default function Contact() {
                     setFormData({ name: "", email: "", message: "", bot_check: "" });
                     setErrorMessage(null);
                   }}
-                  className="min-h-[44px] inline-flex items-center text-sm font-medium text-[#38bdf8] hover:underline cursor-pointer"
+                  className="min-h-[44px] inline-flex items-center text-sm font-bold text-[#FF8A00] hover:underline cursor-pointer"
                 >
                   Send another message
                 </button>
@@ -125,7 +225,7 @@ export default function Contact() {
                 {errorMessage && (
                   <div
                     role="alert"
-                    className="p-3.5 rounded-lg bg-red-950/60 border border-red-800 text-red-200 text-sm flex items-start gap-2.5"
+                    className="p-3.5 rounded-xl bg-red-950/70 border border-red-800 text-red-100 text-sm flex items-start gap-2.5"
                   >
                     <AlertCircle className="w-5 h-5 text-red-400 shrink-0 mt-0.5" />
                     <span>{errorMessage}</span>
@@ -135,7 +235,7 @@ export default function Contact() {
                 <div className="flex flex-col gap-1.5">
                   <label
                     htmlFor="contact-name"
-                    className="text-sm font-medium text-slate-200"
+                    className="text-sm font-semibold text-[#EFE9E4]"
                   >
                     Name
                   </label>
@@ -148,14 +248,14 @@ export default function Contact() {
                     onChange={(e) =>
                       setFormData({ ...formData, name: e.target.value })
                     }
-                    className="min-h-[44px] w-full rounded-md bg-[#0b0f14] border border-slate-700 px-3.5 py-2.5 text-base text-slate-100 placeholder-slate-500 focus:border-[#38bdf8]"
+                    className="min-h-[44px] w-full rounded-xl bg-[#141414] border border-white/15 px-4 py-2.5 text-base text-[#EFE9E4] placeholder-[#8b8580] focus:border-[#FF8A00]"
                   />
                 </div>
 
                 <div className="flex flex-col gap-1.5">
                   <label
                     htmlFor="contact-email"
-                    className="text-sm font-medium text-slate-200"
+                    className="text-sm font-semibold text-[#EFE9E4]"
                   >
                     Email
                   </label>
@@ -168,14 +268,14 @@ export default function Contact() {
                     onChange={(e) =>
                       setFormData({ ...formData, email: e.target.value })
                     }
-                    className="min-h-[44px] w-full rounded-md bg-[#0b0f14] border border-slate-700 px-3.5 py-2.5 text-base text-slate-100 placeholder-slate-500 focus:border-[#38bdf8]"
+                    className="min-h-[44px] w-full rounded-xl bg-[#141414] border border-white/15 px-4 py-2.5 text-base text-[#EFE9E4] placeholder-[#8b8580] focus:border-[#FF8A00]"
                   />
                 </div>
 
                 <div className="flex flex-col gap-1.5">
                   <label
                     htmlFor="contact-message"
-                    className="text-sm font-medium text-slate-200"
+                    className="text-sm font-semibold text-[#EFE9E4]"
                   >
                     Message
                   </label>
@@ -188,69 +288,20 @@ export default function Contact() {
                     onChange={(e) =>
                       setFormData({ ...formData, message: e.target.value })
                     }
-                    className="w-full rounded-md bg-[#0b0f14] border border-slate-700 px-3.5 py-2.5 text-base text-slate-100 placeholder-slate-500 focus:border-[#38bdf8] resize-y"
+                    className="w-full rounded-xl bg-[#141414] border border-white/15 px-4 py-2.5 text-base text-[#EFE9E4] placeholder-[#8b8580] focus:border-[#FF8A00] resize-y"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-[#38bdf8] text-[#081018] text-sm font-semibold hover:bg-[#7dd3fc] hover:-translate-y-0.5 transition-all duration-150 disabled:opacity-60 cursor-pointer"
+                  className="min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#FF8A00] text-[#141414] text-sm font-bold uppercase tracking-wider hover:bg-[#ffa033] transition-colors disabled:opacity-60 cursor-pointer"
                 >
                   <Send className="w-4 h-4" />
                   <span>{isSubmitting ? "Sending..." : "Send message"}</span>
                 </button>
               </form>
             )}
-          </div>
-
-          {/* Direct Links */}
-          <div className="md:col-span-5 rounded-xl border border-slate-800 bg-[#111720] p-5 sm:p-6 flex flex-col gap-2 text-left">
-            <h3 className="text-lg font-semibold text-slate-100 mb-1">Direct links</h3>
-            <a
-              href={`mailto:${contactData.email}`}
-              className="min-h-[44px] inline-flex items-center gap-3 text-sm lg:text-base text-slate-300 hover:text-[#38bdf8] transition-colors break-words"
-            >
-              <Mail className="w-4 h-4 text-[#38bdf8] shrink-0" />
-              <span>{contactData.email}</span>
-            </a>
-
-            <a
-              href={contactData.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="min-h-[44px] inline-flex items-center gap-3 text-base text-slate-300 hover:text-[#38bdf8] transition-colors"
-            >
-              <GitHub className="w-4 h-4 text-[#38bdf8] shrink-0" />
-              <span>github.com/puruxai</span>
-            </a>
-
-            <a
-              href={contactData.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="min-h-[44px] inline-flex items-center gap-3 text-base text-slate-300 hover:text-[#38bdf8] transition-colors"
-            >
-              <LinkedIn className="w-4 h-4 text-[#38bdf8] shrink-0" />
-              <span>LinkedIn Profile</span>
-            </a>
-
-            <Link
-              href="/resume"
-              className="min-h-[44px] inline-flex items-center gap-3 text-base text-slate-300 hover:text-[#38bdf8] transition-colors"
-            >
-              <FileText className="w-4 h-4 text-[#38bdf8] shrink-0" />
-              <span>View resume</span>
-            </Link>
-
-            <a
-              href={contactData.resumeDownloadPath}
-              download="Purusottam_Dash_Resume.pdf"
-              className="min-h-[44px] inline-flex items-center gap-3 text-base text-slate-300 hover:text-[#38bdf8] transition-colors"
-            >
-              <Download className="w-4 h-4 text-[#38bdf8] shrink-0" />
-              <span>Download PDF</span>
-            </a>
           </div>
         </div>
       </Reveal>
